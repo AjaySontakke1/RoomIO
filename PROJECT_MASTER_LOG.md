@@ -235,8 +235,8 @@ RoomIO/
 |---|---|---|---|
 | **DB Task 1** | Identify all entities & modules (14 domains, 46 tables) | `Completed (Design Finalized)` | [DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) |
 | **DB Task 2** | User, authentication & roles (5 tables, constraints, ER, draft DDL) | `Completed (Design Finalized)` | [DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md) |
-| DB Task 3 | Student, owner & owner verification (3 tables) | `Next` | – |
-| DB Task 4 | Property, room, images & amenities (5 tables) | `Pending` | – |
+| **DB Task 3** | Student, owner & owner verification (3 tables, constraints, ER, draft DDL) | `Completed (Design Finalized)` | [DB-Task-03-Student-Owner-Verification.md](documentation/04-Database-Design/DB-Task-03-Student-Owner-Verification.md) |
+| DB Task 4 | Property, room, images & amenities (5 tables) | `Next` | – |
 | DB Task 5 | Listing approval, audit & reported listings (3 tables) | `Pending` | – |
 | DB Task 6 | Search, wishlist & student preferences (2 tables) | `Pending` | – |
 | DB Task 7 | Booking & status history (2 tables) | `Pending` | – |
@@ -252,7 +252,7 @@ RoomIO/
 
 ### High-Level Entity Inventory (46 Planned Tables)
 - **Auth & Users (DB Task 2 – Finalized):** `users`, `roles`, `user_roles`, `email_verification_tokens`, `password_reset_tokens`
-- **Student & Owner Profiles (DB Task 3):** `student_profiles`, `owner_profiles`, `owner_verification_documents`
+- **Student & Owner Profiles (DB Task 3 – Finalized):** `student_profiles`, `owner_profiles`, `owner_verification_documents`
 - **Property & Rooms (DB Task 4):** `properties`, `rooms`, `room_images`, `amenities`, `room_amenities`
 - **Listing Approval (DB Task 5):** `listing_approvals`, `listing_audit_logs`, `reported_listings`
 - **Search & Preferences (DB Task 6):** `student_preferences`, `wishlists` *(comparison computed dynamically)*
@@ -361,6 +361,8 @@ RoomIO/
 | 7 | 2026-12-28 | `d4e86d6` | `main` | `docs: add comprehensive COLLEGE_PROJECT_REPORT.md for college submissions` | Added `COLLEGE_PROJECT_REPORT.md` (all modules, features, problems solved, diagrams, feasibility, weekly report template) and linked it from `README.md`, `AGENTS.md`, `PROJECT_MASTER_LOG.md`, and `documentation/10-Final-Report/README.md` |
 | 8 | 2026-12-28 | `17a559d` | `main` | `docs: record commit hash d4e86d6 in master log` | Recorded verified commit hash `d4e86d6` in `PROJECT_MASTER_LOG.md` |
 | 9 | 2026-12-28 | `158979c` | `main` | `docs(db): finalize DB Task 1 entity inventory and DB Task 2 auth schema` | Added `DB-Task-01-Entity-Inventory.md` and `DB-Task-02-User-Auth-Design.md` (standardized `ROLE_*`, hashed tokens, constraints, indexes, draft DDL); updated `documentation/04-Database-Design/README.md`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 10 | 2026-12-28 | `b42c471` | `main` | `docs: record commit hash 158979c in master log and college report` | Recorded verified commit hash `158979c` in both tracking files |
+| 11 | 2026-12-28 | *(pending commit)* | `main` | `docs(db): finalize DB Task 3 student, owner, and verification schema` | Added `DB-Task-03-Student-Owner-Verification.md` (added `verified_by` FK audit, UUID storage paths, `CHECK` constraints, indexes, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 

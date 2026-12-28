@@ -7,9 +7,10 @@ RoomIO uses **MySQL 8.0** (`roomio_db`) with **Spring Data JPA (Hibernate)** and
 ## Completed Database Design Documents
 - [DB-Task-01-Entity-Inventory.md](DB-Task-01-Entity-Inventory.md) — **Finalized** (14 domains, 46 planned tables, global DB standards, `1 Owner → N Properties → N Rooms`)
 - [DB-Task-02-User-Auth-Design.md](DB-Task-02-User-Auth-Design.md) — **Finalized** (`users`, `roles`, `user_roles`, `email_verification_tokens`, `password_reset_tokens`, constraints, indexes, ER diagram & draft DDL)
+- [DB-Task-03-Student-Owner-Verification.md](DB-Task-03-Student-Owner-Verification.md) — **Finalized** (`student_profiles`, `owner_profiles`, `owner_verification_documents`, constraints, security rules, workflow & draft DDL)
 
 ## Next Database Design Task
-- **DB Task 3:** Student, Owner & Owner Verification (`student_profiles`, `owner_profiles`, `owner_verification_documents`)
+- **DB Task 4:** Property, Room & Amenities (`properties`, `rooms`, `room_images`, `amenities`, `room_amenities`)
 
 ## Local Setup (No `.properties` Files Committed)
 1. Do **not** commit `application.properties` or any `.properties` files to GitHub (all `*.properties` and `*.properties.example` files are gitignored).

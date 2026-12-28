@@ -17,7 +17,7 @@
 | **Platform** | Web Application (Backend First → React Frontend) |
 | **Architecture** | Modular Monolith (REST API + Layered Services) |
 | **Tech Stack** | Java 21 target, Spring Boot `3.5.5`, Maven, MySQL `8.0`, Spring Security + JWT, React.js + Vite + Bootstrap 5, Razorpay, OpenAI/LLM Provider |
-| **Current Phase** | Phase 1 – Foundation & **Database Design (DB Tasks 1–2 Finalized; DB Task 3 Next)** |
+| **Current Phase** | Phase 1 – Foundation & **Database Design (DB Tasks 1–3 Finalized; DB Task 4 Next)** |
 | **Report Last Updated** | 2026-12-28 |
 | **Academic Guide / Mentor** | *`[Add Faculty Guide Name]`* |
 | **College / Department** | *`[Add College & Department Name]`* |
@@ -284,14 +284,16 @@ flowchart LR
 |---|---|---|---|
 | **DB Task 1** | Entity inventory & DB standards (14 domains, 46 tables) | **Completed (Design Finalized)** | [DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) |
 | **DB Task 2** | Auth tables (`users`, `roles`, `user_roles`, `email_verification_tokens`, `password_reset_tokens`) | **Completed (Design Finalized)** | [DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md) |
-| DB Task 3 | Student, owner & verification profiles (3 tables) | Next | – |
-| DB Tasks 4–15 | Rooms, listings, search, booking, payments, rent, complaints, leave/replacement, reviews, AI, notifications, admin, final ER | Pending | – |
+| **DB Task 3** | Student, owner & verification profiles (`student_profiles`, `owner_profiles`, `owner_verification_documents`) | **Completed (Design Finalized)** | [DB-Task-03-Student-Owner-Verification.md](documentation/04-Database-Design/DB-Task-03-Student-Owner-Verification.md) |
+| DB Task 4 | Property, room, images & amenities (5 tables) | Next | – |
+| DB Tasks 5–15 | Listing approval, search, booking, payments, rent, complaints, leave/replacement, reviews, AI, notifications, admin, final ER | Pending | – |
 | DB Task 16 | Execute SQL schema in MySQL `roomio_db` & verify | Pending | – |
 
-### Key DB Task 2 Refinements
+### Key DB Task 2 & 3 Refinements
 - Standardized roles to `ROLE_STUDENT`, `ROLE_OWNER`, `ROLE_ADMIN` (Spring Security convention).
 - Stored SHA-256 `token_hash` (not raw tokens) for both email verification and password reset tables.
 - Added `NOT NULL`, `DEFAULT`, `CHECK (account_status IN ('PENDING', 'ACTIVE', 'BLOCKED'))`, foreign key `ON DELETE` rules, and lookup indexes.
+- Added `verified_by` (nullable FK → `users.id`) on `owner_profiles` for overall verification auditing; private UUID-based `document_path` storage; `ON DELETE SET NULL` to preserve review history.
 
 ```mermaid
 erDiagram
@@ -318,7 +320,7 @@ erDiagram
 ```
 
 - **Auth & Users (Finalized):** `users`, `roles`, `user_roles`, `email_verification_tokens`, `password_reset_tokens`
-- **Student & Owner Profiles:** `student_profiles`, `owner_profiles`, `owner_verification_documents`
+- **Student & Owner Profiles (Finalized – DB Task 3):** `student_profiles`, `owner_profiles`, `owner_verification_documents`
 - **Property & Rooms:** `properties`, `rooms`, `room_images`, `amenities`, `room_amenities`
 - **Listing Approval:** `listing_approvals`, `listing_audit_logs`, `reported_listings`
 - **Search & Preferences:** `student_preferences`, `wishlists`
@@ -384,7 +386,7 @@ erDiagram
   - *Verification (`TC-1.4-01`):* `mvn -f backend/pom.xml -o compile` → **`BUILD SUCCESS`** (`1.647 s`).
   - *Verification:* `git ls-files "*properties*"` returned **empty** (0 tracked `.properties` files).
 - **Documentation & Tracking Setup:** Created [PROJECT_MASTER_LOG.md](PROJECT_MASTER_LOG.md), [COLLEGE_PROJECT_REPORT.md](COLLEGE_PROJECT_REPORT.md), and [AGENTS.md](AGENTS.md).
-- **Database Design – DB Task 1 & DB Task 2 (`Completed – Design Finalized`):** Documented 14-domain / 46-table inventory ([DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md)) and finalized 5 authentication tables with constraints, indexes, ER diagram & draft MySQL DDL ([DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md)). *No SQL executed in MySQL yet (DB Task 16).*
+- **Database Design – DB Task 1, 2 & 3 (`Completed – Design Finalized`):** Documented 14-domain / 46-table inventory ([DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md)), 5 authentication tables ([DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md)), and 3 profile/verification tables ([DB-Task-03-Student-Owner-Verification.md](documentation/04-Database-Design/DB-Task-03-Student-Owner-Verification.md)). *No SQL executed in MySQL yet (DB Task 16).*
 
 ### Verified Git Commit Milestones (`main`)
 | Commit | Summary |
@@ -398,6 +400,7 @@ erDiagram
 | `d4e86d6` | `docs: add comprehensive COLLEGE_PROJECT_REPORT.md for college submissions` |
 | `17a559d` | `docs: record commit hash d4e86d6 in master log` |
 | `158979c` | `docs(db): finalize DB Task 1 entity inventory and DB Task 2 auth schema` |
+| `b42c471` | `docs: record commit hash 158979c in master log and college report` |
 
 ---
 
