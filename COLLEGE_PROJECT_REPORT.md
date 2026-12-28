@@ -17,7 +17,7 @@
 | **Platform** | Web Application (Backend First → React Frontend) |
 | **Architecture** | Modular Monolith (REST API + Layered Services) |
 | **Tech Stack** | Java 21 target, Spring Boot `3.5.5`, Maven, MySQL `8.0`, Spring Security + JWT, React.js + Vite + Bootstrap 5, Razorpay, OpenAI/LLM Provider |
-| **Current Phase** | Phase 1 – **All 16 DB Design Tasks Finalized → Ready for Module 2 Coding (Entity-Driven JPA/Hibernate)** |
+| **Current Phase** | Phase 1 – **Module 2 Coding Started (`User` & `UserStatus` Entities)** |
 | **Report Last Updated** | 2026-12-28 |
 | **Academic Guide / Mentor** | *`[Add Faculty Guide Name]`* |
 | **College / Department** | *`[Add College & Department Name]`* |
@@ -213,7 +213,7 @@ flowchart TD
 | Module | Phase | Module Name | Core Deliverable | Status |
 |---|---|---|---|---|
 | **M1** | P1 | Project Setup | Spring Boot `3.5.5`, Maven, folder layout, MySQL config & test | **In Progress** (1.1 & 1.4 Done) |
-| M2 | P1 | User & Authentication | User entity, Role enum, registration, email verify, JWT, BCrypt, reset | Pending |
+| M2 | P1 | User & Authentication | `User` & `UserStatus` entities created (`Role`, repos, JWT, email verify, reset pending) | **In Progress** |
 | M3 | P1 | Profile Management | Student/Owner profiles, owner verification & doc upload | Pending |
 | M4 | P2 | Property Management | Property CRUD, address & map coordinates | Pending |
 | M5 | P2 | Room Management | Room CRUD, images, amenities, availability | Pending |
@@ -408,6 +408,7 @@ erDiagram
   - *Verification (`TC-1.4-01`):* `mvn -f backend/pom.xml -o compile` → **`BUILD SUCCESS`** (`1.647 s`).
   - *Verification:* `git ls-files "*properties*"` returned **empty** (0 tracked `.properties` files).
 - **Documentation & Tracking Setup:** Created [PROJECT_MASTER_LOG.md](PROJECT_MASTER_LOG.md), [COLLEGE_PROJECT_REPORT.md](COLLEGE_PROJECT_REPORT.md), and [AGENTS.md](AGENTS.md).
+- **Module 2 – First Entities (`In Progress`):** Created `UserStatus.java` (`PENDING`, `ACTIVE`, `BLOCKED`) and `User.java` (`users` table with `password_hash`, `uk_users_email`, `idx_users_phone`, `@PrePersist`/`@PreUpdate`). Compiled cleanly (`TC-2.1-01`: `BUILD SUCCESS`, 3 files, Java 21 release). *MySQL Workbench table verification pending local `DB_USERNAME`/`DB_PASSWORD` run.*
 - **Database Design – DB Task 1–16 (`Completed – Entity-Driven Approach`):** All **14 domains / 56 exact tables** finalized across [DB-Task-01](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) through [DB-Task-15](documentation/04-Database-Design/DB-Task-15-Complete-ER-Integration.md). Pivoted to **JPA/Hibernate entity-driven table creation** (`ddl-auto=update` in dev, `spring-boot-devtools` enabled) with minimal SQL setup scripts in [database/](database/) (`01_create_database.sql`, `02_seed_data.sql`). *Tables will be generated & verified in MySQL Workbench as entities are built starting in Module 2.*
 
 ### Verified Git Commit Milestones (`main`)
@@ -452,6 +453,7 @@ erDiagram
 | `6a0437e` | `feat(db): switch to entity-driven JPA/Hibernate and add minimal SQL scripts` |
 | `697cf3b` | `docs: record commit hash 6a0437e in master log and college report` |
 | `62a9136` | `docs(config): use strict DB_USERNAME/DB_PASSWORD placeholders in README` |
+| `526ce4f` | `docs: record commit hash 62a9136 in master log and college report` |
 
 ---
 

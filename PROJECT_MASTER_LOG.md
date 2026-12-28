@@ -185,7 +185,7 @@ RoomIO/
 | Module | Phase | Description | Status | Tests | Docs | Commit |
 |---|---|---|---|---|---|---|
 | **M1** | P1 | **Project Setup (Tasks 1.1 & 1.4 Done; 1.2, 1.3, 1.5 Pending)** | `In Progress` | `Task 1.1 & 1.4 PASS; 1.5 Pending DB Password` | `Updated` | `7d8bd57` |
-| M2 | P1 | User & Authentication (JWT, Email Verify, Reset) | `Pending` | – | – | – |
+| M2 | P1 | User & Authentication (`User` & `UserStatus` coded; `Role`/JWT/API pending) | `In Progress` | `Compile PASS (TC-2.1-01)` | `Updated` | *(pending)* |
 | M3 | P1 | Profile Management & Owner Verification | `Pending` | – | – | – |
 | M4 | P2 | Property Management | `Pending` | – | – | – |
 | M5 | P2 | Room Management, Images, Amenities | `Pending` | – | – | – |
@@ -345,7 +345,8 @@ RoomIO/
 |---|---|---|---|---|---|---|
 | TC-1.1-01 | 2026-12-28 | M1 / Task 1.1 | `mvn -f backend/pom.xml -o test` (`RoomIoApplicationTests.contextLoads`) | Build succeeds & Spring context loads | `BUILD SUCCESS` – Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 (3.035 s); context started in 1.869 s | `PASS` |
 | TC-1.4-01 | 2026-12-28 | M1 / Task 1.4 | `mvn -f backend/pom.xml -o compile` after removing DataSource exclusion | Project compiles and copies resources cleanly | `BUILD SUCCESS` (1.647 s); copied `application.properties` and `application-local.properties.example` | `PASS` |
-| TC-1.5-01 | 2026-12-28 | M1 / Task 1.5 | Live MySQL `roomio_db` connection via `RoomIoApplicationTests` | Spring Boot connects to MySQL 8.0 and creates `roomio_db` | Awaiting user's local `application-local.properties` password (`MySQL80` confirmed `Running`) | `Pending` |
+| TC-1.5-01 | 2026-12-28 | M1 / Task 1.5 | Live MySQL `roomio_db` connection via `RoomIoApplicationTests` | Spring Boot connects to MySQL 8.0 and creates `roomio_db` | Awaiting user's local `DB_USERNAME`/`DB_PASSWORD` env vars (`MySQL80` confirmed `Running`) | `Pending` |
+| TC-2.1-01 | 2026-12-29 | M2 / `User` entity | `mvn -f backend/pom.xml -o compile` with `User.java` & `UserStatus.java` | All 3 Java files compile with Lombok & JPA release 21 | `BUILD SUCCESS` (15.463 s); compiled 3 source files with `javac [debug parameters release 21]` | `PASS` |
 
 ---
 
@@ -394,6 +395,8 @@ RoomIO/
 | 37 | 2026-12-28 | `6a0437e` | `main` | `feat(db): switch to entity-driven JPA/Hibernate and add minimal SQL scripts` | Added `database/01_create_database.sql`, `02_seed_data.sql`, `database/README.md`; updated `AGENTS.md` (DevTools + 10-step format + entity-driven DB), `README.md`, `04-Database-Design/README.md`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 38 | 2026-12-28 | `697cf3b` | `main` | `docs: record commit hash 6a0437e in master log and college report` | Recorded verified commit hash `6a0437e` in both tracking files |
 | 39 | 2026-12-29 | `62a9136` | `main` | `docs(config): use strict DB_USERNAME/DB_PASSWORD placeholders in README` | Updated local untracked `application.properties` (kept gitignored) to `${DB_USERNAME}` / `${DB_PASSWORD}` and synced `backend/README.md` snippet |
+| 40 | 2026-12-29 | `526ce4f` | `main` | `docs: record commit hash 62a9136 in master log and college report` | Recorded verified commit hash `62a9136` in both tracking files |
+| 41 | 2026-12-29 | *(pending commit)* | `main` | `feat(user): add User entity and UserStatus enum` | Added `com.roomio.user.enums.UserStatus` and `com.roomio.user.entity.User` (`users` table mapping with `password_hash`, `uk_users_email`, `idx_users_phone`, `@PrePersist`/`@PreUpdate`); removed `user/.gitkeep`; synced `DB-Task-02`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 

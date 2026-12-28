@@ -17,7 +17,7 @@ erDiagram
         VARCHAR full_name
         VARCHAR email UK
         VARCHAR phone
-        VARCHAR password
+        VARCHAR password_hash
         BOOLEAN email_verified
         VARCHAR account_status
         DATETIME created_at
@@ -62,13 +62,13 @@ Central authentication table for **Students, Owners, and Admins** (single login 
 | `full_name` | `VARCHAR(100)` | NO | – | Full display name |
 | `email` | `VARCHAR(150)` | NO | – | `UNIQUE` (`uk_users_email`), stored lowercase |
 | `phone` | `VARCHAR(15)` | YES | `NULL` | Mobile number (`VARCHAR(15)` supports `+91` format) |
-| `password` | `VARCHAR(255)` | NO | – | BCrypt hash only (never plain text) |
+| `password_hash` | `VARCHAR(255)` | NO | – | BCrypt hash only (never plain text; synced with `User.java`) |
 | `email_verified` | `BOOLEAN` | NO | `FALSE` | Set to `TRUE` after valid email token verification |
 | `account_status` | `VARCHAR(20)` | NO | `'PENDING'` | `CHECK (account_status IN ('PENDING', 'ACTIVE', 'BLOCKED'))` |
 | `created_at` | `DATETIME` | NO | `CURRENT_TIMESTAMP` | Record creation time |
 | `updated_at` | `DATETIME` | NO | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Last modification time |
 
-**Indexes:** `uk_users_email` (unique), `idx_users_account_status` (`account_status`).
+**Indexes:** `uk_users_email` (unique), `idx_users_phone` (`phone`, added in `User.java`), `idx_users_account_status` (`account_status`).
 
 ---
 
