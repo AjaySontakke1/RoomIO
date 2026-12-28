@@ -421,6 +421,7 @@ erDiagram
 | `12ee90a` | `docs: record commit hash fc7eb85 in master log and college report` |
 | `1787f2c` | `docs(db): finalize DB Task 7 booking and availability schema` |
 | `a13d897` | `docs: record commit hash 1787f2c in master log and college report` |
+| `492e536` | `docs(db): finalize DB Task 8 payments, receipts, and refunds schema` |
 
 ---
 

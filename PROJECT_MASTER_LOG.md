@@ -372,7 +372,7 @@ RoomIO/
 | 18 | 2026-12-28 | `12ee90a` | `main` | `docs: record commit hash fc7eb85 in master log and college report` | Recorded verified commit hash `fc7eb85` in both tracking files |
 | 19 | 2026-12-28 | `1787f2c` | `main` | `docs(db): finalize DB Task 7 booking and availability schema` | Added `DB-Task-07-Booking-Availability.md` (`payment_expires_at`, overlap SQL formula, InnoDB `FOR UPDATE` locking, state machine, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 20 | 2026-12-28 | `a13d897` | `main` | `docs: record commit hash 1787f2c in master log and college report` | Recorded verified commit hash `1787f2c` in both tracking files |
-| 21 | 2026-12-28 | *(pending commit)* | `main` | `docs(db): finalize DB Task 8 payments, receipts, and refunds schema` | Added `DB-Task-08-Payments-Receipts-Refunds.md` (`rent_id`/`leave_request_id`, `signature_verified`, idempotent receipts, indexed `gateway_order_id`, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 21 | 2026-12-28 | `492e536` | `main` | `docs(db): finalize DB Task 8 payments, receipts, and refunds schema` | Added `DB-Task-08-Payments-Receipts-Refunds.md` (`rent_id`/`leave_request_id`, `signature_verified`, idempotent receipts, indexed `gateway_order_id`, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 
