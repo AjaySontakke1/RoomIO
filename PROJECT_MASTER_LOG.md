@@ -386,7 +386,7 @@ RoomIO/
 | 32 | 2026-12-28 | `26f2735` | `main` | `docs: record commit hash 773d359 in master log and college report` | Recorded verified commit hash `773d359` in both tracking files |
 | 33 | 2026-12-28 | `4689c43` | `main` | `docs(db): finalize DB Task 14 notifications and admin schema` | Added `DB-Task-14-Notifications-Admin.md` (7 tables incl. `event_key` dedupe, `reported_reviews`, draft DDL); updated count to 52, README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 34 | 2026-12-28 | `616830d` | `main` | `docs: record commit hash 4689c43 in master log and college report` | Recorded verified commit hash `4689c43` in both tracking files |
-| 35 | 2026-12-28 | *(pending commit)* | `main` | `docs(db): finalize DB Task 15 ER integration and 56-table audit` | Added `DB-Task-15-Complete-ER-Integration.md`; added `payment_allocations` in `DB-Task-08` (removed `payments.rent_id`); removed duplicate `user_id` from `replacement_candidates` in `DB-Task-11`; reconciled exact total to **56 tables**; updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 35 | 2026-12-28 | `c7d96ec` | `main` | `docs(db): finalize DB Task 15 ER integration and 56-table audit` | Added `DB-Task-15-Complete-ER-Integration.md`; added `payment_allocations` in `DB-Task-08` (removed `payments.rent_id`); removed duplicate `user_id` from `replacement_candidates` in `DB-Task-11`; reconciled exact total to **56 tables**; updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 
