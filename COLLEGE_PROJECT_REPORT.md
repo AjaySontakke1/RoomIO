@@ -401,6 +401,7 @@ erDiagram
 | `17a559d` | `docs: record commit hash d4e86d6 in master log` |
 | `158979c` | `docs(db): finalize DB Task 1 entity inventory and DB Task 2 auth schema` |
 | `b42c471` | `docs: record commit hash 158979c in master log and college report` |
+| `4921f32` | `docs(db): finalize DB Task 3 student, owner, and verification schema` |
 
 ---
 
