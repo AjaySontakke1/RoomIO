@@ -43,10 +43,10 @@
 | 10 | Rental Agreement, Leave & Replacement | `rental_agreements`, `leave_requests`, `replacement_candidates`, `replacement_proposals`, `replacement_approvals`, `leave_concessions`, `final_settlements`, `move_out_inspections`, `move_out_inspection_images` | Finalized in **DB Task 11** |
 | 11 | Reviews & Stay Checklists | `reviews`, `stay_checklists`, `checklist_items` | DB Task 12 |
 | 12 | AI Management | `ai_interactions`, `ai_recommendations`, `ai_listing_analyses`, `ai_complaint_analyses`, `ai_saved_budgets`, `ai_generated_descriptions` | Finalized in **DB Task 13** (covers all 7 AI features) |
-| 13 | Notifications | `notifications`, `notification_deliveries` | DB Task 14 |
-| 14 | Admin Management | `admin_action_logs`, `platform_settings`, `reported_reviews` | DB Task 14 |
+| 13 | Notifications | `notifications`, `notification_templates`, `notification_logs` | Finalized in **DB Task 14** |
+| 14 | Admin Management | `admin_activity_logs`, `system_settings`, `admin_announcements`, `reported_reviews` | Finalized in **DB Task 14** |
 
-**Total planned tables:** **50 tables** across 14 domains (updated from 48 in DB Task 13 after finalizing 6 AI tables; SQL executed in DB Task 16).
+**Total planned tables:** **52 tables** across 14 domains (updated from 50 in DB Task 14 after adding `notification_templates` and `admin_announcements` while retaining `reported_reviews`; SQL executed in DB Task 16).
 *(Note: `ai_review_summaries` from the earlier high-level blueprint can be added in DB Task 13 if review summary persistence is kept.)*
 
 ## 4. Confirmed Structural Decision
