@@ -10,9 +10,10 @@ RoomIO uses **MySQL 8.0** (`roomio_db`) with **Spring Data JPA (Hibernate)** and
 - [DB-Task-03-Student-Owner-Verification.md](DB-Task-03-Student-Owner-Verification.md) — **Finalized** (`student_profiles`, `owner_profiles`, `owner_verification_documents`, constraints, security rules, workflow & draft DDL)
 - [DB-Task-04-Property-Room-Amenities.md](DB-Task-04-Property-Room-Amenities.md) — **Finalized** (`properties`, `rooms` incl. `listing_status`, `room_images`, `amenities`, `room_amenities`, availability rules, constraints, indexes & draft DDL)
 - [DB-Task-05-Listing-Approval-Audit.md](DB-Task-05-Listing-Approval-Audit.md) — **Finalized** (`listing_approvals`, `listing_audit_logs`, `reported_listings`, status transitions, constraints & draft DDL)
+- [DB-Task-06-Search-Wishlist-Preferences.md](DB-Task-06-Search-Wishlist-Preferences.md) — **Finalized** (`student_preferences`, `wishlists`, Haversine distance & search workflow, constraints & draft DDL)
 
 ## Next Database Design Task
-- **DB Task 6:** Search, Wishlist & Student Preferences (`student_preferences`, `wishlists`)
+- **DB Task 7:** Booking & Room Availability (`bookings`, `booking_status_history`)
 
 ## Local Setup (No `.properties` Files Committed)
 1. Do **not** commit `application.properties` or any `.properties` files to GitHub (all `*.properties` and `*.properties.example` files are gitignored).
