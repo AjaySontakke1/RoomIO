@@ -15,9 +15,10 @@ RoomIO uses **MySQL 8.0** (`roomio_db`) with **Spring Data JPA (Hibernate)** and
 - [DB-Task-08-Payments-Receipts-Refunds.md](DB-Task-08-Payments-Receipts-Refunds.md) — **Finalized** (`payments`, `payment_transactions`, `receipts`, `refunds`, Razorpay verification, idempotency & draft DDL)
 - [DB-Task-09-Rent-Reminders.md](DB-Task-09-Rent-Reminders.md) — **Finalized** (`rents`, `rent_reminders`, 2-day reminder duplicate guard, partial-payment link & draft DDL)
 - [DB-Task-10-Complaints-Maintenance.md](DB-Task-10-Complaints-Maintenance.md) — **Finalized** (`complaints`, `complaint_images`, `maintenance_records`, `complaint_status_history`, lifecycle & draft DDL)
+- [DB-Task-11-Agreement-Leave-Replacement.md](DB-Task-11-Agreement-Leave-Replacement.md) — **Finalized** (9 tables: agreements, leave, replacement, mutual concession, settlement, inspections + `bookings.replaces_booking_id`)
 
 ## Next Database Design Task
-- **DB Task 11:** Rental Agreement, Leave, Replacement & Final Settlement (`rental_agreements`, `leave_requests`, `replacement_candidates`, `replacement_proposals`, `replacement_approvals`, `leave_concessions`, `final_settlements`, `move_out_inspections`)
+- **DB Task 12:** Reviews & Stay Checklists (`reviews`, `stay_checklists`, `checklist_items`)
 
 ## Local Setup (No `.properties` Files Committed)
 1. Do **not** commit `application.properties` or any `.properties` files to GitHub (all `*.properties` and `*.properties.example` files are gitignored).

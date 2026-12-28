@@ -17,7 +17,7 @@
 | **Platform** | Web Application (Backend First → React Frontend) |
 | **Architecture** | Modular Monolith (REST API + Layered Services) |
 | **Tech Stack** | Java 21 target, Spring Boot `3.5.5`, Maven, MySQL `8.0`, Spring Security + JWT, React.js + Vite + Bootstrap 5, Razorpay, OpenAI/LLM Provider |
-| **Current Phase** | Phase 1 – Foundation & **Database Design (DB Tasks 1–10 Finalized; DB Task 11 Next)** |
+| **Current Phase** | Phase 1 – Foundation & **Database Design (DB Tasks 1–11 Finalized; DB Task 12 Next)** |
 | **Report Last Updated** | 2026-12-28 |
 | **Academic Guide / Mentor** | *`[Add Faculty Guide Name]`* |
 | **College / Department** | *`[Add College & Department Name]`* |
@@ -282,7 +282,7 @@ flowchart LR
 ### Database Design Task Status
 | Task | Focus | Status | Reference |
 |---|---|---|---|
-| **DB Task 1** | Entity inventory & DB standards (14 domains, 47 tables) | **Completed (Design Finalized)** | [DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) |
+| **DB Task 1** | Entity inventory & DB standards (14 domains, 48 tables) | **Completed (Design Finalized)** | [DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) |
 | **DB Task 2** | Auth tables (`users`, `roles`, `user_roles`, `email_verification_tokens`, `password_reset_tokens`) | **Completed (Design Finalized)** | [DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md) |
 | **DB Task 3** | Student, owner & verification profiles (`student_profiles`, `owner_profiles`, `owner_verification_documents`) | **Completed (Design Finalized)** | [DB-Task-03-Student-Owner-Verification.md](documentation/04-Database-Design/DB-Task-03-Student-Owner-Verification.md) |
 | **DB Task 4** | Property, room, images & amenities (`properties`, `rooms`, `room_images`, `amenities`, `room_amenities`) | **Completed (Design Finalized)** | [DB-Task-04-Property-Room-Amenities.md](documentation/04-Database-Design/DB-Task-04-Property-Room-Amenities.md) |
@@ -292,8 +292,9 @@ flowchart LR
 | **DB Task 8** | Payments, transactions, receipts & refunds (`payments`, `payment_transactions`, `receipts`, `refunds`) | **Completed (Design Finalized)** | [DB-Task-08-Payments-Receipts-Refunds.md](documentation/04-Database-Design/DB-Task-08-Payments-Receipts-Refunds.md) |
 | **DB Task 9** | Monthly rent & reminders (`rents`, `rent_reminders`, 2-day rule & duplicate guard) | **Completed (Design Finalized)** | [DB-Task-09-Rent-Reminders.md](documentation/04-Database-Design/DB-Task-09-Rent-Reminders.md) |
 | **DB Task 10** | Complaints & maintenance (`complaints`, `complaint_images`, `maintenance_records`, `complaint_status_history`) | **Completed (Design Finalized)** | [DB-Task-10-Complaints-Maintenance.md](documentation/04-Database-Design/DB-Task-10-Complaints-Maintenance.md) |
-| DB Task 11 | Rental agreement, leave, replacement & settlement (8 tables) | Next | – |
-| DB Tasks 12–15 | Reviews, AI, notifications, admin, final ER | Pending | – |
+| **DB Task 11** | Rental agreement, leave, replacement & settlement (9 tables + `bookings.replaces_booking_id`) | **Completed (Design Finalized)** | [DB-Task-11-Agreement-Leave-Replacement.md](documentation/04-Database-Design/DB-Task-11-Agreement-Leave-Replacement.md) |
+| DB Task 12 | Reviews & stay checklists (3 tables) | Next | – |
+| DB Tasks 13–15 | AI tables, notifications/admin, final ER | Pending | – |
 | DB Task 16 | Execute SQL schema in MySQL `roomio_db` & verify | Pending | – |
 
 ### Key DB Task 2, 3 & 4 Refinements
@@ -308,6 +309,7 @@ flowchart LR
 - Added deferred FKs `rent_id` on `payments` & `leave_request_id` on `refunds`, `signature_verified` flag, `UNIQUE (payment_id)` idempotent receipts, and indexed (non-unique) `gateway_order_id` for Razorpay retry support.
 - Added `DAY(billing_month) = 1`, exact total formula & `paid_amount <= total_amount` `CHECK`s on `rents`, plus `reminder_window` + `UNIQUE (rent_id, reminder_type, reminder_window)` duplicate guard on `rent_reminders`.
 - Added append-only `complaint_status_history` (47 tables total), nullable `maintenance_records.complaint_id` (preventive maintenance), and `external_vendor_name`.
+- Added `bookings.replaces_booking_id`, `move_out_inspection_images` (48 tables total), `exit_method`, `1:0..1` uniqueness, and deterministic settlement formula (`total_payable = 0 OR refund_amount = 0`).
 
 ```mermaid
 erDiagram
@@ -341,7 +343,7 @@ erDiagram
 - **Booking & Payments (Finalized – DB Tasks 7–8):** `bookings`, `booking_status_history`, `payments`, `payment_transactions`, `receipts`, `refunds`
 - **Rent (Finalized – DB Task 9):** `rents`, `rent_reminders`
 - **Complaints & Maintenance (Finalized – DB Task 10):** `complaints`, `complaint_images`, `maintenance_records`, `complaint_status_history`
-- **Agreement, Leave & Replacement:** `rental_agreements`, `leave_requests`, `replacement_candidates`, `replacement_proposals`, `replacement_approvals`, `leave_concessions`, `final_settlements`, `move_out_inspections`
+- **Agreement, Leave & Replacement (Finalized – DB Task 11):** `rental_agreements`, `leave_requests`, `replacement_candidates`, `replacement_proposals`, `replacement_approvals`, `leave_concessions`, `final_settlements`, `move_out_inspections`, `move_out_inspection_images` (+ `bookings.replaces_booking_id`)
 - **Reviews & Checklists:** `reviews`, `stay_checklists`, `checklist_items`
 - **AI:** `ai_interactions`, `ai_recommendations`, `ai_analyses`, `ai_complaint_analyses`
 - **Notifications & Admin:** `notifications`, `notification_deliveries`, `admin_action_logs`, `platform_settings`, `reported_reviews`
@@ -400,7 +402,7 @@ erDiagram
   - *Verification (`TC-1.4-01`):* `mvn -f backend/pom.xml -o compile` → **`BUILD SUCCESS`** (`1.647 s`).
   - *Verification:* `git ls-files "*properties*"` returned **empty** (0 tracked `.properties` files).
 - **Documentation & Tracking Setup:** Created [PROJECT_MASTER_LOG.md](PROJECT_MASTER_LOG.md), [COLLEGE_PROJECT_REPORT.md](COLLEGE_PROJECT_REPORT.md), and [AGENTS.md](AGENTS.md).
-- **Database Design – DB Task 1–10 (`Completed – Design Finalized`):** Documented 14-domain / 47-table inventory ([DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md)), 5 auth tables ([DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md)), 3 profile/verification tables ([DB-Task-03-Student-Owner-Verification.md](documentation/04-Database-Design/DB-Task-03-Student-Owner-Verification.md)), 5 property/room/amenity tables incl. `listing_status` ([DB-Task-04-Property-Room-Amenities.md](documentation/04-Database-Design/DB-Task-04-Property-Room-Amenities.md)), 3 listing approval/audit/report tables ([DB-Task-05-Listing-Approval-Audit.md](documentation/04-Database-Design/DB-Task-05-Listing-Approval-Audit.md)), 2 search/wishlist/preference tables ([DB-Task-06-Search-Wishlist-Preferences.md](documentation/04-Database-Design/DB-Task-06-Search-Wishlist-Preferences.md)), 2 booking/history tables ([DB-Task-07-Booking-Availability.md](documentation/04-Database-Design/DB-Task-07-Booking-Availability.md)), 4 payment/receipt/refund tables ([DB-Task-08-Payments-Receipts-Refunds.md](documentation/04-Database-Design/DB-Task-08-Payments-Receipts-Refunds.md)), 2 rent/reminder tables ([DB-Task-09-Rent-Reminders.md](documentation/04-Database-Design/DB-Task-09-Rent-Reminders.md)), and 4 complaint/maintenance/history tables ([DB-Task-10-Complaints-Maintenance.md](documentation/04-Database-Design/DB-Task-10-Complaints-Maintenance.md)). *No SQL executed in MySQL yet (DB Task 16).*
+- **Database Design – DB Task 1–11 (`Completed – Design Finalized`):** Documented 14-domain / 48-table inventory ([DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md)), auth (5), profiles/verification (3), property/rooms/amenities (5 incl. `listing_status`), listing approval/audit/reports (3), search/wishlist/preferences (2), bookings/history (2 incl. `replaces_booking_id`), payments/receipts/refunds (4), rent/reminders (2), complaints/maintenance/history (4), and agreement/leave/replacement/settlement/inspections (9) ([DB-Task-11-Agreement-Leave-Replacement.md](documentation/04-Database-Design/DB-Task-11-Agreement-Leave-Replacement.md)). *No SQL executed in MySQL yet (DB Task 16).*
 
 ### Verified Git Commit Milestones (`main`)
 | Commit | Summary |
@@ -430,6 +432,7 @@ erDiagram
 | `6747f53` | `docs(db): finalize DB Task 9 monthly rent and reminders schema` |
 | `7080c67` | `docs: record commit hash 6747f53 in master log and college report` |
 | `81de20c` | `docs(db): finalize DB Task 10 complaints and maintenance schema` |
+| `fca852e` | `docs: record commit hash 81de20c in master log and college report` |
 
 ---
 

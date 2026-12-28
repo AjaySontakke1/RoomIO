@@ -16,6 +16,7 @@ erDiagram
         BIGINT id PK
         BIGINT student_id FK
         BIGINT room_id FK
+        BIGINT replaces_booking_id FK
         VARCHAR booking_reference UK
         DATE start_date
         DATE end_date
@@ -57,6 +58,7 @@ Stores student booking requests and **financial term snapshots** (`monthly_rent`
 | `id` | `BIGINT` | NO | `AUTO_INCREMENT` | `PRIMARY KEY` |
 | `student_id` | `BIGINT` | NO | – | `FK → student_profiles(id) ON DELETE RESTRICT` |
 | `room_id` | `BIGINT` | NO | – | `FK → rooms(id) ON DELETE RESTRICT` |
+| `replaces_booking_id` | `BIGINT` | YES | `NULL` | Self-referencing `FK → bookings(id) ON DELETE SET NULL` *(added per DB Task 11 – links replacement booking to outgoing booking)* |
 | `booking_reference` | `VARCHAR(50)` | NO | – | `UNIQUE` (`uk_bookings_reference`), human-readable ID (e.g., `RIO-BK-2026-0001`) |
 | `start_date` | `DATE` | NO | – | Expected move-in date |
 | `end_date` | `DATE` | YES | `NULL` | Expected move-out date (`NULL` = open-ended stay) |
@@ -151,6 +153,7 @@ CREATE TABLE bookings (
     id BIGINT NOT NULL AUTO_INCREMENT,
     student_id BIGINT NOT NULL,
     room_id BIGINT NOT NULL,
+    replaces_booking_id BIGINT NULL,
     booking_reference VARCHAR(50) NOT NULL,
     start_date DATE NOT NULL,
     end_date DATE NULL,
@@ -174,6 +177,7 @@ CREATE TABLE bookings (
     CONSTRAINT uk_bookings_reference UNIQUE (booking_reference),
     CONSTRAINT fk_bookings_student FOREIGN KEY (student_id) REFERENCES student_profiles (id) ON DELETE RESTRICT,
     CONSTRAINT fk_bookings_room FOREIGN KEY (room_id) REFERENCES rooms (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_bookings_replaces FOREIGN KEY (replaces_booking_id) REFERENCES bookings (id) ON DELETE SET NULL,
     CONSTRAINT chk_bookings_dates CHECK (end_date IS NULL OR start_date < end_date),
     CONSTRAINT chk_bookings_occupants CHECK (occupants >= 1),
     CONSTRAINT chk_bookings_rent CHECK (monthly_rent >= 0),
