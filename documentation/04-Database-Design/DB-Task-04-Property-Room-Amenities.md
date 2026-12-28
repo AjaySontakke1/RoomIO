@@ -44,6 +44,7 @@ erDiagram
         BOOLEAN furnished
         TEXT description
         VARCHAR availability_status
+        VARCHAR listing_status
         DATETIME created_at
         DATETIME updated_at
     }
@@ -114,6 +115,7 @@ Individual rooms inside a property (`1 Property → N Rooms`). Listing moderatio
 | `furnished` | `BOOLEAN` | NO | `FALSE` | Furnishing flag |
 | `description` | `TEXT` | YES | `NULL` | Editable room description (manual or AI-assisted draft) |
 | `availability_status` | `VARCHAR(30)` | NO | `'AVAILABLE'` | `CHECK (availability_status IN ('AVAILABLE', 'RESERVED', 'FULL', 'UNAVAILABLE'))` |
+| `listing_status` | `VARCHAR(30)` | NO | `'DRAFT'` | `CHECK (listing_status IN ('DRAFT', 'PENDING_APPROVAL', 'PUBLISHED', 'REJECTED', 'UNPUBLISHED', 'SUSPENDED'))` *(added per DB Task 5)* |
 | `created_at` | `DATETIME` | NO | `CURRENT_TIMESTAMP` | Created timestamp |
 | `updated_at` | `DATETIME` | NO | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Updated timestamp |
 
@@ -121,6 +123,7 @@ Individual rooms inside a property (`1 Property → N Rooms`). Listing moderatio
 - `UNIQUE (property_id, room_number)` (`uk_rooms_property_room_number`)
 - `idx_rooms_property_id` (`property_id`)
 - `idx_rooms_status_rent` (`availability_status`, `monthly_rent`)
+- `idx_rooms_search` (`listing_status`, `availability_status`, `monthly_rent`)
 - `idx_rooms_room_type` (`room_type`)
 
 **Room Availability Rule:**
@@ -226,6 +229,7 @@ CREATE TABLE rooms (
     furnished BOOLEAN NOT NULL DEFAULT FALSE,
     description TEXT NULL,
     availability_status VARCHAR(30) NOT NULL DEFAULT 'AVAILABLE',
+    listing_status VARCHAR(30) NOT NULL DEFAULT 'DRAFT',
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
@@ -237,8 +241,10 @@ CREATE TABLE rooms (
     CONSTRAINT chk_room_capacity CHECK (capacity >= 1),
     CONSTRAINT chk_room_available_beds CHECK (available_beds >= 0 AND available_beds <= capacity),
     CONSTRAINT chk_room_availability_status CHECK (availability_status IN ('AVAILABLE', 'RESERVED', 'FULL', 'UNAVAILABLE')),
+    CONSTRAINT chk_room_listing_status CHECK (listing_status IN ('DRAFT', 'PENDING_APPROVAL', 'PUBLISHED', 'REJECTED', 'UNPUBLISHED', 'SUSPENDED')),
     INDEX idx_rooms_property_id (property_id),
     INDEX idx_rooms_status_rent (availability_status, monthly_rent),
+    INDEX idx_rooms_search (listing_status, availability_status, monthly_rent),
     INDEX idx_rooms_room_type (room_type)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

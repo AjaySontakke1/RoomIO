@@ -8,10 +8,11 @@ RoomIO uses **MySQL 8.0** (`roomio_db`) with **Spring Data JPA (Hibernate)** and
 - [DB-Task-01-Entity-Inventory.md](DB-Task-01-Entity-Inventory.md) — **Finalized** (14 domains, 46 planned tables, global DB standards, `1 Owner → N Properties → N Rooms`)
 - [DB-Task-02-User-Auth-Design.md](DB-Task-02-User-Auth-Design.md) — **Finalized** (`users`, `roles`, `user_roles`, `email_verification_tokens`, `password_reset_tokens`, constraints, indexes, ER diagram & draft DDL)
 - [DB-Task-03-Student-Owner-Verification.md](DB-Task-03-Student-Owner-Verification.md) — **Finalized** (`student_profiles`, `owner_profiles`, `owner_verification_documents`, constraints, security rules, workflow & draft DDL)
-- [DB-Task-04-Property-Room-Amenities.md](DB-Task-04-Property-Room-Amenities.md) — **Finalized** (`properties`, `rooms`, `room_images`, `amenities`, `room_amenities`, availability rules, constraints, indexes & draft DDL)
+- [DB-Task-04-Property-Room-Amenities.md](DB-Task-04-Property-Room-Amenities.md) — **Finalized** (`properties`, `rooms` incl. `listing_status`, `room_images`, `amenities`, `room_amenities`, availability rules, constraints, indexes & draft DDL)
+- [DB-Task-05-Listing-Approval-Audit.md](DB-Task-05-Listing-Approval-Audit.md) — **Finalized** (`listing_approvals`, `listing_audit_logs`, `reported_listings`, status transitions, constraints & draft DDL)
 
 ## Next Database Design Task
-- **DB Task 5:** Listing Approval & Audit (`listing_approvals`, `listing_audit_logs`, `reported_listings`)
+- **DB Task 6:** Search, Wishlist & Student Preferences (`student_preferences`, `wishlists`)
 
 ## Local Setup (No `.properties` Files Committed)
 1. Do **not** commit `application.properties` or any `.properties` files to GitHub (all `*.properties` and `*.properties.example` files are gitignored).

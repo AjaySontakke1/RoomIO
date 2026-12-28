@@ -17,7 +17,7 @@
 | **Platform** | Web Application (Backend First → React Frontend) |
 | **Architecture** | Modular Monolith (REST API + Layered Services) |
 | **Tech Stack** | Java 21 target, Spring Boot `3.5.5`, Maven, MySQL `8.0`, Spring Security + JWT, React.js + Vite + Bootstrap 5, Razorpay, OpenAI/LLM Provider |
-| **Current Phase** | Phase 1 – Foundation & **Database Design (DB Tasks 1–4 Finalized; DB Task 5 Next)** |
+| **Current Phase** | Phase 1 – Foundation & **Database Design (DB Tasks 1–5 Finalized; DB Task 6 Next)** |
 | **Report Last Updated** | 2026-12-28 |
 | **Academic Guide / Mentor** | *`[Add Faculty Guide Name]`* |
 | **College / Department** | *`[Add College & Department Name]`* |
@@ -286,8 +286,9 @@ flowchart LR
 | **DB Task 2** | Auth tables (`users`, `roles`, `user_roles`, `email_verification_tokens`, `password_reset_tokens`) | **Completed (Design Finalized)** | [DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md) |
 | **DB Task 3** | Student, owner & verification profiles (`student_profiles`, `owner_profiles`, `owner_verification_documents`) | **Completed (Design Finalized)** | [DB-Task-03-Student-Owner-Verification.md](documentation/04-Database-Design/DB-Task-03-Student-Owner-Verification.md) |
 | **DB Task 4** | Property, room, images & amenities (`properties`, `rooms`, `room_images`, `amenities`, `room_amenities`) | **Completed (Design Finalized)** | [DB-Task-04-Property-Room-Amenities.md](documentation/04-Database-Design/DB-Task-04-Property-Room-Amenities.md) |
-| DB Task 5 | Listing approval, audit & reported listings (3 tables) | Next | – |
-| DB Tasks 6–15 | Search, booking, payments, rent, complaints, leave/replacement, reviews, AI, notifications, admin, final ER | Pending | – |
+| **DB Task 5** | Listing approval, audit & reported listings (`listing_approvals`, `listing_audit_logs`, `reported_listings` + `rooms.listing_status`) | **Completed (Design Finalized)** | [DB-Task-05-Listing-Approval-Audit.md](documentation/04-Database-Design/DB-Task-05-Listing-Approval-Audit.md) |
+| DB Task 6 | Search, wishlist & student preferences (2 tables) | Next | – |
+| DB Tasks 7–15 | Booking, payments, rent, complaints, leave/replacement, reviews, AI, notifications, admin, final ER | Pending | – |
 | DB Task 16 | Execute SQL schema in MySQL `roomio_db` & verify | Pending | – |
 
 ### Key DB Task 2, 3 & 4 Refinements
@@ -296,6 +297,7 @@ flowchart LR
 - Added `NOT NULL`, `DEFAULT`, `CHECK (account_status IN ('PENDING', 'ACTIVE', 'BLOCKED'))`, foreign key `ON DELETE` rules, and lookup indexes.
 - Added `verified_by` (nullable FK → `users.id`) on `owner_profiles` for overall verification auditing; private UUID-based `document_path` storage; `ON DELETE SET NULL` to preserve review history.
 - Added `area` & coordinate bounds on `properties`; `title`, `UNIQUE (property_id, room_number)`, `RESERVED`, and `available_beds <= capacity` `CHECK` on `rooms`; `ON DELETE RESTRICT` to protect booking/payment history.
+- Added `rooms.listing_status` (`DRAFT`, `PENDING_APPROVAL`, `PUBLISHED`, `REJECTED`, `UNPUBLISHED`, `SUSPENDED`) + composite search index; added `approval_mode` (`AUTO_VERIFIED_OWNER` vs `ADMIN_REVIEW`) on `listing_approvals` and append-only `listing_audit_logs`.
 
 ```mermaid
 erDiagram
@@ -324,7 +326,7 @@ erDiagram
 - **Auth & Users (Finalized):** `users`, `roles`, `user_roles`, `email_verification_tokens`, `password_reset_tokens`
 - **Student & Owner Profiles (Finalized – DB Task 3):** `student_profiles`, `owner_profiles`, `owner_verification_documents`
 - **Property & Rooms (Finalized – DB Task 4):** `properties`, `rooms`, `room_images`, `amenities`, `room_amenities`
-- **Listing Approval:** `listing_approvals`, `listing_audit_logs`, `reported_listings`
+- **Listing Approval (Finalized – DB Task 5):** `listing_approvals`, `listing_audit_logs`, `reported_listings` (+ `rooms.listing_status`)
 - **Search & Preferences:** `student_preferences`, `wishlists`
 - **Booking & Payments:** `bookings`, `booking_status_history`, `payments`, `payment_transactions`, `receipts`, `refunds`
 - **Rent:** `rents`, `rent_reminders`
@@ -388,7 +390,7 @@ erDiagram
   - *Verification (`TC-1.4-01`):* `mvn -f backend/pom.xml -o compile` → **`BUILD SUCCESS`** (`1.647 s`).
   - *Verification:* `git ls-files "*properties*"` returned **empty** (0 tracked `.properties` files).
 - **Documentation & Tracking Setup:** Created [PROJECT_MASTER_LOG.md](PROJECT_MASTER_LOG.md), [COLLEGE_PROJECT_REPORT.md](COLLEGE_PROJECT_REPORT.md), and [AGENTS.md](AGENTS.md).
-- **Database Design – DB Task 1–4 (`Completed – Design Finalized`):** Documented 14-domain / 46-table inventory ([DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md)), 5 auth tables ([DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md)), 3 profile/verification tables ([DB-Task-03-Student-Owner-Verification.md](documentation/04-Database-Design/DB-Task-03-Student-Owner-Verification.md)), and 5 property/room/amenity tables ([DB-Task-04-Property-Room-Amenities.md](documentation/04-Database-Design/DB-Task-04-Property-Room-Amenities.md)). *No SQL executed in MySQL yet (DB Task 16).*
+- **Database Design – DB Task 1–5 (`Completed – Design Finalized`):** Documented 14-domain / 46-table inventory ([DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md)), 5 auth tables ([DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md)), 3 profile/verification tables ([DB-Task-03-Student-Owner-Verification.md](documentation/04-Database-Design/DB-Task-03-Student-Owner-Verification.md)), 5 property/room/amenity tables incl. `listing_status` ([DB-Task-04-Property-Room-Amenities.md](documentation/04-Database-Design/DB-Task-04-Property-Room-Amenities.md)), and 3 listing approval/audit/report tables ([DB-Task-05-Listing-Approval-Audit.md](documentation/04-Database-Design/DB-Task-05-Listing-Approval-Audit.md)). *No SQL executed in MySQL yet (DB Task 16).*
 
 ### Verified Git Commit Milestones (`main`)
 | Commit | Summary |
@@ -406,6 +408,7 @@ erDiagram
 | `4921f32` | `docs(db): finalize DB Task 3 student, owner, and verification schema` |
 | `549deff` | `docs: record commit hash 4921f32 in master log and college report` |
 | `c049023` | `docs(db): finalize DB Task 4 property, room, and amenities schema` |
+| `974d03e` | `docs: record commit hash c049023 in master log and college report` |
 
 ---
 
