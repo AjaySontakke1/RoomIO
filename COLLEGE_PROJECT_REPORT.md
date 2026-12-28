@@ -17,7 +17,7 @@
 | **Platform** | Web Application (Backend First → React Frontend) |
 | **Architecture** | Modular Monolith (REST API + Layered Services) |
 | **Tech Stack** | Java 21 target, Spring Boot `3.5.5`, Maven, MySQL `8.0`, Spring Security + JWT, React.js + Vite + Bootstrap 5, Razorpay, OpenAI/LLM Provider |
-| **Current Phase** | Phase 1 – Foundation & Setup (**Module 1: In Progress**) |
+| **Current Phase** | Phase 1 – Foundation & **Database Design (DB Tasks 1–2 Finalized; DB Task 3 Next)** |
 | **Report Last Updated** | 2026-12-28 |
 | **Academic Guide / Mentor** | *`[Add Faculty Guide Name]`* |
 | **College / Department** | *`[Add College & Department Name]`* |
@@ -274,10 +274,31 @@ flowchart LR
 
 ---
 
-## 7. Planned Database Design Summary (MySQL 8.0)
+## 7. Database Design Progress & Summary (`roomio_db` – MySQL 8.0)
+
+> **Development Order Update:** Full database design (**DB Tasks 1–16**) is being finalized **before** writing JPA entities, repositories, and REST APIs. **No SQL tables have been executed in MySQL yet** (scheduled for DB Task 16).
+> **Confirmed Structural Rule:** **1 Owner → N Properties → N Rooms** · PK: `BIGINT AUTO_INCREMENT` · Money: `DECIMAL(12,2)` · Dates: `DATE` / `DATETIME`.
+
+### Database Design Task Status
+| Task | Focus | Status | Reference |
+|---|---|---|---|
+| **DB Task 1** | Entity inventory & DB standards (14 domains, 46 tables) | **Completed (Design Finalized)** | [DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) |
+| **DB Task 2** | Auth tables (`users`, `roles`, `user_roles`, `email_verification_tokens`, `password_reset_tokens`) | **Completed (Design Finalized)** | [DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md) |
+| DB Task 3 | Student, owner & verification profiles (3 tables) | Next | – |
+| DB Tasks 4–15 | Rooms, listings, search, booking, payments, rent, complaints, leave/replacement, reviews, AI, notifications, admin, final ER | Pending | – |
+| DB Task 16 | Execute SQL schema in MySQL `roomio_db` & verify | Pending | – |
+
+### Key DB Task 2 Refinements
+- Standardized roles to `ROLE_STUDENT`, `ROLE_OWNER`, `ROLE_ADMIN` (Spring Security convention).
+- Stored SHA-256 `token_hash` (not raw tokens) for both email verification and password reset tables.
+- Added `NOT NULL`, `DEFAULT`, `CHECK (account_status IN ('PENDING', 'ACTIVE', 'BLOCKED'))`, foreign key `ON DELETE` rules, and lookup indexes.
 
 ```mermaid
 erDiagram
+    USERS ||--o{ USER_ROLES : assigned
+    ROLES ||--o{ USER_ROLES : granted_to
+    USERS ||--o{ EMAIL_VERIFICATION_TOKENS : has
+    USERS ||--o{ PASSWORD_RESET_TOKENS : has
     USER ||--o| STUDENT_PROFILE : has
     USER ||--o| OWNER_PROFILE : has
     OWNER_PROFILE ||--o{ PROPERTY : owns
@@ -296,12 +317,18 @@ erDiagram
     LEAVE_REQUEST ||--o| FINAL_SETTLEMENT : generates
 ```
 
-- **Auth & Users:** `User`, `StudentProfile`, `OwnerProfile`, `EmailVerificationToken`, `PasswordResetToken`, `OwnerVerificationDocument`
-- **Property & Rooms:** `Property`, `Room`, `RoomImage`, `Amenity`, `RoomAmenity`, `ListingApproval`, `ListingAuditLog`
-- **Booking & Payments:** `Booking`, `Payment`, `PaymentTransaction`, `Receipt`, `Rent`, `RentReminder`, `Refund`
-- **Stay, Leave & Replacement:** `Wishlist`, `Complaint`, `ComplaintImage`, `RentalAgreement`, `LeaveRequest`, `ReplacementCandidate`, `ReplacementProposal`, `ReplacementApproval`, `LeaveConcession`, `FinalSettlement`, `MoveOutInspection`, `Review`, `StayChecklist`, `ChecklistItem`, `MaintenanceRecord`
-- **AI:** `StudentPreference`, `AIAnalysis`, `AIInteraction`, `AIRecommendation`, `AIComplaintAnalysis`, `AIReviewSummary`
-- **Admin & Notifications:** `Notification`, `NotificationDelivery`, `AdminActionLog`, `PlatformSetting`, `ReportedListing`, `ReportedReview`
+- **Auth & Users (Finalized):** `users`, `roles`, `user_roles`, `email_verification_tokens`, `password_reset_tokens`
+- **Student & Owner Profiles:** `student_profiles`, `owner_profiles`, `owner_verification_documents`
+- **Property & Rooms:** `properties`, `rooms`, `room_images`, `amenities`, `room_amenities`
+- **Listing Approval:** `listing_approvals`, `listing_audit_logs`, `reported_listings`
+- **Search & Preferences:** `student_preferences`, `wishlists`
+- **Booking & Payments:** `bookings`, `booking_status_history`, `payments`, `payment_transactions`, `receipts`, `refunds`
+- **Rent:** `rents`, `rent_reminders`
+- **Complaints & Maintenance:** `complaints`, `complaint_images`, `maintenance_records`
+- **Agreement, Leave & Replacement:** `rental_agreements`, `leave_requests`, `replacement_candidates`, `replacement_proposals`, `replacement_approvals`, `leave_concessions`, `final_settlements`, `move_out_inspections`
+- **Reviews & Checklists:** `reviews`, `stay_checklists`, `checklist_items`
+- **AI:** `ai_interactions`, `ai_recommendations`, `ai_analyses`, `ai_complaint_analyses`
+- **Notifications & Admin:** `notifications`, `notification_deliveries`, `admin_action_logs`, `platform_settings`, `reported_reviews`
 
 ---
 
@@ -357,6 +384,7 @@ erDiagram
   - *Verification (`TC-1.4-01`):* `mvn -f backend/pom.xml -o compile` → **`BUILD SUCCESS`** (`1.647 s`).
   - *Verification:* `git ls-files "*properties*"` returned **empty** (0 tracked `.properties` files).
 - **Documentation & Tracking Setup:** Created [PROJECT_MASTER_LOG.md](PROJECT_MASTER_LOG.md), [COLLEGE_PROJECT_REPORT.md](COLLEGE_PROJECT_REPORT.md), and [AGENTS.md](AGENTS.md).
+- **Database Design – DB Task 1 & DB Task 2 (`Completed – Design Finalized`):** Documented 14-domain / 46-table inventory ([DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md)) and finalized 5 authentication tables with constraints, indexes, ER diagram & draft MySQL DDL ([DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md)). *No SQL executed in MySQL yet (DB Task 16).*
 
 ### Verified Git Commit Milestones (`main`)
 | Commit | Summary |
@@ -367,6 +395,8 @@ erDiagram
 | `2723ce5` | `docs: record Task 1.4 commit hash 8fadbc1 in master log` |
 | `7d8bd57` | `chore: exclude all .properties files from git tracking` |
 | `b111456` | `docs: record commit hash 7d8bd57 in master log` |
+| `d4e86d6` | `docs: add comprehensive COLLEGE_PROJECT_REPORT.md for college submissions` |
+| `17a559d` | `docs: record commit hash d4e86d6 in master log` |
 
 ---
 

@@ -226,14 +226,45 @@ RoomIO/
 
 ---
 
-## 6. Planned Database Entity Inventory
+## 6. Database Design Roadmap & Entity Inventory (`roomio_db` – MySQL 8.0)
 
-- **Auth & Users:** `User`, `StudentProfile`, `OwnerProfile`, `EmailVerificationToken`, `PasswordResetToken`, `OwnerVerificationDocument`
-- **Property & Rooms:** `Property`, `Room`, `RoomImage`, `Amenity`, `RoomAmenity`, `ListingApproval`, `ListingAuditLog`
-- **Booking & Payments:** `Booking`, `Payment`, `PaymentTransaction`, `Receipt`, `Rent`, `RentReminder`, `Refund`
-- **Stay Management:** `Wishlist`, `Complaint`, `ComplaintImage`, `RentalAgreement`, `LeaveRequest`, `ReplacementCandidate`, `ReplacementProposal`, `ReplacementApproval`, `LeaveConcession`, `FinalSettlement`, `MoveOutInspection`, `Review`, `StayChecklist`, `ChecklistItem`, `MaintenanceRecord`
-- **AI Entities:** `StudentPreference`, `AIAnalysis`, `AIInteraction`, `AIRecommendation`, `AIComplaintAnalysis`, `AIReviewSummary`
-- **Admin & Notifications:** `Notification`, `NotificationDelivery`, `AdminActionLog`, `PlatformSetting`, `ReportedListing`, `ReportedReview`
+> **Updated Development Order:** Complete **DB Tasks 1–16** before coding JPA entities, repositories, and APIs. **No SQL tables have been created in MySQL yet** (scheduled for DB Task 16).
+> **Confirmed Rule:** **1 Owner → N Properties → N Rooms** · PK: `BIGINT AUTO_INCREMENT` · Money: `DECIMAL(12,2)` · Dates: `DATE` / `DATETIME`.
+
+| DB Task | Scope | Status | Document |
+|---|---|---|---|
+| **DB Task 1** | Identify all entities & modules (14 domains, 46 tables) | `Completed (Design Finalized)` | [DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) |
+| **DB Task 2** | User, authentication & roles (5 tables, constraints, ER, draft DDL) | `Completed (Design Finalized)` | [DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md) |
+| DB Task 3 | Student, owner & owner verification (3 tables) | `Next` | – |
+| DB Task 4 | Property, room, images & amenities (5 tables) | `Pending` | – |
+| DB Task 5 | Listing approval, audit & reported listings (3 tables) | `Pending` | – |
+| DB Task 6 | Search, wishlist & student preferences (2 tables) | `Pending` | – |
+| DB Task 7 | Booking & status history (2 tables) | `Pending` | – |
+| DB Task 8 | Payments, transactions, receipts & refunds (4 tables) | `Pending` | – |
+| DB Task 9 | Monthly rent & reminders (2 tables) | `Pending` | – |
+| DB Task 10 | Complaints & maintenance (3 tables) | `Pending` | – |
+| DB Task 11 | Rental agreement, leave, replacement & settlement (8 tables) | `Pending` | – |
+| DB Task 12 | Reviews & stay checklists (3 tables) | `Pending` | – |
+| DB Task 13 | AI-related tables (4 tables) | `Pending` | – |
+| DB Task 14 | Notifications & admin tables (5 tables) | `Pending` | – |
+| DB Task 15 | Final ER diagram & relationships | `Pending` | – |
+| DB Task 16 | SQL table creation & database verification in MySQL | `Pending` | – |
+
+### High-Level Entity Inventory (46 Planned Tables)
+- **Auth & Users (DB Task 2 – Finalized):** `users`, `roles`, `user_roles`, `email_verification_tokens`, `password_reset_tokens`
+- **Student & Owner Profiles (DB Task 3):** `student_profiles`, `owner_profiles`, `owner_verification_documents`
+- **Property & Rooms (DB Task 4):** `properties`, `rooms`, `room_images`, `amenities`, `room_amenities`
+- **Listing Approval (DB Task 5):** `listing_approvals`, `listing_audit_logs`, `reported_listings`
+- **Search & Preferences (DB Task 6):** `student_preferences`, `wishlists` *(comparison computed dynamically)*
+- **Booking (DB Task 7):** `bookings`, `booking_status_history`
+- **Payments (DB Task 8):** `payments`, `payment_transactions`, `receipts`, `refunds`
+- **Rent (DB Task 9):** `rents`, `rent_reminders`
+- **Complaints & Maintenance (DB Task 10):** `complaints`, `complaint_images`, `maintenance_records`
+- **Agreement, Leave & Replacement (DB Task 11):** `rental_agreements`, `leave_requests`, `replacement_candidates`, `replacement_proposals`, `replacement_approvals`, `leave_concessions`, `final_settlements`, `move_out_inspections`
+- **Reviews & Checklists (DB Task 12):** `reviews`, `stay_checklists`, `checklist_items`
+- **AI (DB Task 13):** `ai_interactions`, `ai_recommendations`, `ai_analyses`, `ai_complaint_analyses`
+- **Notifications (DB Task 14):** `notifications`, `notification_deliveries`
+- **Admin (DB Task 14):** `admin_action_logs`, `platform_settings`, `reported_reviews`
 
 ---
 
@@ -328,6 +359,8 @@ RoomIO/
 | 5 | 2026-12-28 | `7d8bd57` | `main` | `chore: exclude all .properties files from git tracking` | Untracked `application.properties` (kept locally), removed `application-local.properties.example`, updated `.gitignore`, `backend/.gitignore`, `AGENTS.md`, READMEs, and `PROJECT_MASTER_LOG.md` |
 | 6 | 2026-12-28 | `b111456` | `main` | `docs: record commit hash 7d8bd57 in master log` | Recorded verified commit hash `7d8bd57` in `PROJECT_MASTER_LOG.md` |
 | 7 | 2026-12-28 | `d4e86d6` | `main` | `docs: add comprehensive COLLEGE_PROJECT_REPORT.md for college submissions` | Added `COLLEGE_PROJECT_REPORT.md` (all modules, features, problems solved, diagrams, feasibility, weekly report template) and linked it from `README.md`, `AGENTS.md`, `PROJECT_MASTER_LOG.md`, and `documentation/10-Final-Report/README.md` |
+| 8 | 2026-12-28 | `17a559d` | `main` | `docs: record commit hash d4e86d6 in master log` | Recorded verified commit hash `d4e86d6` in `PROJECT_MASTER_LOG.md` |
+| 9 | 2026-12-28 | *(pending commit)* | `main` | `docs(db): finalize DB Task 1 entity inventory and DB Task 2 auth schema` | Added `DB-Task-01-Entity-Inventory.md` and `DB-Task-02-User-Auth-Design.md` (standardized `ROLE_*`, hashed tokens, constraints, indexes, draft DDL); updated `documentation/04-Database-Design/README.md`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 
