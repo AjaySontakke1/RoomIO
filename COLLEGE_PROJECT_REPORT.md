@@ -17,7 +17,7 @@
 | **Platform** | Web Application (Backend First → React Frontend) |
 | **Architecture** | Modular Monolith (REST API + Layered Services) |
 | **Tech Stack** | Java 21 target, Spring Boot `3.5.5`, Maven, MySQL `8.0`, Spring Security + JWT, React.js + Vite + Bootstrap 5, Razorpay, OpenAI/LLM Provider |
-| **Current Phase** | Phase 1 – Foundation & **Database Design (DB Tasks 1–6 Finalized; DB Task 7 Next)** |
+| **Current Phase** | Phase 1 – Foundation & **Database Design (DB Tasks 1–7 Finalized; DB Task 8 Next)** |
 | **Report Last Updated** | 2026-12-28 |
 | **Academic Guide / Mentor** | *`[Add Faculty Guide Name]`* |
 | **College / Department** | *`[Add College & Department Name]`* |
@@ -288,8 +288,9 @@ flowchart LR
 | **DB Task 4** | Property, room, images & amenities (`properties`, `rooms`, `room_images`, `amenities`, `room_amenities`) | **Completed (Design Finalized)** | [DB-Task-04-Property-Room-Amenities.md](documentation/04-Database-Design/DB-Task-04-Property-Room-Amenities.md) |
 | **DB Task 5** | Listing approval, audit & reported listings (`listing_approvals`, `listing_audit_logs`, `reported_listings` + `rooms.listing_status`) | **Completed (Design Finalized)** | [DB-Task-05-Listing-Approval-Audit.md](documentation/04-Database-Design/DB-Task-05-Listing-Approval-Audit.md) |
 | **DB Task 6** | Search, wishlist & student preferences (`student_preferences`, `wishlists`) | **Completed (Design Finalized)** | [DB-Task-06-Search-Wishlist-Preferences.md](documentation/04-Database-Design/DB-Task-06-Search-Wishlist-Preferences.md) |
-| DB Task 7 | Booking & status history (2 tables) | Next | – |
-| DB Tasks 8–15 | Payments, rent, complaints, leave/replacement, reviews, AI, notifications, admin, final ER | Pending | – |
+| **DB Task 7** | Booking & status history (`bookings`, `booking_status_history` + overlap & locking) | **Completed (Design Finalized)** | [DB-Task-07-Booking-Availability.md](documentation/04-Database-Design/DB-Task-07-Booking-Availability.md) |
+| DB Task 8 | Payments, transactions, receipts & refunds (4 tables) | Next | – |
+| DB Tasks 9–15 | Rent, complaints, leave/replacement, reviews, AI, notifications, admin, final ER | Pending | – |
 | DB Task 16 | Execute SQL schema in MySQL `roomio_db` & verify | Pending | – |
 
 ### Key DB Task 2, 3 & 4 Refinements
@@ -300,6 +301,7 @@ flowchart LR
 - Added `area` & coordinate bounds on `properties`; `title`, `UNIQUE (property_id, room_number)`, `RESERVED`, and `available_beds <= capacity` `CHECK` on `rooms`; `ON DELETE RESTRICT` to protect booking/payment history.
 - Added `rooms.listing_status` (`DRAFT`, `PENDING_APPROVAL`, `PUBLISHED`, `REJECTED`, `UNPUBLISHED`, `SUSPENDED`) + composite search index; added `approval_mode` (`AUTO_VERIFIED_OWNER` vs `ADMIN_REVIEW`) on `listing_approvals` and append-only `listing_audit_logs`.
 - Added optional `preferred_latitude`/`preferred_longitude`, `furnished_preferred`, and `preferred_amenities` (`JSON`) + budget range `CHECK`s on `student_preferences` to power the AI recommendation scoring weights.
+- Added `payment_expires_at`, `rejected_at`, `completed_at`, open-ended date-overlap formula, and InnoDB `FOR UPDATE` pessimistic locking strategy on `bookings` to prevent simultaneous double-booking.
 
 ```mermaid
 erDiagram
@@ -330,7 +332,7 @@ erDiagram
 - **Property & Rooms (Finalized – DB Task 4):** `properties`, `rooms`, `room_images`, `amenities`, `room_amenities`
 - **Listing Approval (Finalized – DB Task 5):** `listing_approvals`, `listing_audit_logs`, `reported_listings` (+ `rooms.listing_status`)
 - **Search & Preferences (Finalized – DB Task 6):** `student_preferences`, `wishlists`
-- **Booking & Payments:** `bookings`, `booking_status_history`, `payments`, `payment_transactions`, `receipts`, `refunds`
+- **Booking & Payments:** `bookings` *(Finalized – DB Task 7)*, `booking_status_history` *(Finalized – DB Task 7)*, `payments`, `payment_transactions`, `receipts`, `refunds`
 - **Rent:** `rents`, `rent_reminders`
 - **Complaints & Maintenance:** `complaints`, `complaint_images`, `maintenance_records`
 - **Agreement, Leave & Replacement:** `rental_agreements`, `leave_requests`, `replacement_candidates`, `replacement_proposals`, `replacement_approvals`, `leave_concessions`, `final_settlements`, `move_out_inspections`
@@ -392,7 +394,7 @@ erDiagram
   - *Verification (`TC-1.4-01`):* `mvn -f backend/pom.xml -o compile` → **`BUILD SUCCESS`** (`1.647 s`).
   - *Verification:* `git ls-files "*properties*"` returned **empty** (0 tracked `.properties` files).
 - **Documentation & Tracking Setup:** Created [PROJECT_MASTER_LOG.md](PROJECT_MASTER_LOG.md), [COLLEGE_PROJECT_REPORT.md](COLLEGE_PROJECT_REPORT.md), and [AGENTS.md](AGENTS.md).
-- **Database Design – DB Task 1–6 (`Completed – Design Finalized`):** Documented 14-domain / 46-table inventory ([DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md)), 5 auth tables ([DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md)), 3 profile/verification tables ([DB-Task-03-Student-Owner-Verification.md](documentation/04-Database-Design/DB-Task-03-Student-Owner-Verification.md)), 5 property/room/amenity tables incl. `listing_status` ([DB-Task-04-Property-Room-Amenities.md](documentation/04-Database-Design/DB-Task-04-Property-Room-Amenities.md)), 3 listing approval/audit/report tables ([DB-Task-05-Listing-Approval-Audit.md](documentation/04-Database-Design/DB-Task-05-Listing-Approval-Audit.md)), and 2 search/wishlist/preference tables ([DB-Task-06-Search-Wishlist-Preferences.md](documentation/04-Database-Design/DB-Task-06-Search-Wishlist-Preferences.md)). *No SQL executed in MySQL yet (DB Task 16).*
+- **Database Design – DB Task 1–7 (`Completed – Design Finalized`):** Documented 14-domain / 46-table inventory ([DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md)), 5 auth tables ([DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md)), 3 profile/verification tables ([DB-Task-03-Student-Owner-Verification.md](documentation/04-Database-Design/DB-Task-03-Student-Owner-Verification.md)), 5 property/room/amenity tables incl. `listing_status` ([DB-Task-04-Property-Room-Amenities.md](documentation/04-Database-Design/DB-Task-04-Property-Room-Amenities.md)), 3 listing approval/audit/report tables ([DB-Task-05-Listing-Approval-Audit.md](documentation/04-Database-Design/DB-Task-05-Listing-Approval-Audit.md)), 2 search/wishlist/preference tables ([DB-Task-06-Search-Wishlist-Preferences.md](documentation/04-Database-Design/DB-Task-06-Search-Wishlist-Preferences.md)), and 2 booking/history tables ([DB-Task-07-Booking-Availability.md](documentation/04-Database-Design/DB-Task-07-Booking-Availability.md)). *No SQL executed in MySQL yet (DB Task 16).*
 
 ### Verified Git Commit Milestones (`main`)
 | Commit | Summary |
@@ -414,6 +416,7 @@ erDiagram
 | `1f3d3ae` | `docs(db): finalize DB Task 5 listing approval and audit schema` |
 | `3f69307` | `docs: record commit hash 1f3d3ae in master log and college report` |
 | `fc7eb85` | `docs(db): finalize DB Task 6 search, wishlist, and preferences schema` |
+| `12ee90a` | `docs: record commit hash fc7eb85 in master log and college report` |
 
 ---
 

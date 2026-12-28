@@ -239,8 +239,8 @@ RoomIO/
 | **DB Task 4** | Property, room, images & amenities (5 tables, constraints, availability rules, draft DDL) | `Completed (Design Finalized)` | [DB-Task-04-Property-Room-Amenities.md](documentation/04-Database-Design/DB-Task-04-Property-Room-Amenities.md) |
 | **DB Task 5** | Listing approval, audit & reported listings (3 tables + `rooms.listing_status`) | `Completed (Design Finalized)` | [DB-Task-05-Listing-Approval-Audit.md](documentation/04-Database-Design/DB-Task-05-Listing-Approval-Audit.md) |
 | **DB Task 6** | Search, wishlist & student preferences (2 tables, Haversine, AI prefs, draft DDL) | `Completed (Design Finalized)` | [DB-Task-06-Search-Wishlist-Preferences.md](documentation/04-Database-Design/DB-Task-06-Search-Wishlist-Preferences.md) |
-| DB Task 7 | Booking & status history (2 tables) | `Next` | – |
-| DB Task 8 | Payments, transactions, receipts & refunds (4 tables) | `Pending` | – |
+| **DB Task 7** | Booking & status history (2 tables, overlap formula, locking, draft DDL) | `Completed (Design Finalized)` | [DB-Task-07-Booking-Availability.md](documentation/04-Database-Design/DB-Task-07-Booking-Availability.md) |
+| DB Task 8 | Payments, transactions, receipts & refunds (4 tables) | `Next` | – |
 | DB Task 9 | Monthly rent & reminders (2 tables) | `Pending` | – |
 | DB Task 10 | Complaints & maintenance (3 tables) | `Pending` | – |
 | DB Task 11 | Rental agreement, leave, replacement & settlement (8 tables) | `Pending` | – |
@@ -256,7 +256,7 @@ RoomIO/
 - **Property & Rooms (DB Task 4 – Finalized):** `properties`, `rooms`, `room_images`, `amenities`, `room_amenities`
 - **Listing Approval (DB Task 5 – Finalized):** `listing_approvals`, `listing_audit_logs`, `reported_listings` (+ `rooms.listing_status`)
 - **Search & Preferences (DB Task 6 – Finalized):** `student_preferences`, `wishlists` *(comparison computed dynamically)*
-- **Booking (DB Task 7):** `bookings`, `booking_status_history`
+- **Booking (DB Task 7 – Finalized):** `bookings`, `booking_status_history`
 - **Payments (DB Task 8):** `payments`, `payment_transactions`, `receipts`, `refunds`
 - **Rent (DB Task 9):** `rents`, `rent_reminders`
 - **Complaints & Maintenance (DB Task 10):** `complaints`, `complaint_images`, `maintenance_records`
@@ -369,6 +369,8 @@ RoomIO/
 | 15 | 2026-12-28 | `1f3d3ae` | `main` | `docs(db): finalize DB Task 5 listing approval and audit schema` | Added `DB-Task-05-Listing-Approval-Audit.md` (`approval_mode`, state machine, append-only audit log, draft DDL); added `listing_status` + search index to `DB-Task-04`; updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 16 | 2026-12-28 | `3f69307` | `main` | `docs: record commit hash 1f3d3ae in master log and college report` | Recorded verified commit hash `1f3d3ae` in both tracking files |
 | 17 | 2026-12-28 | `fc7eb85` | `main` | `docs(db): finalize DB Task 6 search, wishlist, and preferences schema` | Added `DB-Task-06-Search-Wishlist-Preferences.md` (AI recommendation pref coords/amenities JSON, budget `CHECK`s, wishlist unique/index, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 18 | 2026-12-28 | `12ee90a` | `main` | `docs: record commit hash fc7eb85 in master log and college report` | Recorded verified commit hash `fc7eb85` in both tracking files |
+| 19 | 2026-12-28 | *(pending commit)* | `main` | `docs(db): finalize DB Task 7 booking and availability schema` | Added `DB-Task-07-Booking-Availability.md` (`payment_expires_at`, overlap SQL formula, InnoDB `FOR UPDATE` locking, state machine, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 
