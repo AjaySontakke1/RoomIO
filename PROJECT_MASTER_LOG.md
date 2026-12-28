@@ -1,0 +1,331 @@
+# RoomIO – Master Project Log, Blueprint & College Progress Report
+
+> **SINGLE SOURCE OF TRUTH**
+>
+> This is the **one master file** for the entire RoomIO project. It stores the frozen project blueprint, folder structure, module-by-module progress tracker, weekly college progress reports, test evidence, open decisions, and **every Git commit and change**.
+>
+> **Persistent Reminder:** Whenever ANY code, folder, config, documentation, test, or Git commit changes in RoomIO, update this file in the same step/commit. **Never mark incomplete or untested work as Completed.**
+
+---
+
+## 1. Project Overview & Identity
+
+- **Project Title:** RoomIO – AI-Powered Student Accommodation and Rental Management Platform
+- **Tagline:** *Find. Book. Stay.*
+- **Platform:** Web application first (Backend first → React frontend)
+- **Architecture Style:** Modular Monolith (Spring Boot + REST APIs + MySQL + React.js)
+- **Repository:** https://github.com/AjaySontakke1/RoomIO.git
+- **Developer:** Ajay Sontakke (`sontakkeajay05@gmail.com`)
+- **Dual Goal:**
+  1. Resume & interview-ready software engineering project.
+  2. Complete college academic project with weekly reports, diagrams, test evidence, and final report.
+
+### 1.1 Problem Statement
+Students face difficulties finding affordable accommodation near their colleges, comparing rooms, checking availability, understanding total rental expenses, and managing their stay. Property owners face difficulties advertising rooms, managing booking requests, collecting rent, maintaining tenant records, and handling maintenance complaints. Manual processes cause communication gaps, inaccurate information, missed payments, and disputes.
+
+**Proposed Solution:** One centralized web platform connecting students, property owners, and platform administrators — enhanced with 7 practical AI capabilities, hybrid listing trust controls, automated reminders, and transparent leave/replacement settlement workflows.
+
+### 1.2 Objectives
+1. Simplify room discovery and comparison for students.
+2. Improve transparency in rent, deposit, notice period, and room details.
+3. Provide secure online booking and server-verified Razorpay payments.
+4. Simplify property, room, tenant, and rent management for owners.
+5. Automate rent reminders and in-app/email notifications.
+6. Strengthen listing trust through owner verification and hybrid listing approval.
+7. Integrate 7 practical AI features with strict validation and human final decisions.
+8. Provide lean, centralized administrative oversight and audit logs.
+
+---
+
+## 2. Frozen Scope & Business Rules
+
+### 2.1 User Roles & Panels (3 Panels + Public Site)
+- **Public Website:** Home, Search, Room Details, About, Contact, Login, Registration
+- **Student Panel:** Auth, Profile, Discovery/Smart Search, AI Natural-Language Search, AI Recommendations, Room Comparison, Budget Planner, Wishlist, Booking, Payments, Monthly Rent & Receipts, Complaints + AI Complaint Assistant, Leave/Replacement Requests, Reviews, Notifications, AI Student Assistant, Rental Agreements, Move-in/out Checklists
+- **Owner Panel:** Auth, Profile & Verification, Property & Room Management, Image Management, Location, Listing Status, AI Listing Generator, AI Listing Quality Check, Availability, Booking Approval, Active Tenants, Advance/Monthly Rent & Payments, Complaints, Leave/Replacement/Concession Management, Reviews, Performance Dashboard, Maintenance History, Agreements, Notifications
+- **Admin Panel (Lean Central Management):** Admin Auth, Dashboard Stats, Student & Owner Management, Owner Verification Review, Hybrid Listing Approval, AI Risk Review, Room/Booking/Payment/Refund Monitoring, Escalated Complaints, Reported Listings/Reviews Moderation, Reports & Analytics, Announcements, Audit Logs, System Settings
+
+### 2.2 Hybrid Listing Approval Workflow
+- **Email verification** is mandatory and separate from **Owner verification**.
+- **Verified owners:** Valid listings publish immediately (still checked by AI quality/risk analysis).
+- **New / unverified owners:** Listings require Admin approval before becoming visible to students.
+- **AI role:** Flags potential risks, missing details, duplicates, and inconsistencies. **AI never approves or permanently rejects listings.**
+- All approval decisions are recorded in `ListingAuditLog`.
+
+### 2.3 All 7 Frozen AI Features
+1. **AI Natural-Language Room Search** – Extracts validated structured search criteria from plain English; backend queries MySQL (AI never invents rooms).
+2. **Personalized Room Recommendations** – Deterministic Java scoring (**Budget 30%, Location 30%, Room Type 15%, Amenities 15%, Rating 10%**) + AI explanation.
+3. **Listing Quality & Risk Detection** – Flags missing info, duplicates, inconsistencies, misleading claims for human review.
+4. **Maintenance Complaint Assistant** – Suggests complaint category and priority; owner confirms actual priority/resolution.
+5. **Smart Budget Planner** – Deterministic Java calculation of total monthly cost (rent + electricity + internet + transport) + AI comparison summary.
+6. **AI Listing Description Generator** – Generates editable descriptions strictly from owner-provided facts (no invented amenities).
+7. **AI Student Assistant** – Answers policy/platform questions and authenticated user-specific queries after JWT & backend authorization checks.
+
+### 2.4 Final Leave, Replacement & Mutual Concession Policy
+- **Configurable Notice Period:** Stored per `RentalAgreement` (e.g., 15, 30, 45 days). Existing agreements keep their agreed notice period even if owner updates future policy.
+- **Replacement Source:** **Both** the outgoing student and the owner can propose a replacement candidate.
+- **Replacement Rules:** Owner has final approval; candidate must register on RoomIO, sign new agreement, and complete payment before old booking closes. Unsuccessful proposals do not cancel the original leave request.
+- **Mutual Concession Policy:** Stored separately in `LeaveConcession` (never overwrites original agreement). Records original amount, proposed concession, final agreed concession, owner acceptance, student acceptance, timestamps, and remarks.
+- **Settlement & Handover:** Final rent, deposit settlement, move-out inspection, refund record, old booking closure, replacement booking activation, and room availability update.
+
+### 2.5 Frozen Core Business Rules
+- Student & Owner support public registration; Admin account creation is controlled.
+- Passwords hashed with BCrypt; stateless JWT authentication.
+- Room ownership enforced server-side (owners manage only their own rooms).
+- Advance payment happens only after owner booking approval.
+- Payment status verified server-side (Razorpay signature + webhook + duplicate protection).
+- Rent reminders sent 2 days before due date.
+- Reviews allowed only for eligible completed stays.
+- Refunds must tie to an eligible leave/payment record.
+
+### 2.6 Open / Unresolved Rule (Do NOT Silently Assume)
+- **₹100 cashback / 10-day rule:** Still requires user clarification before coding refund eligibility — does it mean leaving within the first 10 days after moving in, or leaving at least 10 days before the agreement ends?
+
+---
+
+## 3. Frozen Technology Stack & Architecture
+
+| Layer | Technology |
+|---|---|
+| Language | Java 21 target (`<java.version>21</java.version>`; local JDK detected: `22.0.2`) |
+| Backend | Spring Boot `3.5.5`, REST API |
+| Security | Spring Security, JWT, BCrypt (added in Module 2) |
+| ORM / Data Access | Hibernate / Spring Data JPA |
+| Database | MySQL (`8.0.43` installed locally; connected in Task 1.4) |
+| Frontend | React.js, Vite, Bootstrap 5, React Router, Axios (Phase 7) |
+| AI | OpenAI API / suitable LLM provider with structured validated output |
+| Payments | Razorpay |
+| Email & Scheduling | Spring Boot Mail, Spring `@Scheduled` |
+| Maps | Google Maps integration |
+| Testing | JUnit 5, Mockito, Postman |
+| Build & VCS | Maven (`3.9.11` cached locally), Git & GitHub |
+
+---
+
+## 4. Repository Folder Structure
+
+```text
+RoomIO/
+├── backend/                          # Spring Boot 3.5.5 + Maven (Java 21 target)
+│   ├── .gitignore
+│   ├── README.md
+│   ├── pom.xml
+│   ├── uploads/.gitkeep
+│   └── src/
+│       ├── main/
+│       │   ├── java/com/roomio/
+│       │   │   ├── RoomIoApplication.java
+│       │   │   ├── config/
+│       │   │   ├── common/{response,exception,util,constants}/
+│       │   │   ├── security/
+│       │   │   ├── authentication/
+│       │   │   ├── user/
+│       │   │   ├── student/
+│       │   │   ├── owner/
+│       │   │   ├── property/
+│       │   │   ├── room/
+│       │   │   ├── listing/
+│       │   │   ├── search/
+│       │   │   ├── wishlist/
+│       │   │   ├── booking/
+│       │   │   ├── payment/
+│       │   │   ├── rent/
+│       │   │   ├── complaint/
+│       │   │   ├── leave/
+│       │   │   ├── replacement/
+│       │   │   ├── agreement/
+│       │   │   ├── review/
+│       │   │   ├── notification/
+│       │   │   ├── admin/
+│       │   │   ├── analytics/
+│       │   │   └── ai/{config,service,dto,search,recommendation,listing,complaint,budget,assistant}/
+│       │   └── resources/
+│       │       ├── application.properties
+│       │       └── static/
+│       └── test/java/com/roomio/
+│           └── RoomIoApplicationTests.java
+│
+├── frontend/                         # React.js + Vite + Bootstrap 5 (Phase 7)
+│   ├── README.md
+│   ├── public/
+│   └── src/
+│       ├── assets/{images,icons}/
+│       ├── components/{common,navbar,footer,cards}/
+│       ├── layouts/
+│       ├── pages/{public,student,owner,admin}/
+│       ├── features/{authentication,rooms,bookings,payments,complaints,ai}/
+│       ├── services/
+│       ├── context/
+│       ├── hooks/
+│       ├── routes/
+│       └── utils/
+│
+├── documentation/                    # College Academic Documentation
+│   ├── 01-Synopsis/
+│   ├── 02-SRS/
+│   ├── 03-System-Design/{UseCaseDiagram,DFD,ERDiagram,ClassDiagram,SequenceDiagram}/
+│   ├── 04-Database-Design/
+│   ├── 05-API-Documentation/
+│   ├── 06-Weekly-Reports/
+│   ├── 07-Test-Cases/
+│   ├── 08-Screenshots/
+│   ├── 09-User-Manual/
+│   └── 10-Final-Report/
+│
+├── PROJECT_MASTER_LOG.md             # THIS FILE (all info, commits, progress report)
+├── AGENTS.md                         # Persistent reminder rules
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 5. Master 30-Module Progress Tracker
+
+| Module | Phase | Description | Status | Tests | Docs | Commit |
+|---|---|---|---|---|---|---|
+| **M1** | P1 | **Project Setup (Task 1.1 Done; 1.2–1.5 Pending)** | `In Progress` | `Task 1.1 PASS (1/1)` | `Updated` | `Pending` |
+| M2 | P1 | User & Authentication (JWT, Email Verify, Reset) | `Pending` | – | – | – |
+| M3 | P1 | Profile Management & Owner Verification | `Pending` | – | – | – |
+| M4 | P2 | Property Management | `Pending` | – | – | – |
+| M5 | P2 | Room Management, Images, Amenities | `Pending` | – | – | – |
+| M6 | P2 | Hybrid Listing Approval & Audit History | `Pending` | – | – | – |
+| M7 | P2 | Room Discovery, Filters, Nearby, Wishlist, Compare | `Pending` | – | – | – |
+| M8 | P3 | AI Integration Foundation & Controls | `Pending` | – | – | – |
+| M9 | P3 | AI Natural-Language Search | `Pending` | – | – | – |
+| M10 | P3 | AI Personalized Recommendation Engine | `Pending` | – | – | – |
+| M11 | P3 | AI Listing Assistant (Generator + Risk Flags) | `Pending` | – | – | – |
+| M12 | P3 | AI Complaint Assistant | `Pending` | – | – | – |
+| M13 | P3 | AI Student Assistant | `Pending` | – | – | – |
+| M14 | P3 | Smart Budget Planner | `Pending` | – | – | – |
+| M15 | P4 | Booking Management | `Pending` | – | – | – |
+| M16 | P4 | Razorpay Payment Gateway & Receipts | `Pending` | – | – | – |
+| M17 | P5 | Monthly Rent Management | `Pending` | – | – | – |
+| M18 | P5 | Notifications & Scheduled Reminders | `Pending` | – | – | – |
+| M19 | P5 | Maintenance & Complaint Management | `Pending` | – | – | – |
+| M20 | P5 | Leave, Replacement, Mutual Concession & Settlement | `Pending` | – | – | – |
+| M21 | P5 | Reviews, Agreements & Checklists | `Pending` | – | – | – |
+| M22 | P6 | Admin Management (Lean Central Panel) | `Pending` | – | – | – |
+| M23 | P6 | Analytics & Reports | `Pending` | – | – | – |
+| M24 | P7 | React + Vite + Bootstrap Foundation | `Pending` | – | – | – |
+| M25 | P7 | Public Website Frontend | `Pending` | – | – | – |
+| M26 | P7 | Student Panel Frontend | `Pending` | – | – | – |
+| M27 | P7 | Owner Panel Frontend | `Pending` | – | – | – |
+| M28 | P7 | Admin Panel Frontend | `Pending` | – | – | – |
+| M29 | P8 | Quality, Security & End-to-End Testing | `Pending` | – | – | – |
+| M30 | P8 | Deployment & Final College Documentation | `Pending` | – | – | – |
+
+### Module 1 Task Breakdown
+| Task | Description | Status | Evidence |
+|---|---|---|---|
+| **1.1** | Create Spring Boot project (`backend/`), configure base folders (`backend/`, `frontend/`, `documentation/`), and verify startup/test | `Completed` | `BUILD SUCCESS` – `RoomIoApplicationTests` passed (1/1 in 3.035s) |
+| 1.2 | Review & finalize Maven dependencies for Phase 1 | `Pending` | – |
+| 1.3 | Refine active package structure as Module 2 starts | `Pending` | (Folder skeleton ready) |
+| 1.4 | Configure MySQL database connection (`roomio_db`) & remove temporary auto-config exclusion | `Pending` | – |
+| 1.5 | Test live MySQL connection and application startup | `Pending` | – |
+
+---
+
+## 6. Planned Database Entity Inventory
+
+- **Auth & Users:** `User`, `StudentProfile`, `OwnerProfile`, `EmailVerificationToken`, `PasswordResetToken`, `OwnerVerificationDocument`
+- **Property & Rooms:** `Property`, `Room`, `RoomImage`, `Amenity`, `RoomAmenity`, `ListingApproval`, `ListingAuditLog`
+- **Booking & Payments:** `Booking`, `Payment`, `PaymentTransaction`, `Receipt`, `Rent`, `RentReminder`, `Refund`
+- **Stay Management:** `Wishlist`, `Complaint`, `ComplaintImage`, `RentalAgreement`, `LeaveRequest`, `ReplacementCandidate`, `ReplacementProposal`, `ReplacementApproval`, `LeaveConcession`, `FinalSettlement`, `MoveOutInspection`, `Review`, `StayChecklist`, `ChecklistItem`, `MaintenanceRecord`
+- **AI Entities:** `StudentPreference`, `AIAnalysis`, `AIInteraction`, `AIRecommendation`, `AIComplaintAnalysis`, `AIReviewSummary`
+- **Admin & Notifications:** `Notification`, `NotificationDelivery`, `AdminActionLog`, `PlatformSetting`, `ReportedListing`, `ReportedReview`
+
+---
+
+## 7. 16-Week College Project Schedule
+
+| Week | Development Focus | Academic Deliverable | Status |
+|---|---|---|---|
+| 1 | Requirement analysis & blueprint | Synopsis, objectives, problem statement | Blueprint Done; Formal Doc Pending |
+| 2 | System design | ER, DFD, Use Case, Architecture diagrams | Planned; Formal Diagrams Pending |
+| 3 | Backend setup & repository | Setup report, DB check, initial tests | **In Progress** |
+| 4 | Security, JWT & profiles | Auth flowchart, security design, test cases | Pending |
+| 5 | Property & rooms | Entity & API docs, screenshots | Pending |
+| 6 | Listing approval & discovery | Approval workflow, search tests | Pending |
+| 7 | AI foundation & NL search | AI architecture & search examples | Pending |
+| 8 | Recommendations & listing AI | Scoring algorithm & analysis | Pending |
+| 9 | Booking management | Sequence diagram & test cases | Pending |
+| 10 | Razorpay payments | Payment workflow & sandbox evidence | Pending |
+| 11 | Monthly rent & reminders | Rent schema & scheduler tests | Pending |
+| 12 | Complaints & AI assistant | Complaint workflow & AI classification tests | Pending |
+| 13 | Leave, replacement & concession | Notice, replacement & settlement diagrams | Pending |
+| 14 | Reviews, notifications & admin | Admin use cases & dashboard reports | Pending |
+| 15 | React frontend integration | UI screenshots & integration testing | Pending |
+| 16 | Final testing & submission | Final report, user manual & slides | Pending |
+
+---
+
+## 8. College Weekly Progress Reports
+
+### Report #1 – Project Initialization, Folder Structure & Task 1.1 (Week 1–3 Baseline)
+- **Reporting Date:** 2026-12-28
+- **1. Objectives:**
+  - Finalize RoomIO frozen blueprint (3 panels, 7 AI features, hybrid approval, leave/replacement/mutual concession policy).
+  - Initialize GitHub repository (`AjaySontakke1/RoomIO`) with clean `backend/`, `frontend/`, and `documentation/` folder structures.
+  - Create Spring Boot 3.5.5 Maven backend project (Task 1.1) and verify compilation/startup.
+  - Establish ONE master log (`PROJECT_MASTER_LOG.md`) and persistent reminder (`AGENTS.md`).
+- **2. Activities Performed:**
+  - Cloned empty repository `https://github.com/AjaySontakke1/RoomIO.git`.
+  - Audited local environment (JDK 22.0.2, Node v24.13.0, Git 2.55.0, MySQL 8.0.43, cached Maven 3.9.11 & Spring Boot 3.5.5 artifacts).
+  - Created clean repo layout: `backend/` (Spring Boot modular monolith skeleton), `frontend/` (React + Vite planned skeleton), `documentation/` (`01-Synopsis` to `10-Final-Report`).
+  - Configured `backend/pom.xml`, `RoomIoApplication.java`, `application.properties`, and `RoomIoApplicationTests.java`.
+  - Set up `PROJECT_MASTER_LOG.md`, `AGENTS.md`, `README.md`, and `.gitignore`.
+- **3. Technologies Used:** Java 21 bytecode target (compiled on JDK 22.0.2), Spring Boot 3.5.5, Maven 3.9.11, Git/GitHub, Markdown.
+- **4. Implementation Details:**
+  - `backend/pom.xml`: Parent `spring-boot-starter-parent:3.5.5`, starters (`web`, `data-jpa`, `validation`, `mysql-connector-j`, `lombok`, `devtools`, `test`).
+  - `backend/src/main/java/com/roomio/RoomIoApplication.java`: Main entry point.
+  - `backend/src/main/resources/application.properties`: Port 8080; DataSource/JPA auto-config temporarily excluded until Task 1.4 MySQL setup.
+  - 60 structured placeholder folders created with `.gitkeep` across `backend/` and `frontend/`.
+- **5. Results Achieved:**
+  - Clean GitHub-ready folder structure created (`backend/`, `frontend/`, `documentation/`).
+  - `backend/` compiles and passes Spring Boot context-load test on Spring Boot `3.5.5` (Java 21 bytecode target compiled on JDK `22.0.2`).
+  - `PROJECT_MASTER_LOG.md` and `AGENTS.md` established as the persistent single source of truth.
+- **6. Problems Faced & Solutions:**
+  - *Problem 1:* `mvn` was not available on global PATH. *Solution:* Found cached Apache Maven `3.9.11` under `~/.m2/wrapper/dists/` and verified offline compilation with it.
+  - *Problem 2:* JDK 22.0.2 is installed instead of JDK 21. *Solution:* Kept `<java.version>21</java.version>` in `pom.xml` so generated bytecode targets Java 21 cleanly.
+  - *Problem 3:* Initial `RoomIoApplication` cannot auto-configure a `DataSource` before MySQL is connected (Task 1.4). *Solution:* Temporarily excluded `DataSourceAutoConfiguration` and `HibernateJpaAutoConfiguration` in `application.properties` with a clear TODO comment for Task 1.4.
+- **7. Testing Performed:**
+  - `TC-1.1-01`: Executed `mvn -f backend/pom.xml -o test` (`RoomIoApplicationTests.contextLoads`). Result: `Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.035 s` (`BUILD SUCCESS`). Spring Boot `3.5.5` context started in `1.869 s`.
+- **8. Pending Work:**
+  - Task 1.2 (Dependency review), Task 1.4–1.5 (MySQL database creation & connection verification).
+  - Formal Word/PDF Synopsis, SRS, and Week 2 UML/ER/DFD diagrams in `documentation/`.
+  - Clarify unresolved ₹100 cashback / 10-day rule before Module 20 refund coding.
+  - Add `mvnw`/`mvnw.cmd` wrapper scripts if desired for one-command execution without global Maven.
+- **9. Plan for Next Week / Next Task:**
+  - Complete Task 1.4–1.5 (connect Spring Boot backend to local MySQL `roomio_db`).
+  - Begin Module 2 (User entity, Role enum, registration, BCrypt, JWT).
+- **10. Guide / Mentor Remarks:**
+  - *Remarks:* `________________________________________________`
+  - *Signature & Date:* `________________________________________`
+
+---
+
+## 9. Test Evidence Log
+
+| Test ID | Date | Module / Task | Test Case | Expected Result | Actual Result | Status |
+|---|---|---|---|---|---|---|
+| TC-1.1-01 | 2026-12-28 | M1 / Task 1.1 | `mvn -f backend/pom.xml -o test` (`RoomIoApplicationTests.contextLoads`) | Build succeeds & Spring context loads | `BUILD SUCCESS` – Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 (3.035 s); context started in 1.869 s | `PASS` |
+
+---
+
+## 10. Git Commit & Change History Log
+
+> Every commit made to `https://github.com/AjaySontakke1/RoomIO.git` must be logged here.
+
+| # | Date | Commit Hash | Branch | Commit Message | Key Files / Summary of Changes |
+|---|---|---|---|---|---|
+| 1 | 2026-12-28 | `Initial commit (pending)` | `main` | `chore: initialize RoomIO structure, backend Task 1.1, and master log` | Root `README.md`, `AGENTS.md`, `PROJECT_MASTER_LOG.md`, `.gitignore`, `backend/` (Spring Boot 3.5.5 + modular packages), `frontend/` (planned React structure), `documentation/` (`01`–`10`) |
+
+---
+
+## 11. Environment Notes & Open Reminders
+
+- **JDK Note:** `C:\Program Files\Java\jdk-22` (`22.0.2`) and `jdk-24` are installed; no JDK 21 installation detected. `pom.xml` targets Java 21 (`<java.version>21</java.version>`), which works seamlessly on JDK 22.
+- **Maven Note:** Global `mvn` is not on PATH. Local cached Maven `3.9.11` is available under `~/.m2/wrapper/dists/`. Install Maven globally or add Maven Wrapper (`mvnw` / `mvnw.cmd`) when convenient.
+- **MySQL Note:** MySQL Server `8.0.43` is installed at `C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe`. Connection will be configured in **Task 1.4**.
+- **Rule Reminder:** Always update `PROJECT_MASTER_LOG.md` after every task, test, and Git commit!
