@@ -366,7 +366,7 @@ RoomIO/
 | 12 | 2026-12-28 | `549deff` | `main` | `docs: record commit hash 4921f32 in master log and college report` | Recorded verified commit hash `4921f32` in both tracking files |
 | 13 | 2026-12-28 | `c049023` | `main` | `docs(db): finalize DB Task 4 property, room, and amenities schema` | Added `DB-Task-04-Property-Room-Amenities.md` (added `area`, `title`, coordinate/bed `CHECK`s, `UNIQUE (property_id, room_number)`, `RESERVED`, `ON DELETE RESTRICT`, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 14 | 2026-12-28 | `974d03e` | `main` | `docs: record commit hash c049023 in master log and college report` | Recorded verified commit hash `c049023` in both tracking files |
-| 15 | 2026-12-28 | *(pending commit)* | `main` | `docs(db): finalize DB Task 5 listing approval and audit schema` | Added `DB-Task-05-Listing-Approval-Audit.md` (`approval_mode`, state machine, append-only audit log, draft DDL); added `listing_status` + search index to `DB-Task-04`; updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 15 | 2026-12-28 | `1f3d3ae` | `main` | `docs(db): finalize DB Task 5 listing approval and audit schema` | Added `DB-Task-05-Listing-Approval-Audit.md` (`approval_mode`, state machine, append-only audit log, draft DDL); added `listing_status` + search index to `DB-Task-04`; updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 

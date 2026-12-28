@@ -409,6 +409,7 @@ erDiagram
 | `549deff` | `docs: record commit hash 4921f32 in master log and college report` |
 | `c049023` | `docs(db): finalize DB Task 4 property, room, and amenities schema` |
 | `974d03e` | `docs: record commit hash c049023 in master log and college report` |
+| `1f3d3ae` | `docs(db): finalize DB Task 5 listing approval and audit schema` |
 
 ---
 
