@@ -2,8 +2,8 @@
 
 These instructions apply to every development session in this repository.
 
-1. **Always maintain `PROJECT_MASTER_LOG.md`**:
-   - After **every** completed task, feature change, database update, test run, or Git commit, update `PROJECT_MASTER_LOG.md` in the same step/commit.
+1. **Always maintain `PROJECT_MASTER_LOG.md` and `COLLEGE_PROJECT_REPORT.md`**:
+   - After **every** completed task, feature change, database update, test run, or Git commit, update `PROJECT_MASTER_LOG.md` (technical commit/test log) **and** keep `COLLEGE_PROJECT_REPORT.md` (college-ready report with modules, features, problems solved, progress, and weekly reports) synchronized in the same step/commit.
    - Record: exact files changed, summary of changes, test result/evidence, module/task tracker status, weekly college progress report entry, and Git commit hash/message.
    - **Never** mark a task, test, or feature as `Completed` unless it has actually been implemented and verified.
 

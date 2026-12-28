@@ -6,11 +6,10 @@ RoomIO is a modular monolith web application built with **Java 21, Spring Boot 3
 
 ## Single Source of Truth (College Report + Commit Log)
 
-**All project information, blueprint decisions, module progress, weekly college reports, test evidence, and Git commit changes are maintained in ONE master file:**
+- **[COLLEGE_PROJECT_REPORT.md](COLLEGE_PROJECT_REPORT.md)** — Ready-to-submit **academic college project report** (all modules, features, problems we solve, diagrams, weekly report format, guide signature block).
+- **[PROJECT_MASTER_LOG.md](PROJECT_MASTER_LOG.md)** — Technical master tracker (blueprint, module status, raw test evidence, and every Git commit/change).
 
-- **[PROJECT_MASTER_LOG.md](PROJECT_MASTER_LOG.md)**
-
-> **Reminder:** Every completed task, code change, test result, and Git commit must be recorded in `PROJECT_MASTER_LOG.md`.
+> **Reminder:** Every completed task, code change, test result, and Git commit must be recorded in `PROJECT_MASTER_LOG.md` and reflected in `COLLEGE_PROJECT_REPORT.md`.
 
 ## Repository Structure
 
