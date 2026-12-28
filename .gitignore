@@ -13,12 +13,13 @@ desktop.ini
 *.swp
 *.swo
 
-# Environment & Secrets
+# Environment, Secrets & Spring Properties (never commit .properties files)
 .env
 .env.*
 !.env.example
-application-local.properties
-application-secret.properties
+*.properties
+*.properties.example
+!*/.mvn/wrapper/maven-wrapper.properties
 
 # Java / Maven
 target/

@@ -18,9 +18,10 @@ These instructions apply to every development session in this repository.
    - **Leave & replacement policy:** Configurable notice period stored per rental agreement; both outgoing student and owner can propose replacements; mutual concession required (never overwrite original agreement).
    - **Unresolved rule:** Do NOT implement the ₹100 cashback / 10-day rule until the user explicitly clarifies the exact condition.
 
-3. **Security & Secrets**:
+3. **Security, Secrets & Properties Rule**:
+   - **Do NOT commit `.properties` files** (`application.properties`, `application-local.properties`, `*.properties.example`, etc.) to the Git repository — keep them gitignored and local only.
    - Never commit API keys, database passwords, JWT secrets, email credentials, or payment keys.
-   - Use environment variables / local ignored config files (`application-local.properties`).
+   - Use environment variables / local ignored config files (`application.properties` / `application-local.properties`).
 
 4. **College Academic Documentation**:
    - Keep `documentation/` organized (`01-Synopsis` through `10-Final-Report`).

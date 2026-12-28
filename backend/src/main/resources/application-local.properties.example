@@ -1,7 +1,0 @@
-# Copy this file to application-local.properties (which is gitignored)
-# and replace the values with your local MySQL credentials.
-# NEVER commit application-local.properties to GitHub.
-
-DB_URL=jdbc:mysql://localhost:3306/roomio_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-DB_USERNAME=root
-DB_PASSWORD=your_mysql_password_here

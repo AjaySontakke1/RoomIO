@@ -4,31 +4,34 @@ Modular monolith backend for RoomIO.
 
 ## Current Status
 - **Task 1.1 (Project Setup):** Completed & verified (`RoomIoApplicationTests` passed).
-- **Task 1.4 (MySQL Config):** Configured securely in `application.properties` using environment variables + optional gitignored `application-local.properties`.
-- **Task 1.5 (Live MySQL Connection Test):** Pending local `application-local.properties` credentials (`DB_PASSWORD`).
+- **Task 1.4 (MySQL Config):** Configured locally; **`.properties` files are excluded from Git** (gitignored) per project rule.
+- **Task 1.5 (Live MySQL Connection Test):** Pending local MySQL password configuration.
 
-## Quick MySQL Setup
+## Quick Local MySQL Setup
 1. Ensure MySQL 8.0 (`MySQL80`) is running on `localhost:3306`.
-2. Copy `src/main/resources/application-local.properties.example` to `src/main/resources/application-local.properties` and set your local MySQL password.
-3. Start the backend:
-   ```powershell
-   cd backend
-   .\mvnw.cmd spring-boot:run
+2. Create `backend/src/main/resources/application.properties` locally *(gitignored — never committed)*:
+   ```properties
+   spring.application.name=RoomIO
+   server.port=8080
+
+   spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/roomio_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+   spring.datasource.username=${DB_USERNAME:root}
+   spring.datasource.password=${DB_PASSWORD:<your_mysql_password>}
+   spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+   spring.jpa.hibernate.ddl-auto=update
+   spring.jpa.show-sql=true
+   spring.jpa.properties.hibernate.format_sql=true
+   spring.jpa.open-in-view=false
    ```
-   *(Or run with Maven `mvn spring-boot:run` if Maven is installed globally.)*
+3. Run the backend using Maven from `backend/`.
 
 ## Modular Package Structure (`src/main/java/com/roomio/`)
 
-- `config/` – Global configuration (CORS, OpenAPI, app beans)
-- `common/` – Shared response wrappers, exceptions, constants, utilities
-- `security/` – Spring Security, JWT service/filter, UserDetailsService
-- `authentication/` – Registration, login, email verification, password reset
-- `user/`, `student/`, `owner/` – User accounts, profiles, owner verification
-- `property/`, `room/`, `listing/` – Properties, rooms, images, amenities, hybrid approval
-- `search/`, `wishlist/` – Discovery, filters, location search, saved rooms, comparison
-- `booking/`, `payment/`, `rent/` – Bookings, Razorpay payments, receipts, monthly rent
-- `complaint/`, `leave/`, `replacement/`, `agreement/`, `review/` – Stay management
-- `notification/`, `admin/`, `analytics/` – Alerts, admin moderation, reports
-- `ai/` – All 7 AI features (search, recommendation, listing, complaint, budget, assistant)
+- `config/`, `common/`, `security/`, `authentication/`
+- `user/`, `student/`, `owner/`, `property/`, `room/`, `listing/`
+- `search/`, `wishlist/`, `booking/`, `payment/`, `rent/`
+- `complaint/`, `leave/`, `replacement/`, `agreement/`, `review/`
+- `notification/`, `admin/`, `analytics/`, `ai/`
 
 > Empty module folders contain `.gitkeep` placeholders and will be implemented one module/task at a time.

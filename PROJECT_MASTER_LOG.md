@@ -221,7 +221,7 @@ RoomIO/
 | **1.1** | Create Spring Boot project (`backend/`), configure base folders (`backend/`, `frontend/`, `documentation/`), and verify startup/test | `Completed` | `BUILD SUCCESS` – `RoomIoApplicationTests` passed (1/1 in 3.035s) |
 | 1.2 | Review & finalize Maven dependencies for Phase 1 | `Pending` | – |
 | 1.3 | Refine active package structure as Module 2 starts | `Pending` | (Folder skeleton ready) |
-| 1.4 | Configure MySQL database connection (`roomio_db`) & remove temporary auto-config exclusion | `Completed` | `application.properties` + `application-local.properties.example` configured (no secrets committed); `mvn -o compile` `BUILD SUCCESS` (1.647 s) |
+| 1.4 | Configure MySQL database connection (`roomio_db`) locally; keep all `.properties` files gitignored | `Completed` | Local `application.properties` configured (untracked); `*.properties` & `*.properties.example` excluded from Git; `mvn -o compile` `BUILD SUCCESS` (1.647 s) |
 | 1.5 | Test live MySQL connection and application startup | `Pending` | `MySQL80` service confirmed `Running`; awaiting user's local `application-local.properties` password |
 
 ---
@@ -324,6 +324,8 @@ RoomIO/
 | 1 | 2026-12-28 | `6f585e8` | `main` | `chore: initialize RoomIO backend/frontend structure, Task 1.1, and master log` | Root `README.md`, `AGENTS.md`, `PROJECT_MASTER_LOG.md`, `.gitignore`, `backend/` (Spring Boot 3.5.5 + modular packages), `frontend/` (planned React structure), `documentation/` (`01`–`10`) — 85 files |
 | 2 | 2026-12-28 | `148dbd1` | `main` | `docs: record initial commit hash 6f585e8 in master log` | Updated `PROJECT_MASTER_LOG.md` commit log & Module 1 tracker with verified commit hash `6f585e8` |
 | 3 | 2026-12-28 | `8fadbc1` | `main` | `feat(config): configure MySQL 8.0 datasource securely (Task 1.4)` | Updated `backend/src/main/resources/application.properties`, added `application-local.properties.example`, updated `backend/README.md`, `documentation/04-Database-Design/README.md`, and `PROJECT_MASTER_LOG.md` |
+| 4 | 2026-12-28 | `2723ce5` | `main` | `docs: record Task 1.4 commit hash 8fadbc1 in master log` | Recorded verified commit hash `8fadbc1` in `PROJECT_MASTER_LOG.md` |
+| 5 | 2026-12-28 | *(pending commit)* | `main` | `chore: exclude all .properties files from git tracking` | Untracked `application.properties` (kept locally), removed `application-local.properties.example`, updated `.gitignore`, `backend/.gitignore`, `AGENTS.md`, READMEs, and `PROJECT_MASTER_LOG.md` |
 
 ---
 
@@ -331,5 +333,5 @@ RoomIO/
 
 - **JDK Note:** `C:\Program Files\Java\jdk-22` (`22.0.2`) and `jdk-24` are installed; no JDK 21 installation detected. `pom.xml` targets Java 21 (`<java.version>21</java.version>`), which works seamlessly on JDK 22.
 - **Maven Note:** Global `mvn` is not on PATH. Local cached Maven `3.9.11` is available under `~/.m2/wrapper/dists/`. Install Maven globally or add Maven Wrapper (`mvnw` / `mvnw.cmd`) when convenient.
-- **MySQL Note:** MySQL Server `8.0.43` (`MySQL80`) is **Running (Automatic)** on `localhost:3306`. `application.properties` now targets `roomio_db` with `createDatabaseIfNotExist=true`, `ddl-auto=update`, and `open-in-view=false`. Copy `backend/src/main/resources/application-local.properties.example` → `application-local.properties` (gitignored) and enter your local MySQL password to complete **Task 1.5**.
+- **MySQL Note:** MySQL Server `8.0.43` (`MySQL80`) is **Running (Automatic)** on `localhost:3306`. Per repository rule, **no `.properties` files are tracked in Git** — `backend/src/main/resources/application.properties` is kept locally only (gitignored). Enter your local MySQL password in that local file (or set `DB_PASSWORD`) to complete **Task 1.5**.
 - **Rule Reminder:** Always update `PROJECT_MASTER_LOG.md` after every task, test, and Git commit!
