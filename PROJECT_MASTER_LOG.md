@@ -244,8 +244,8 @@ RoomIO/
 | **DB Task 9** | Monthly rent & reminders (2 tables, 2-day rule, duplicate guard, draft DDL) | `Completed (Design Finalized)` | [DB-Task-09-Rent-Reminders.md](documentation/04-Database-Design/DB-Task-09-Rent-Reminders.md) |
 | **DB Task 10** | Complaints & maintenance (4 tables incl. `complaint_status_history`, draft DDL) | `Completed (Design Finalized)` | [DB-Task-10-Complaints-Maintenance.md](documentation/04-Database-Design/DB-Task-10-Complaints-Maintenance.md) |
 | **DB Task 11** | Rental agreement, leave, replacement & settlement (9 tables + `bookings.replaces_booking_id`) | `Completed (Design Finalized)` | [DB-Task-11-Agreement-Leave-Replacement.md](documentation/04-Database-Design/DB-Task-11-Agreement-Leave-Replacement.md) |
-| DB Task 12 | Reviews & stay checklists (3 tables) | `Next` | – |
-| DB Task 13 | AI-related tables (4 tables) | `Pending` | – |
+| **DB Task 12** | Reviews & stay checklists (3 tables, `1..5` rating checks, draft DDL) | `Completed (Design Finalized)` | [DB-Task-12-Reviews-Checklists.md](documentation/04-Database-Design/DB-Task-12-Reviews-Checklists.md) |
+| DB Task 13 | AI-related tables (4 tables) | `Next` | – |
 | DB Task 14 | Notifications & admin tables (5 tables) | `Pending` | – |
 | DB Task 15 | Final ER diagram & relationships | `Pending` | – |
 | DB Task 16 | SQL table creation & database verification in MySQL | `Pending` | – |
@@ -261,7 +261,7 @@ RoomIO/
 - **Rent (DB Task 9 – Finalized):** `rents`, `rent_reminders`
 - **Complaints & Maintenance (DB Task 10 – Finalized):** `complaints`, `complaint_images`, `maintenance_records`, `complaint_status_history`
 - **Agreement, Leave & Replacement (DB Task 11 – Finalized):** `rental_agreements`, `leave_requests`, `replacement_candidates`, `replacement_proposals`, `replacement_approvals`, `leave_concessions`, `final_settlements`, `move_out_inspections`, `move_out_inspection_images` (+ `bookings.replaces_booking_id`)
-- **Reviews & Checklists (DB Task 12):** `reviews`, `stay_checklists`, `checklist_items`
+- **Reviews & Checklists (DB Task 12 – Finalized):** `reviews`, `stay_checklists`, `checklist_items`
 - **AI (DB Task 13):** `ai_interactions`, `ai_recommendations`, `ai_analyses`, `ai_complaint_analyses`
 - **Notifications (DB Task 14):** `notifications`, `notification_deliveries`
 - **Admin (DB Task 14):** `admin_action_logs`, `platform_settings`, `reported_reviews`
@@ -379,6 +379,8 @@ RoomIO/
 | 25 | 2026-12-28 | `81de20c` | `main` | `docs(db): finalize DB Task 10 complaints and maintenance schema` | Added `DB-Task-10-Complaints-Maintenance.md` (added `complaint_status_history`, nullable `complaint_id`, `external_vendor_name`, draft DDL); updated `DB-Task-01` count to 47, README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 26 | 2026-12-28 | `fca852e` | `main` | `docs: record commit hash 81de20c in master log and college report` | Recorded verified commit hash `81de20c` in both tracking files |
 | 27 | 2026-12-28 | `9426731` | `main` | `docs(db): finalize DB Task 11 agreement, leave, and replacement schema` | Added `DB-Task-11-Agreement-Leave-Replacement.md` (9 tables incl. `move_out_inspection_images`, settlement formula & mutual-excl `CHECK`, draft DDL); added `bookings.replaces_booking_id` in `DB-Task-07`; updated count to 48, README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 28 | 2026-12-28 | `d1d2c7f` | `main` | `docs: record commit hash 9426731 in master log and college report` | Recorded verified commit hash `9426731` in both tracking files |
+| 29 | 2026-12-28 | *(pending commit)* | `main` | `docs(db): finalize DB Task 12 reviews and stay checklists schema` | Added `DB-Task-12-Reviews-Checklists.md` (rating `1..5` `CHECK`s, unique booking review, checklist uniqueness, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 
