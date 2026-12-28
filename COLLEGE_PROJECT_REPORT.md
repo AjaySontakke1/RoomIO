@@ -444,6 +444,7 @@ erDiagram
 | `653d547` | `docs: record commit hash e92bc0e in master log and college report` |
 | `773d359` | `docs(db): finalize DB Task 13 AI management schema` |
 | `26f2735` | `docs: record commit hash 773d359 in master log and college report` |
+| `4689c43` | `docs(db): finalize DB Task 14 notifications and admin schema` |
 
 ---
 
