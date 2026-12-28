@@ -374,7 +374,7 @@ RoomIO/
 | 20 | 2026-12-28 | `a13d897` | `main` | `docs: record commit hash 1787f2c in master log and college report` | Recorded verified commit hash `1787f2c` in both tracking files |
 | 21 | 2026-12-28 | `492e536` | `main` | `docs(db): finalize DB Task 8 payments, receipts, and refunds schema` | Added `DB-Task-08-Payments-Receipts-Refunds.md` (`rent_id`/`leave_request_id`, `signature_verified`, idempotent receipts, indexed `gateway_order_id`, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 22 | 2026-12-28 | `0bd9045` | `main` | `docs: record commit hash 492e536 in master log and college report` | Recorded verified commit hash `492e536` in both tracking files |
-| 23 | 2026-12-28 | *(pending commit)* | `main` | `docs(db): finalize DB Task 9 monthly rent and reminders schema` | Added `DB-Task-09-Rent-Reminders.md` (`DAY(billing_month)=1`, total formula `CHECK`, `reminder_window` + unique slot guard, partial-payment link, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 23 | 2026-12-28 | `6747f53` | `main` | `docs(db): finalize DB Task 9 monthly rent and reminders schema` | Added `DB-Task-09-Rent-Reminders.md` (`DAY(billing_month)=1`, total formula `CHECK`, `reminder_window` + unique slot guard, partial-payment link, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 
