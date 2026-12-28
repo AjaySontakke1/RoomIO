@@ -405,6 +405,7 @@ erDiagram
 | `b42c471` | `docs: record commit hash 158979c in master log and college report` |
 | `4921f32` | `docs(db): finalize DB Task 3 student, owner, and verification schema` |
 | `549deff` | `docs: record commit hash 4921f32 in master log and college report` |
+| `c049023` | `docs(db): finalize DB Task 4 property, room, and amenities schema` |
 
 ---
 

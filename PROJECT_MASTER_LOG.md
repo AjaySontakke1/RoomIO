@@ -364,7 +364,7 @@ RoomIO/
 | 10 | 2026-12-28 | `b42c471` | `main` | `docs: record commit hash 158979c in master log and college report` | Recorded verified commit hash `158979c` in both tracking files |
 | 11 | 2026-12-28 | `4921f32` | `main` | `docs(db): finalize DB Task 3 student, owner, and verification schema` | Added `DB-Task-03-Student-Owner-Verification.md` (added `verified_by` FK audit, UUID storage paths, `CHECK` constraints, indexes, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 12 | 2026-12-28 | `549deff` | `main` | `docs: record commit hash 4921f32 in master log and college report` | Recorded verified commit hash `4921f32` in both tracking files |
-| 13 | 2026-12-28 | *(pending commit)* | `main` | `docs(db): finalize DB Task 4 property, room, and amenities schema` | Added `DB-Task-04-Property-Room-Amenities.md` (added `area`, `title`, coordinate/bed `CHECK`s, `UNIQUE (property_id, room_number)`, `RESERVED`, `ON DELETE RESTRICT`, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 13 | 2026-12-28 | `c049023` | `main` | `docs(db): finalize DB Task 4 property, room, and amenities schema` | Added `DB-Task-04-Property-Room-Amenities.md` (added `area`, `title`, coordinate/bed `CHECK`s, `UNIQUE (property_id, room_number)`, `RESERVED`, `ON DELETE RESTRICT`, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 
