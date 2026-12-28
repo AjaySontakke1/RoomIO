@@ -184,7 +184,7 @@ RoomIO/
 
 | Module | Phase | Description | Status | Tests | Docs | Commit |
 |---|---|---|---|---|---|---|
-| **M1** | P1 | **Project Setup (Task 1.1 Done; 1.2–1.5 Pending)** | `In Progress` | `Task 1.1 PASS (1/1)` | `Updated` | `Pending` |
+| **M1** | P1 | **Project Setup (Task 1.1 Done; 1.2–1.5 Pending)** | `In Progress` | `Task 1.1 PASS (1/1)` | `Updated` | `6f585e8` |
 | M2 | P1 | User & Authentication (JWT, Email Verify, Reset) | `Pending` | – | – | – |
 | M3 | P1 | Profile Management & Owner Verification | `Pending` | – | – | – |
 | M4 | P2 | Property Management | `Pending` | – | – | – |
@@ -319,7 +319,8 @@ RoomIO/
 
 | # | Date | Commit Hash | Branch | Commit Message | Key Files / Summary of Changes |
 |---|---|---|---|---|---|
-| 1 | 2026-12-28 | `Initial commit (pending)` | `main` | `chore: initialize RoomIO structure, backend Task 1.1, and master log` | Root `README.md`, `AGENTS.md`, `PROJECT_MASTER_LOG.md`, `.gitignore`, `backend/` (Spring Boot 3.5.5 + modular packages), `frontend/` (planned React structure), `documentation/` (`01`–`10`) |
+| 1 | 2026-12-28 | `6f585e8` | `main` | `chore: initialize RoomIO backend/frontend structure, Task 1.1, and master log` | Root `README.md`, `AGENTS.md`, `PROJECT_MASTER_LOG.md`, `.gitignore`, `backend/` (Spring Boot 3.5.5 + modular packages), `frontend/` (planned React structure), `documentation/` (`01`–`10`) — 85 files |
+| 2 | 2026-12-28 | *(current docs commit)* | `main` | `docs: record initial commit hash 6f585e8 in master log` | Updated `PROJECT_MASTER_LOG.md` commit log & Module 1 tracker with verified commit hash `6f585e8` |
 
 ---
 
