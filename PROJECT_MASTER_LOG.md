@@ -184,7 +184,7 @@ RoomIO/
 
 | Module | Phase | Description | Status | Tests | Docs | Commit |
 |---|---|---|---|---|---|---|
-| **M1** | P1 | **Project Setup (Tasks 1.1 & 1.4 Done; 1.2, 1.3, 1.5 Pending)** | `In Progress` | `Task 1.1 PASS; 1.5 Pending DB Password` | `Updated` | `148dbd1` |
+| **M1** | P1 | **Project Setup (Tasks 1.1 & 1.4 Done; 1.2, 1.3, 1.5 Pending)** | `In Progress` | `Task 1.1 & 1.4 PASS; 1.5 Pending DB Password` | `Updated` | `8fadbc1` |
 | M2 | P1 | User & Authentication (JWT, Email Verify, Reset) | `Pending` | – | – | – |
 | M3 | P1 | Profile Management & Owner Verification | `Pending` | – | – | – |
 | M4 | P2 | Property Management | `Pending` | – | – | – |
@@ -323,7 +323,7 @@ RoomIO/
 |---|---|---|---|---|---|
 | 1 | 2026-12-28 | `6f585e8` | `main` | `chore: initialize RoomIO backend/frontend structure, Task 1.1, and master log` | Root `README.md`, `AGENTS.md`, `PROJECT_MASTER_LOG.md`, `.gitignore`, `backend/` (Spring Boot 3.5.5 + modular packages), `frontend/` (planned React structure), `documentation/` (`01`–`10`) — 85 files |
 | 2 | 2026-12-28 | `148dbd1` | `main` | `docs: record initial commit hash 6f585e8 in master log` | Updated `PROJECT_MASTER_LOG.md` commit log & Module 1 tracker with verified commit hash `6f585e8` |
-| 3 | 2026-12-28 | *(pending commit)* | `main` | `feat(config): configure MySQL 8.0 datasource securely (Task 1.4)` | Updated `backend/src/main/resources/application.properties`, added `application-local.properties.example`, updated `backend/README.md`, `documentation/04-Database-Design/README.md`, and `PROJECT_MASTER_LOG.md` |
+| 3 | 2026-12-28 | `8fadbc1` | `main` | `feat(config): configure MySQL 8.0 datasource securely (Task 1.4)` | Updated `backend/src/main/resources/application.properties`, added `application-local.properties.example`, updated `backend/README.md`, `documentation/04-Database-Design/README.md`, and `PROJECT_MASTER_LOG.md` |
 
 ---
 
