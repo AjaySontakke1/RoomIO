@@ -15,8 +15,9 @@ RoomIO is a modular monolith web application built with **Java 21, Spring Boot 3
 
 ```text
 RoomIO/
-├── backend/                 # Spring Boot 3.5.5 + Maven backend (Java 21 target)
+├── backend/                 # Spring Boot 3.5.5 + Maven backend (Java 21 target, DevTools)
 ├── frontend/                # React + Vite + Bootstrap 5 frontend (Phase 7)
+├── database/                # Minimal SQL scripts (create DB + seed data; tables via JPA/Hibernate)
 ├── documentation/           # Structured college project documentation (01–10)
 ├── PROJECT_MASTER_LOG.md    # Master tracker: blueprint, commits, weekly reports, tests
 ├── AGENTS.md                # Persistent workflow reminder for updating master log

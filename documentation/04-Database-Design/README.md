@@ -2,7 +2,7 @@
 
 RoomIO uses **MySQL 8.0** (`roomio_db`) with **Spring Data JPA (Hibernate)** and **UTF-8 (`utf8mb4`)** encoding.
 
-> **Updated Development Order:** Database design (**DB Tasks 1–16**) is being completed and finalized **before** writing entity/repository/service code. No SQL tables have been created in MySQL yet (scheduled for **DB Task 16**).
+> **Updated Development Approach:** All **56 tables** are finalized as design blueprints in **DB Tasks 1–15**. Rather than executing 15 manual `CREATE TABLE` scripts, RoomIO uses **Entity-driven JPA + Hibernate (`ddl-auto=update`)** during development (Flyway recommended for production). Minimal SQL scripts for `roomio_db` creation and seed data are stored in [`database/`](../../database/).
 
 ## Completed Database Design Documents
 - [DB-Task-01-Entity-Inventory.md](DB-Task-01-Entity-Inventory.md) — **Finalized** (14 domains, 46 planned tables, global DB standards, `1 Owner → N Properties → N Rooms`)

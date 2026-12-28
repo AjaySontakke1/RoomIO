@@ -17,7 +17,7 @@
 | **Platform** | Web Application (Backend First → React Frontend) |
 | **Architecture** | Modular Monolith (REST API + Layered Services) |
 | **Tech Stack** | Java 21 target, Spring Boot `3.5.5`, Maven, MySQL `8.0`, Spring Security + JWT, React.js + Vite + Bootstrap 5, Razorpay, OpenAI/LLM Provider |
-| **Current Phase** | Phase 1 – Foundation & **Database Design (DB Tasks 1–15 Finalized; DB Task 16 SQL Execution Next)** |
+| **Current Phase** | Phase 1 – **All 16 DB Design Tasks Finalized → Ready for Module 2 Coding (Entity-Driven JPA/Hibernate)** |
 | **Report Last Updated** | 2026-12-28 |
 | **Academic Guide / Mentor** | *`[Add Faculty Guide Name]`* |
 | **College / Department** | *`[Add College & Department Name]`* |
@@ -297,7 +297,7 @@ flowchart LR
 | **DB Task 13** | AI-related tables (6 tables covering all 7 AI features) | **Completed (Design Finalized)** | [DB-Task-13-AI-Management.md](documentation/04-Database-Design/DB-Task-13-AI-Management.md) |
 | **DB Task 14** | Notifications & admin tables (7 tables incl. templates, logs, announcements, `reported_reviews`) | **Completed (Design Finalized)** | [DB-Task-14-Notifications-Admin.md](documentation/04-Database-Design/DB-Task-14-Notifications-Admin.md) |
 | **DB Task 15** | Final ER diagram & relationship integration (all **56 tables** audited, deferred FKs) | **Completed (Design Finalized)** | [DB-Task-15-Complete-ER-Integration.md](documentation/04-Database-Design/DB-Task-15-Complete-ER-Integration.md) |
-| DB Task 16 | Execute SQL schema (`database/01..15_*.sql`) in MySQL `roomio_db` & verify | Next | – |
+| **DB Task 16** | Minimal SQL (`01_create_database.sql`, `02_seed_data.sql`); tables auto-created by JPA/Hibernate (`ddl-auto=update` in dev; Flyway noted for prod) | **Completed (Scripts Ready)** | [database/README.md](database/README.md) |
 
 ### Key DB Task 2, 3 & 4 Refinements
 - Standardized roles to `ROLE_STUDENT`, `ROLE_OWNER`, `ROLE_ADMIN` (Spring Security convention).
@@ -408,7 +408,7 @@ erDiagram
   - *Verification (`TC-1.4-01`):* `mvn -f backend/pom.xml -o compile` → **`BUILD SUCCESS`** (`1.647 s`).
   - *Verification:* `git ls-files "*properties*"` returned **empty** (0 tracked `.properties` files).
 - **Documentation & Tracking Setup:** Created [PROJECT_MASTER_LOG.md](PROJECT_MASTER_LOG.md), [COLLEGE_PROJECT_REPORT.md](COLLEGE_PROJECT_REPORT.md), and [AGENTS.md](AGENTS.md).
-- **Database Design – DB Task 1–15 (`Completed – Design Finalized`):** All **14 domains / 56 exact tables** fully integrated and audited across [DB-Task-01](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) through [DB-Task-15](documentation/04-Database-Design/DB-Task-15-Complete-ER-Integration.md) (auth 5, profiles/verification 3, property/rooms/amenities 5, listing approval/audit/reports 3, search/wishlist/prefs 2, bookings/history 2, payments/transactions/allocations/receipts/refunds 5, rent/reminders 2, complaints/maintenance/history 4, agreement/leave/replacement/settlement/inspections 9, reviews/checklists 3, AI 6, notifications 3, admin 4). *Next: DB Task 16 SQL script generation & MySQL execution.*
+- **Database Design – DB Task 1–16 (`Completed – Entity-Driven Approach`):** All **14 domains / 56 exact tables** finalized across [DB-Task-01](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) through [DB-Task-15](documentation/04-Database-Design/DB-Task-15-Complete-ER-Integration.md). Pivoted to **JPA/Hibernate entity-driven table creation** (`ddl-auto=update` in dev, `spring-boot-devtools` enabled) with minimal SQL setup scripts in [database/](database/) (`01_create_database.sql`, `02_seed_data.sql`). *Tables will be generated & verified in MySQL Workbench as entities are built starting in Module 2.*
 
 ### Verified Git Commit Milestones (`main`)
 | Commit | Summary |
@@ -448,6 +448,7 @@ erDiagram
 | `4689c43` | `docs(db): finalize DB Task 14 notifications and admin schema` |
 | `616830d` | `docs: record commit hash 4689c43 in master log and college report` |
 | `c7d96ec` | `docs(db): finalize DB Task 15 ER integration and 56-table audit` |
+| `2e546eb` | `docs: record commit hash c7d96ec in master log and college report` |
 
 ---
 

@@ -7,9 +7,12 @@ These instructions apply to every development session in this repository.
    - Record: exact files changed, summary of changes, test result/evidence, module/task tracker status, weekly college progress report entry, and Git commit hash/message.
    - **Never** mark a task, test, or feature as `Completed` unless it has actually been implemented and verified.
 
-2. **Follow the Frozen RoomIO Blueprint**:
-   - **Repo folders:** `backend/` (Spring Boot), `frontend/` (React + Vite), `documentation/` (college docs).
+2. **Follow the Frozen RoomIO Blueprint & Development Style**:
+   - **Repo folders:** `backend/` (Spring Boot), `frontend/` (React + Vite), `database/` (minimal DB creation + seed scripts), `documentation/` (college docs).
    - **Tech stack:** Java 21 (`<java.version>21</java.version>`), Spring Boot 3.5.x, Maven, MySQL, Spring Security + JWT, React.js + Vite + Bootstrap 5, Axios, Razorpay, OpenAI/LLM provider.
+   - **Always keep `spring-boot-devtools`** in `backend/pom.xml` (`runtime`, `optional=true`) for automatic restarts during development.
+   - **Entity-driven database schema:** Use Java `@Entity` classes + Hibernate (`ddl-auto=update` in dev; Flyway noted for prod) guided by the finalized 56-table design in `documentation/04-Database-Design/`. Keep SQL scripts only for `roomio_db` creation and seed data.
+   - **10-step simple-code task format:** For every coding task, clearly present: (1) What we're building, (2) Why it's needed, (3) Step-by-step file locations, (4) Complete simple code, (5) Code explanation (annotations/methods), (6) Request-to-DB flow, (7) Testing steps, (8) Expected output, (9) Common errors & fixes, (10) Git commit. Also explain Java/Spring Boot concepts for interview prep.
    - **Architecture:** Modular Monolith (`com.roomio.<module>`). Implement one module/task at a time; placeholder folders use `.gitkeep` until code is written.
    - **Approach:** Backend first, then React frontend. One task at a time.
    - **Three panels:** Student, Owner, and lean central Admin.

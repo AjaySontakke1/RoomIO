@@ -231,6 +231,9 @@ RoomIO/
 > **Updated Development Order:** Complete **DB Tasks 1–16** before coding JPA entities, repositories, and APIs. **No SQL tables have been created in MySQL yet** (scheduled for DB Task 16).
 > **Confirmed Rule:** **1 Owner → N Properties → N Rooms** · PK: `BIGINT AUTO_INCREMENT` · Money: `DECIMAL(12,2)` · Dates: `DATE` / `DATETIME`.
 
+- **Entity-Driven DB Approach (Dev):** Java `@Entity` + Hibernate (`ddl-auto=update`) guided by the finalized 56-table blueprint; `database/` keeps only `01_create_database.sql` and `02_seed_data.sql` (Flyway recommended for production).
+- **DevTools & Explanation Rule:** `spring-boot-devtools` stays in `backend/pom.xml` for automatic dev restarts; every coding task follows the 10-step simple-code explanation format.
+
 | DB Task | Scope | Status | Document |
 |---|---|---|---|
 | **DB Task 1** | Identify all entities & modules (14 domains, 56 verified tables) | `Completed (Design Finalized)` | [DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) |
@@ -248,7 +251,7 @@ RoomIO/
 | **DB Task 13** | AI-related tables (6 tables covering all 7 AI features, draft DDL) | `Completed (Design Finalized)` | [DB-Task-13-AI-Management.md](documentation/04-Database-Design/DB-Task-13-AI-Management.md) |
 | **DB Task 14** | Notifications & admin tables (7 tables incl. templates, logs, announcements & `reported_reviews`) | `Completed (Design Finalized)` | [DB-Task-14-Notifications-Admin.md](documentation/04-Database-Design/DB-Task-14-Notifications-Admin.md) |
 | **DB Task 15** | Final ER diagram & relationship integration (all **56 tables** audited, deferred FKs, `database/` plan) | `Completed (Design Finalized)` | [DB-Task-15-Complete-ER-Integration.md](documentation/04-Database-Design/DB-Task-15-Complete-ER-Integration.md) |
-| DB Task 16 | SQL table creation (`database/01..15_*.sql`) & MySQL verification | `Next` | – |
+| **DB Task 16** | Minimal SQL setup (`database/01_create_database.sql` + `02_seed_data.sql`); tables auto-created via JPA/Hibernate during Module 2+ | `Completed (Scripts Ready)` | [database/README.md](database/README.md) |
 
 ### High-Level Entity Inventory (56 Exact Verified Tables)
 - **Auth & Users (DB Task 2 – Finalized):** `users`, `roles`, `user_roles`, `email_verification_tokens`, `password_reset_tokens`
@@ -387,6 +390,8 @@ RoomIO/
 | 33 | 2026-12-28 | `4689c43` | `main` | `docs(db): finalize DB Task 14 notifications and admin schema` | Added `DB-Task-14-Notifications-Admin.md` (7 tables incl. `event_key` dedupe, `reported_reviews`, draft DDL); updated count to 52, README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 34 | 2026-12-28 | `616830d` | `main` | `docs: record commit hash 4689c43 in master log and college report` | Recorded verified commit hash `4689c43` in both tracking files |
 | 35 | 2026-12-28 | `c7d96ec` | `main` | `docs(db): finalize DB Task 15 ER integration and 56-table audit` | Added `DB-Task-15-Complete-ER-Integration.md`; added `payment_allocations` in `DB-Task-08` (removed `payments.rent_id`); removed duplicate `user_id` from `replacement_candidates` in `DB-Task-11`; reconciled exact total to **56 tables**; updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 36 | 2026-12-28 | `2e546eb` | `main` | `docs: record commit hash c7d96ec in master log and college report` | Recorded verified commit hash `c7d96ec` in both tracking files |
+| 37 | 2026-12-28 | *(pending commit)* | `main` | `feat(db): switch to entity-driven JPA/Hibernate and add minimal SQL scripts` | Added `database/01_create_database.sql`, `02_seed_data.sql`, `database/README.md`; updated `AGENTS.md` (DevTools + 10-step format + entity-driven DB), `README.md`, `04-Database-Design/README.md`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 
