@@ -454,6 +454,7 @@ erDiagram
 | `697cf3b` | `docs: record commit hash 6a0437e in master log and college report` |
 | `62a9136` | `docs(config): use strict DB_USERNAME/DB_PASSWORD placeholders in README` |
 | `526ce4f` | `docs: record commit hash 62a9136 in master log and college report` |
+| `20d2205` | `feat(user): add User entity and UserStatus enum` |
 
 ---
 

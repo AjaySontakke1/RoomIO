@@ -185,7 +185,7 @@ RoomIO/
 | Module | Phase | Description | Status | Tests | Docs | Commit |
 |---|---|---|---|---|---|---|
 | **M1** | P1 | **Project Setup (Tasks 1.1 & 1.4 Done; 1.2, 1.3, 1.5 Pending)** | `In Progress` | `Task 1.1 & 1.4 PASS; 1.5 Pending DB Password` | `Updated` | `7d8bd57` |
-| M2 | P1 | User & Authentication (`User` & `UserStatus` coded; `Role`/JWT/API pending) | `In Progress` | `Compile PASS (TC-2.1-01)` | `Updated` | *(pending)* |
+| M2 | P1 | User & Authentication (`User` & `UserStatus` coded; `Role`/JWT/API pending) | `In Progress` | `Compile PASS (TC-2.1-01)` | `Updated` | `20d2205` |
 | M3 | P1 | Profile Management & Owner Verification | `Pending` | – | – | – |
 | M4 | P2 | Property Management | `Pending` | – | – | – |
 | M5 | P2 | Room Management, Images, Amenities | `Pending` | – | – | – |
@@ -396,7 +396,7 @@ RoomIO/
 | 38 | 2026-12-28 | `697cf3b` | `main` | `docs: record commit hash 6a0437e in master log and college report` | Recorded verified commit hash `6a0437e` in both tracking files |
 | 39 | 2026-12-29 | `62a9136` | `main` | `docs(config): use strict DB_USERNAME/DB_PASSWORD placeholders in README` | Updated local untracked `application.properties` (kept gitignored) to `${DB_USERNAME}` / `${DB_PASSWORD}` and synced `backend/README.md` snippet |
 | 40 | 2026-12-29 | `526ce4f` | `main` | `docs: record commit hash 62a9136 in master log and college report` | Recorded verified commit hash `62a9136` in both tracking files |
-| 41 | 2026-12-29 | *(pending commit)* | `main` | `feat(user): add User entity and UserStatus enum` | Added `com.roomio.user.enums.UserStatus` and `com.roomio.user.entity.User` (`users` table mapping with `password_hash`, `uk_users_email`, `idx_users_phone`, `@PrePersist`/`@PreUpdate`); removed `user/.gitkeep`; synced `DB-Task-02`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 41 | 2026-12-29 | `20d2205` | `main` | `feat(user): add User entity and UserStatus enum` | Added `com.roomio.user.enums.UserStatus` and `com.roomio.user.entity.User` (`users` table mapping with `password_hash`, `uk_users_email`, `idx_users_phone`, `@PrePersist`/`@PreUpdate`); removed `user/.gitkeep`; synced `DB-Task-02`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 
