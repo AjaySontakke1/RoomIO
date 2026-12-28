@@ -37,7 +37,7 @@
 | 4 | Listing Approval & Moderation | `listing_approvals`, `listing_audit_logs`, `reported_listings` | DB Task 5 |
 | 5 | Search & Preferences | `student_preferences`, `wishlists` | DB Task 6 (comparison computed dynamically) |
 | 6 | Booking Management | `bookings`, `booking_status_history` | DB Task 7 |
-| 7 | Payment Management | `payments`, `payment_transactions`, `receipts`, `refunds` | DB Task 8 |
+| 7 | Payment Management | `payments`, `payment_transactions`, `payment_allocations`, `receipts`, `refunds` | Finalized in **DB Task 8 + 15** |
 | 8 | Monthly Rent Management | `rents`, `rent_reminders` | DB Task 9 |
 | 9 | Complaints & Maintenance | `complaints`, `complaint_images`, `maintenance_records`, `complaint_status_history` | Finalized in **DB Task 10** |
 | 10 | Rental Agreement, Leave & Replacement | `rental_agreements`, `leave_requests`, `replacement_candidates`, `replacement_proposals`, `replacement_approvals`, `leave_concessions`, `final_settlements`, `move_out_inspections`, `move_out_inspection_images` | Finalized in **DB Task 11** |
@@ -46,7 +46,7 @@
 | 13 | Notifications | `notifications`, `notification_templates`, `notification_logs` | Finalized in **DB Task 14** |
 | 14 | Admin Management | `admin_activity_logs`, `system_settings`, `admin_announcements`, `reported_reviews` | Finalized in **DB Task 14** |
 
-**Total planned tables:** **52 tables** across 14 domains (updated from 50 in DB Task 14 after adding `notification_templates` and `admin_announcements` while retaining `reported_reviews`; SQL executed in DB Task 16).
+**Total planned tables:** **56 exact tables** across 14 domains (reconciled & audited in **DB Task 15**, incl. `payment_allocations`; SQL executed in **DB Task 16**).
 *(Note: `ai_review_summaries` from the earlier high-level blueprint can be added in DB Task 13 if review summary persistence is kept.)*
 
 ## 4. Confirmed Structural Decision

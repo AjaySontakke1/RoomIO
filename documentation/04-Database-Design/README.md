@@ -19,9 +19,10 @@ RoomIO uses **MySQL 8.0** (`roomio_db`) with **Spring Data JPA (Hibernate)** and
 - [DB-Task-12-Reviews-Checklists.md](DB-Task-12-Reviews-Checklists.md) — **Finalized** (`reviews`, `stay_checklists`, `checklist_items`, rating `1..5` checks & draft DDL)
 - [DB-Task-13-AI-Management.md](DB-Task-13-AI-Management.md) — **Finalized** (6 tables covering all 7 AI features, deterministic budget checks & draft DDL)
 - [DB-Task-14-Notifications-Admin.md](DB-Task-14-Notifications-Admin.md) — **Finalized** (7 tables incl. templates, logs, announcements & `reported_reviews`, `event_key` dedupe & draft DDL)
+- [DB-Task-15-Complete-ER-Integration.md](DB-Task-15-Complete-ER-Integration.md) — **Finalized** (verified **56-table** audit, integrated ER diagrams, `payment_allocations`, canonical `replacement_candidates`, deferred FKs & `database/` script plan)
 
 ## Next Database Design Task
-- **DB Task 15:** Complete RoomIO ER Diagram & Relationship Integration (all 52 tables!)
+- **DB Task 16:** Generate `database/01..15_*.sql` scripts, execute in MySQL `roomio_db`, seed initial data, and verify all 56 tables & foreign keys!
 
 ## Local Setup (No `.properties` Files Committed)
 1. Do **not** commit `application.properties` or any `.properties` files to GitHub (all `*.properties` and `*.properties.example` files are gitignored).

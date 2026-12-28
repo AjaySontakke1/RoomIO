@@ -1,7 +1,8 @@
 # DB Task 8 – Payments, Transactions, Receipts & Refunds Database Design
 
 > **Status:** Finalized (Design Only – SQL not executed in MySQL yet; executed in DB Task 16)
-> **Tables (4):** `payments`, `payment_transactions`, `receipts`, `refunds`
+> **Tables (5):** `payments`, `payment_transactions`, `payment_allocations`, `receipts`, `refunds`
+> *(DB Task 15 integration update: Added `payment_allocations` and removed redundant `payments.rent_id` so one payment can cleanly allocate across `ADVANCE`, `RENT`, `DEPOSIT`, `SETTLEMENT`, or `OTHER`.)*
 
 ## 1. Entity-Relationship Diagram
 
@@ -10,6 +11,7 @@ erDiagram
     BOOKINGS ||--o{ PAYMENTS : "1:N obligations"
     STUDENT_PROFILES ||--o{ PAYMENTS : "1:N pays"
     PAYMENTS ||--o{ PAYMENT_TRANSACTIONS : "1:N attempts"
+    PAYMENTS ||--o{ PAYMENT_ALLOCATIONS : "1:N splits"
     PAYMENTS ||--o| RECEIPTS : "1:0..1 issues"
     PAYMENTS ||--o{ REFUNDS : "1:N refunds"
     USERS ||--o{ REFUNDS : "initiated_by"
@@ -18,7 +20,6 @@ erDiagram
         BIGINT id PK
         BIGINT booking_id FK
         BIGINT student_id FK
-        BIGINT rent_id FK_later
         VARCHAR payment_reference UK
         VARCHAR payment_type
         DECIMAL amount
@@ -75,7 +76,6 @@ Core financial obligation & payment status record (never deleted when bookings c
 | `id` | `BIGINT` | NO | `AUTO_INCREMENT` | `PRIMARY KEY` |
 | `booking_id` | `BIGINT` | NO | – | `FK → bookings(id) ON DELETE RESTRICT` |
 | `student_id` | `BIGINT` | NO | – | `FK → student_profiles(id) ON DELETE RESTRICT` |
-| `rent_id` | `BIGINT` | YES | `NULL` | Linked to `rents(id)` via `ALTER TABLE` after DB Task 9 table creation (for `RENT` payments) |
 | `payment_reference` | `VARCHAR(50)` | NO | – | `UNIQUE` (`uk_payments_reference`), e.g., `RIO-PAY-2026-0001` |
 | `payment_type` | `VARCHAR(30)` | NO | – | `CHECK (payment_type IN ('ADVANCE', 'RENT', 'DEPOSIT', 'SETTLEMENT', 'OTHER'))` |
 | `amount` | `DECIMAL(12,2)` | NO | – | `CHECK (amount > 0)` |
@@ -86,7 +86,7 @@ Core financial obligation & payment status record (never deleted when bookings c
 | `created_at` | `DATETIME` | NO | `CURRENT_TIMESTAMP` | Created timestamp |
 | `updated_at` | `DATETIME` | NO | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Last updated timestamp |
 
-**Indexes:** `uk_payments_reference` (unique), `idx_payments_booking_type` (`booking_id`, `payment_type`), `idx_payments_student_status` (`student_id`, `payment_status`), `idx_payments_rent_id` (`rent_id`).
+**Indexes:** `uk_payments_reference` (unique), `idx_payments_booking_type` (`booking_id`, `payment_type`), `idx_payments_student_status` (`student_id`, `payment_status`).
 
 ---
 
@@ -109,6 +109,23 @@ Tracks every Razorpay gateway attempt, server-side signature verification, and w
 | `created_at` | `DATETIME` | NO | `CURRENT_TIMESTAMP` | Attempt timestamp |
 
 **Indexes:** `idx_pay_tx_payment_id` (`payment_id`), `idx_pay_tx_gateway_order_id` (`gateway_order_id`), `uk_pay_tx_gateway_payment_id` (unique), `uk_pay_tx_idempotency_key` (unique).
+
+---
+
+### 2.2b `payment_allocations` *(Added in DB Task 15 Integration)*
+Splits any verified payment cleanly across one or more obligations (`ADVANCE`, `RENT`, `DEPOSIT`, `SETTLEMENT`, `OTHER`).
+
+| Column | Type | Null | Default | Constraints / Notes |
+|---|---|---|---|---|
+| `id` | `BIGINT` | NO | `AUTO_INCREMENT` | `PRIMARY KEY` |
+| `payment_id` | `BIGINT` | NO | – | `FK → payments(id) ON DELETE RESTRICT` |
+| `rent_id` | `BIGINT` | YES | `NULL` | `FK → rents(id) ON DELETE RESTRICT` (deferred until after DB Task 9; required when `allocation_type = 'RENT'`) |
+| `allocation_type` | `VARCHAR(30)` | NO | – | `CHECK (allocation_type IN ('ADVANCE', 'RENT', 'DEPOSIT', 'SETTLEMENT', 'OTHER'))` |
+| `allocated_amount` | `DECIMAL(12,2)` | NO | – | `CHECK (allocated_amount > 0)` |
+| `created_at` | `DATETIME` | NO | `CURRENT_TIMESTAMP` | Allocation timestamp |
+
+**Indexes:** `idx_pay_alloc_payment_id` (`payment_id`), `idx_pay_alloc_rent_id` (`rent_id`).
+**Service Rule:** `SUM(allocated_amount)` per `payment_id` must never exceed `payments.amount`.
 
 ---
 
@@ -172,7 +189,6 @@ CREATE TABLE payments (
     id BIGINT NOT NULL AUTO_INCREMENT,
     booking_id BIGINT NOT NULL,
     student_id BIGINT NOT NULL,
-    rent_id BIGINT NULL,
     payment_reference VARCHAR(50) NOT NULL,
     payment_type VARCHAR(30) NOT NULL,
     amount DECIMAL(12,2) NOT NULL,
@@ -190,8 +206,7 @@ CREATE TABLE payments (
     CONSTRAINT chk_payments_amount CHECK (amount > 0),
     CONSTRAINT chk_payments_status CHECK (payment_status IN ('CREATED', 'PENDING', 'SUCCESS', 'FAILED', 'REFUND_PENDING', 'PARTIALLY_REFUNDED', 'REFUNDED')),
     INDEX idx_payments_booking_type (booking_id, payment_type),
-    INDEX idx_payments_student_status (student_id, payment_status),
-    INDEX idx_payments_rent_id (rent_id)
+    INDEX idx_payments_student_status (student_id, payment_status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE payment_transactions (
@@ -253,7 +268,22 @@ CREATE TABLE refunds (
     INDEX idx_refunds_leave_request (leave_request_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE payment_allocations (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    payment_id BIGINT NOT NULL,
+    rent_id BIGINT NULL,
+    allocation_type VARCHAR(30) NOT NULL,
+    allocated_amount DECIMAL(12,2) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    CONSTRAINT fk_pay_alloc_payment FOREIGN KEY (payment_id) REFERENCES payments (id) ON DELETE RESTRICT,
+    CONSTRAINT chk_pay_alloc_type CHECK (allocation_type IN ('ADVANCE', 'RENT', 'DEPOSIT', 'SETTLEMENT', 'OTHER')),
+    CONSTRAINT chk_pay_alloc_amount CHECK (allocated_amount > 0),
+    INDEX idx_pay_alloc_payment_id (payment_id),
+    INDEX idx_pay_alloc_rent_id (rent_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Deferred FKs executed in DB Task 16 after rents (DB Task 9) and leave_requests (DB Task 11):
--- ALTER TABLE payments ADD CONSTRAINT fk_payments_rent FOREIGN KEY (rent_id) REFERENCES rents (id) ON DELETE RESTRICT;
+-- ALTER TABLE payment_allocations ADD CONSTRAINT fk_pay_alloc_rent FOREIGN KEY (rent_id) REFERENCES rents (id) ON DELETE RESTRICT;
 -- ALTER TABLE refunds ADD CONSTRAINT fk_refunds_leave_request FOREIGN KEY (leave_request_id) REFERENCES leave_requests (id) ON DELETE RESTRICT;
 ```

@@ -72,12 +72,11 @@ Outgoing student's leave request (supports normal notice exit and early replacem
 ---
 
 ### 2.3 `replacement_candidates`
-References a registered RoomIO student eligible to replace an outgoing student (no duplicate personal info stored).
+References a registered RoomIO student eligible to replace an outgoing student (`student_profile_id` is the single canonical link — avoids duplicate `user_id` mismatch).
 
 | Column | Type | Null | Default | Constraints / Notes |
 |---|---|---|---|---|
 | `id` | `BIGINT` | NO | `AUTO_INCREMENT` | `PRIMARY KEY` |
-| `user_id` | `BIGINT` | NO | – | `UNIQUE` (`uk_rep_cand_user_id`), `FK → users(id) ON DELETE RESTRICT` |
 | `student_profile_id` | `BIGINT` | NO | – | `UNIQUE` (`uk_rep_cand_student_id`), `FK → student_profiles(id) ON DELETE RESTRICT` |
 | `preferred_joining_date` | `DATE` | YES | `NULL` | Expected joining date |
 | `candidate_status` | `VARCHAR(30)` | NO | `'REGISTERED'` | `CHECK (candidate_status IN ('REGISTERED','AVAILABLE','UNDER_REVIEW','APPROVED','REJECTED','WITHDRAWN'))` |
@@ -277,16 +276,13 @@ CREATE TABLE leave_requests (
 
 CREATE TABLE replacement_candidates (
     id BIGINT NOT NULL AUTO_INCREMENT,
-    user_id BIGINT NOT NULL,
     student_profile_id BIGINT NOT NULL,
     preferred_joining_date DATE NULL,
     candidate_status VARCHAR(30) NOT NULL DEFAULT 'REGISTERED',
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
-    CONSTRAINT uk_rep_cand_user_id UNIQUE (user_id),
     CONSTRAINT uk_rep_cand_student_id UNIQUE (student_profile_id),
-    CONSTRAINT fk_rep_cand_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE RESTRICT,
     CONSTRAINT fk_rep_cand_student FOREIGN KEY (student_profile_id) REFERENCES student_profiles (id) ON DELETE RESTRICT,
     CONSTRAINT chk_rep_cand_status CHECK (candidate_status IN ('REGISTERED', 'AVAILABLE', 'UNDER_REVIEW', 'APPROVED', 'REJECTED', 'WITHDRAWN'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

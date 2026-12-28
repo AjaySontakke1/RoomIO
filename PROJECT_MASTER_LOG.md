@@ -233,31 +233,31 @@ RoomIO/
 
 | DB Task | Scope | Status | Document |
 |---|---|---|---|
-| **DB Task 1** | Identify all entities & modules (14 domains, 52 tables) | `Completed (Design Finalized)` | [DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) |
+| **DB Task 1** | Identify all entities & modules (14 domains, 56 verified tables) | `Completed (Design Finalized)` | [DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) |
 | **DB Task 2** | User, authentication & roles (5 tables, constraints, ER, draft DDL) | `Completed (Design Finalized)` | [DB-Task-02-User-Auth-Design.md](documentation/04-Database-Design/DB-Task-02-User-Auth-Design.md) |
 | **DB Task 3** | Student, owner & owner verification (3 tables, constraints, ER, draft DDL) | `Completed (Design Finalized)` | [DB-Task-03-Student-Owner-Verification.md](documentation/04-Database-Design/DB-Task-03-Student-Owner-Verification.md) |
 | **DB Task 4** | Property, room, images & amenities (5 tables, constraints, availability rules, draft DDL) | `Completed (Design Finalized)` | [DB-Task-04-Property-Room-Amenities.md](documentation/04-Database-Design/DB-Task-04-Property-Room-Amenities.md) |
 | **DB Task 5** | Listing approval, audit & reported listings (3 tables + `rooms.listing_status`) | `Completed (Design Finalized)` | [DB-Task-05-Listing-Approval-Audit.md](documentation/04-Database-Design/DB-Task-05-Listing-Approval-Audit.md) |
 | **DB Task 6** | Search, wishlist & student preferences (2 tables, Haversine, AI prefs, draft DDL) | `Completed (Design Finalized)` | [DB-Task-06-Search-Wishlist-Preferences.md](documentation/04-Database-Design/DB-Task-06-Search-Wishlist-Preferences.md) |
 | **DB Task 7** | Booking & status history (2 tables, overlap formula, locking, draft DDL) | `Completed (Design Finalized)` | [DB-Task-07-Booking-Availability.md](documentation/04-Database-Design/DB-Task-07-Booking-Availability.md) |
-| **DB Task 8** | Payments, transactions, receipts & refunds (4 tables, Razorpay, idempotency, draft DDL) | `Completed (Design Finalized)` | [DB-Task-08-Payments-Receipts-Refunds.md](documentation/04-Database-Design/DB-Task-08-Payments-Receipts-Refunds.md) |
+| **DB Task 8** | Payments, transactions, allocations, receipts & refunds (5 tables incl. `payment_allocations`) | `Completed (Design Finalized)` | [DB-Task-08-Payments-Receipts-Refunds.md](documentation/04-Database-Design/DB-Task-08-Payments-Receipts-Refunds.md) |
 | **DB Task 9** | Monthly rent & reminders (2 tables, 2-day rule, duplicate guard, draft DDL) | `Completed (Design Finalized)` | [DB-Task-09-Rent-Reminders.md](documentation/04-Database-Design/DB-Task-09-Rent-Reminders.md) |
 | **DB Task 10** | Complaints & maintenance (4 tables incl. `complaint_status_history`, draft DDL) | `Completed (Design Finalized)` | [DB-Task-10-Complaints-Maintenance.md](documentation/04-Database-Design/DB-Task-10-Complaints-Maintenance.md) |
 | **DB Task 11** | Rental agreement, leave, replacement & settlement (9 tables + `bookings.replaces_booking_id`) | `Completed (Design Finalized)` | [DB-Task-11-Agreement-Leave-Replacement.md](documentation/04-Database-Design/DB-Task-11-Agreement-Leave-Replacement.md) |
 | **DB Task 12** | Reviews & stay checklists (3 tables, `1..5` rating checks, draft DDL) | `Completed (Design Finalized)` | [DB-Task-12-Reviews-Checklists.md](documentation/04-Database-Design/DB-Task-12-Reviews-Checklists.md) |
 | **DB Task 13** | AI-related tables (6 tables covering all 7 AI features, draft DDL) | `Completed (Design Finalized)` | [DB-Task-13-AI-Management.md](documentation/04-Database-Design/DB-Task-13-AI-Management.md) |
 | **DB Task 14** | Notifications & admin tables (7 tables incl. templates, logs, announcements & `reported_reviews`) | `Completed (Design Finalized)` | [DB-Task-14-Notifications-Admin.md](documentation/04-Database-Design/DB-Task-14-Notifications-Admin.md) |
-| DB Task 15 | Final ER diagram & relationship integration (all 52 tables) | `Next` | – |
-| DB Task 16 | SQL table creation & database verification in MySQL | `Pending` | – |
+| **DB Task 15** | Final ER diagram & relationship integration (all **56 tables** audited, deferred FKs, `database/` plan) | `Completed (Design Finalized)` | [DB-Task-15-Complete-ER-Integration.md](documentation/04-Database-Design/DB-Task-15-Complete-ER-Integration.md) |
+| DB Task 16 | SQL table creation (`database/01..15_*.sql`) & MySQL verification | `Next` | – |
 
-### High-Level Entity Inventory (52 Planned Tables)
+### High-Level Entity Inventory (56 Exact Verified Tables)
 - **Auth & Users (DB Task 2 – Finalized):** `users`, `roles`, `user_roles`, `email_verification_tokens`, `password_reset_tokens`
 - **Student & Owner Profiles (DB Task 3 – Finalized):** `student_profiles`, `owner_profiles`, `owner_verification_documents`
 - **Property & Rooms (DB Task 4 – Finalized):** `properties`, `rooms`, `room_images`, `amenities`, `room_amenities`
 - **Listing Approval (DB Task 5 – Finalized):** `listing_approvals`, `listing_audit_logs`, `reported_listings` (+ `rooms.listing_status`)
 - **Search & Preferences (DB Task 6 – Finalized):** `student_preferences`, `wishlists` *(comparison computed dynamically)*
 - **Booking (DB Task 7 – Finalized):** `bookings`, `booking_status_history`
-- **Payments (DB Task 8 – Finalized):** `payments`, `payment_transactions`, `receipts`, `refunds`
+- **Payments (DB Task 8 + 15 – Finalized):** `payments`, `payment_transactions`, `payment_allocations`, `receipts`, `refunds`
 - **Rent (DB Task 9 – Finalized):** `rents`, `rent_reminders`
 - **Complaints & Maintenance (DB Task 10 – Finalized):** `complaints`, `complaint_images`, `maintenance_records`, `complaint_status_history`
 - **Agreement, Leave & Replacement (DB Task 11 – Finalized):** `rental_agreements`, `leave_requests`, `replacement_candidates`, `replacement_proposals`, `replacement_approvals`, `leave_concessions`, `final_settlements`, `move_out_inspections`, `move_out_inspection_images` (+ `bookings.replaces_booking_id`)
@@ -385,6 +385,8 @@ RoomIO/
 | 31 | 2026-12-28 | `773d359` | `main` | `docs(db): finalize DB Task 13 AI management schema` | Added `DB-Task-13-AI-Management.md` (6 tables covering all 7 AI features, `0..100` score checks, deterministic budget checks, draft DDL); updated count to 50, README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 32 | 2026-12-28 | `26f2735` | `main` | `docs: record commit hash 773d359 in master log and college report` | Recorded verified commit hash `773d359` in both tracking files |
 | 33 | 2026-12-28 | `4689c43` | `main` | `docs(db): finalize DB Task 14 notifications and admin schema` | Added `DB-Task-14-Notifications-Admin.md` (7 tables incl. `event_key` dedupe, `reported_reviews`, draft DDL); updated count to 52, README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 34 | 2026-12-28 | `616830d` | `main` | `docs: record commit hash 4689c43 in master log and college report` | Recorded verified commit hash `4689c43` in both tracking files |
+| 35 | 2026-12-28 | *(pending commit)* | `main` | `docs(db): finalize DB Task 15 ER integration and 56-table audit` | Added `DB-Task-15-Complete-ER-Integration.md`; added `payment_allocations` in `DB-Task-08` (removed `payments.rent_id`); removed duplicate `user_id` from `replacement_candidates` in `DB-Task-11`; reconciled exact total to **56 tables**; updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 
