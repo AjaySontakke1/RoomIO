@@ -417,6 +417,7 @@ erDiagram
 | `3f69307` | `docs: record commit hash 1f3d3ae in master log and college report` |
 | `fc7eb85` | `docs(db): finalize DB Task 6 search, wishlist, and preferences schema` |
 | `12ee90a` | `docs: record commit hash fc7eb85 in master log and college report` |
+| `1787f2c` | `docs(db): finalize DB Task 7 booking and availability schema` |
 
 ---
 
