@@ -378,7 +378,7 @@ RoomIO/
 | 24 | 2026-12-28 | `7080c67` | `main` | `docs: record commit hash 6747f53 in master log and college report` | Recorded verified commit hash `6747f53` in both tracking files |
 | 25 | 2026-12-28 | `81de20c` | `main` | `docs(db): finalize DB Task 10 complaints and maintenance schema` | Added `DB-Task-10-Complaints-Maintenance.md` (added `complaint_status_history`, nullable `complaint_id`, `external_vendor_name`, draft DDL); updated `DB-Task-01` count to 47, README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 26 | 2026-12-28 | `fca852e` | `main` | `docs: record commit hash 81de20c in master log and college report` | Recorded verified commit hash `81de20c` in both tracking files |
-| 27 | 2026-12-28 | *(pending commit)* | `main` | `docs(db): finalize DB Task 11 agreement, leave, and replacement schema` | Added `DB-Task-11-Agreement-Leave-Replacement.md` (9 tables incl. `move_out_inspection_images`, settlement formula & mutual-excl `CHECK`, draft DDL); added `bookings.replaces_booking_id` in `DB-Task-07`; updated count to 48, README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 27 | 2026-12-28 | `9426731` | `main` | `docs(db): finalize DB Task 11 agreement, leave, and replacement schema` | Added `DB-Task-11-Agreement-Leave-Replacement.md` (9 tables incl. `move_out_inspection_images`, settlement formula & mutual-excl `CHECK`, draft DDL); added `bookings.replaces_booking_id` in `DB-Task-07`; updated count to 48, README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 

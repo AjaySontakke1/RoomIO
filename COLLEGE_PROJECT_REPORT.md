@@ -433,6 +433,7 @@ erDiagram
 | `7080c67` | `docs: record commit hash 6747f53 in master log and college report` |
 | `81de20c` | `docs(db): finalize DB Task 10 complaints and maintenance schema` |
 | `fca852e` | `docs: record commit hash 81de20c in master log and college report` |
+| `9426731` | `docs(db): finalize DB Task 11 agreement, leave, and replacement schema` |
 
 ---
 
