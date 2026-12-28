@@ -15,8 +15,8 @@ Modular monolith backend for RoomIO.
    server.port=8080
 
    spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/roomio_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
-   spring.datasource.username=${DB_USERNAME:root}
-   spring.datasource.password=${DB_PASSWORD:<your_mysql_password>}
+   spring.datasource.username=${DB_USERNAME}
+   spring.datasource.password=${DB_PASSWORD}
    spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 
    spring.jpa.hibernate.ddl-auto=update

@@ -450,6 +450,7 @@ erDiagram
 | `c7d96ec` | `docs(db): finalize DB Task 15 ER integration and 56-table audit` |
 | `2e546eb` | `docs: record commit hash c7d96ec in master log and college report` |
 | `6a0437e` | `feat(db): switch to entity-driven JPA/Hibernate and add minimal SQL scripts` |
+| `697cf3b` | `docs: record commit hash 6a0437e in master log and college report` |
 
 ---
 
