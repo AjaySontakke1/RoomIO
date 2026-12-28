@@ -393,7 +393,7 @@ RoomIO/
 | 36 | 2026-12-28 | `2e546eb` | `main` | `docs: record commit hash c7d96ec in master log and college report` | Recorded verified commit hash `c7d96ec` in both tracking files |
 | 37 | 2026-12-28 | `6a0437e` | `main` | `feat(db): switch to entity-driven JPA/Hibernate and add minimal SQL scripts` | Added `database/01_create_database.sql`, `02_seed_data.sql`, `database/README.md`; updated `AGENTS.md` (DevTools + 10-step format + entity-driven DB), `README.md`, `04-Database-Design/README.md`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 38 | 2026-12-28 | `697cf3b` | `main` | `docs: record commit hash 6a0437e in master log and college report` | Recorded verified commit hash `6a0437e` in both tracking files |
-| 39 | 2026-12-29 | *(pending commit)* | `main` | `docs(config): use strict DB_USERNAME/DB_PASSWORD placeholders in README` | Updated local untracked `application.properties` (kept gitignored) to `${DB_USERNAME}` / `${DB_PASSWORD}` and synced `backend/README.md` snippet |
+| 39 | 2026-12-29 | `62a9136` | `main` | `docs(config): use strict DB_USERNAME/DB_PASSWORD placeholders in README` | Updated local untracked `application.properties` (kept gitignored) to `${DB_USERNAME}` / `${DB_PASSWORD}` and synced `backend/README.md` snippet |
 
 ---
 

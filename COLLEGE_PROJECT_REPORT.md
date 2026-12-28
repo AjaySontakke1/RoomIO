@@ -451,6 +451,7 @@ erDiagram
 | `2e546eb` | `docs: record commit hash c7d96ec in master log and college report` |
 | `6a0437e` | `feat(db): switch to entity-driven JPA/Hibernate and add minimal SQL scripts` |
 | `697cf3b` | `docs: record commit hash 6a0437e in master log and college report` |
+| `62a9136` | `docs(config): use strict DB_USERNAME/DB_PASSWORD placeholders in README` |
 
 ---
 
