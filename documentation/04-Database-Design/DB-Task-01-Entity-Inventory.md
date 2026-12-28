@@ -39,14 +39,14 @@
 | 6 | Booking Management | `bookings`, `booking_status_history` | DB Task 7 |
 | 7 | Payment Management | `payments`, `payment_transactions`, `receipts`, `refunds` | DB Task 8 |
 | 8 | Monthly Rent Management | `rents`, `rent_reminders` | DB Task 9 |
-| 9 | Complaints & Maintenance | `complaints`, `complaint_images`, `maintenance_records` | DB Task 10 |
+| 9 | Complaints & Maintenance | `complaints`, `complaint_images`, `maintenance_records`, `complaint_status_history` | Finalized in **DB Task 10** |
 | 10 | Rental Agreement, Leave & Replacement | `rental_agreements`, `leave_requests`, `replacement_candidates`, `replacement_proposals`, `replacement_approvals`, `leave_concessions`, `final_settlements`, `move_out_inspections` | DB Task 11 |
 | 11 | Reviews & Stay Checklists | `reviews`, `stay_checklists`, `checklist_items` | DB Task 12 |
 | 12 | AI Management | `ai_interactions`, `ai_recommendations`, `ai_analyses`, `ai_complaint_analyses` | DB Task 13 (store only what is needed for privacy) |
 | 13 | Notifications | `notifications`, `notification_deliveries` | DB Task 14 |
 | 14 | Admin Management | `admin_action_logs`, `platform_settings`, `reported_reviews` | DB Task 14 |
 
-**Total planned tables:** **46 tables** across 14 domains (subject to refinement during detailed tasks DB Task 2–15 before SQL execution in DB Task 16).
+**Total planned tables:** **47 tables** across 14 domains (updated from 46 in DB Task 10 after adding `complaint_status_history`; SQL executed in DB Task 16).
 *(Note: `ai_review_summaries` from the earlier high-level blueprint can be added in DB Task 13 if review summary persistence is kept.)*
 
 ## 4. Confirmed Structural Decision
