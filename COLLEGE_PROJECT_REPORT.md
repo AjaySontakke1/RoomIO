@@ -437,6 +437,7 @@ erDiagram
 | `fca852e` | `docs: record commit hash 81de20c in master log and college report` |
 | `9426731` | `docs(db): finalize DB Task 11 agreement, leave, and replacement schema` |
 | `d1d2c7f` | `docs: record commit hash 9426731 in master log and college report` |
+| `e92bc0e` | `docs(db): finalize DB Task 12 reviews and stay checklists schema` |
 
 ---
 

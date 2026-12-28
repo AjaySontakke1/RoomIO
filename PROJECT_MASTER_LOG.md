@@ -380,7 +380,7 @@ RoomIO/
 | 26 | 2026-12-28 | `fca852e` | `main` | `docs: record commit hash 81de20c in master log and college report` | Recorded verified commit hash `81de20c` in both tracking files |
 | 27 | 2026-12-28 | `9426731` | `main` | `docs(db): finalize DB Task 11 agreement, leave, and replacement schema` | Added `DB-Task-11-Agreement-Leave-Replacement.md` (9 tables incl. `move_out_inspection_images`, settlement formula & mutual-excl `CHECK`, draft DDL); added `bookings.replaces_booking_id` in `DB-Task-07`; updated count to 48, README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 28 | 2026-12-28 | `d1d2c7f` | `main` | `docs: record commit hash 9426731 in master log and college report` | Recorded verified commit hash `9426731` in both tracking files |
-| 29 | 2026-12-28 | *(pending commit)* | `main` | `docs(db): finalize DB Task 12 reviews and stay checklists schema` | Added `DB-Task-12-Reviews-Checklists.md` (rating `1..5` `CHECK`s, unique booking review, checklist uniqueness, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 29 | 2026-12-28 | `e92bc0e` | `main` | `docs(db): finalize DB Task 12 reviews and stay checklists schema` | Added `DB-Task-12-Reviews-Checklists.md` (rating `1..5` `CHECK`s, unique booking review, checklist uniqueness, draft DDL); updated README, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 
