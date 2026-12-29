@@ -185,7 +185,7 @@ RoomIO/
 | Module | Phase | Description | Status | Tests | Docs | Commit |
 |---|---|---|---|---|---|---|
 | **M1** | P1 | **Project Setup (Tasks 1.1 & 1.4 Done; 1.2, 1.3, 1.5 Pending)** | `In Progress` | `Task 1.1 & 1.4 PASS; 1.5 Pending DB Password` | `Updated` | `7d8bd57` |
-| M2 | P1 | User & Authentication (`User` & `UserStatus` coded; `Role`/JWT/API pending) | `In Progress` | `Compile PASS (TC-2.1-01)` | `Updated` | `20d2205` |
+| M2 | P1 | User & Authentication (`User`/`UserStatus` verified in MySQL; `Role`/`RoleName` coded; JWT/API pending) | `In Progress` | `TC-1.3 & TC-2.2 PASS` | `Updated` | *(pending)* |
 | M3 | P1 | Profile Management & Owner Verification | `Pending` | – | – | – |
 | M4 | P2 | Property Management | `Pending` | – | – | – |
 | M5 | P2 | Room Management, Images, Amenities | `Pending` | – | – | – |
@@ -350,8 +350,9 @@ RoomIO/
 |---|---|---|---|---|---|---|
 | TC-1.1-01 | 2026-12-28 | M1 / Task 1.1 | `mvn -f backend/pom.xml -o test` (`RoomIoApplicationTests.contextLoads`) | Build succeeds & Spring context loads | `BUILD SUCCESS` – Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 (3.035 s); context started in 1.869 s | `PASS` |
 | TC-1.4-01 | 2026-12-28 | M1 / Task 1.4 | `mvn -f backend/pom.xml -o compile` after removing DataSource exclusion | Project compiles and copies resources cleanly | `BUILD SUCCESS` (1.647 s); copied `application.properties` and `application-local.properties.example` | `PASS` |
-| TC-1.5-01 | 2026-12-28 | M1 / Task 1.5 | Live MySQL `roomio_db` connection via `RoomIoApplicationTests` | Spring Boot connects to MySQL 8.0 and creates `roomio_db` | Awaiting user's local `DB_USERNAME`/`DB_PASSWORD` env vars (`MySQL80` confirmed `Running`) | `Pending` |
+| TC-1.5-01 | 2026-12-29 | M1 / Task 1.5 | Live MySQL `roomio_db` connection & Hibernate `users` table | Spring Boot connects and creates `users` | User confirmed Task 1.3 complete — `users` table created in MySQL | `PASS` |
 | TC-2.1-01 | 2026-12-29 | M2 / `User` entity | `mvn -f backend/pom.xml -o compile` with `User.java` & `UserStatus.java` | All 3 Java files compile with Lombok & JPA release 21 | `BUILD SUCCESS` (15.463 s); compiled 3 source files with `javac [debug parameters release 21]` | `PASS` |
+| TC-2.2-01 | 2026-12-29 | M2 / `Role` entity | `mvn -f backend/pom.xml -o compile` with `Role.java` & `RoleName.java` | All 5 Java files compile with Lombok & JPA release 21 | `BUILD SUCCESS` (15.437 s); compiled 5 source files with `javac [debug parameters release 21]` | `PASS` |
 
 ---
 
@@ -404,6 +405,9 @@ RoomIO/
 | 41 | 2026-12-29 | `20d2205` | `main` | `feat(user): add User entity and UserStatus enum` | Added `com.roomio.user.enums.UserStatus` and `com.roomio.user.entity.User` (`users` table mapping with `password_hash`, `uk_users_email`, `idx_users_phone`, `@PrePersist`/`@PreUpdate`); removed `user/.gitkeep`; synced `DB-Task-02`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 42 | 2026-12-29 | `6b02f99` | `main` | `docs: record commit hash 20d2205 in master log and college report` | Recorded verified commit hash `20d2205` in both tracking files |
 | 43 | 2026-12-29 | `fa5aeea` | `main` | `docs: lock final RoomIO positioning, seat/group scope, and exclusions` | Synced HOD/viva differentiators, numbered seats + atomic group booking + roommate compatibility scope, Admin hard restrictions, and explicit drop of Owner-to-Student Discovery in `COLLEGE_PROJECT_REPORT.md` and `PROJECT_MASTER_LOG.md` |
+| 44 | 2026-12-29 | `adc15a8` | `main` | `docs: record commit hash fa5aeea and fix report table row` | Recorded commit hash `fa5aeea` and fixed report profile table formatting |
+| 45 | 2026-12-29 | `a5013f3` | `main` | `docs: add rule to always show written code in simple style` | Saved user preference in `AGENTS.md` |
+| 46 | 2026-12-29 | *(pending commit)* | `main` | `feat(role): add Role entity and RoleName enum` | Added `com.roomio.role.enums.RoleName` and `com.roomio.role.entity.Role` (`roles` table with `id` and unique `name`); updated `PROJECT_MASTER_LOG.md` and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 
