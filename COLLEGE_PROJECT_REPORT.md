@@ -516,6 +516,7 @@ erDiagram
 | `f0100dd` | `docs: record commit hash 0d67ba7 in master log and college report` |
 | `f2f5691` | `feat(profile): add StudentProfile, OwnerProfile, and owner enums` |
 | `dcfaac0` | `docs: record commit hash f2f5691 in master log and college report` |
+| `aa8a23b` | `feat(auth): add registration DTOs, repos, BCrypt config, service, and API` |
 
 ---
 
