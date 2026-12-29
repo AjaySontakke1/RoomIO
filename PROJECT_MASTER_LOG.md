@@ -234,6 +234,11 @@ RoomIO/
 - **Entity-Driven DB Approach (Dev):** Java `@Entity` + Hibernate (`ddl-auto=update`) guided by the finalized 56-table blueprint; `database/` keeps only `01_create_database.sql` and `02_seed_data.sql` (Flyway recommended for production).
 - **DevTools & Explanation Rule:** `spring-boot-devtools` stays in `backend/pom.xml` for automatic dev restarts; every coding task follows the 10-step simple-code explanation format.
 
+- **Finalized Product Positioning (2026-12-29):** *Find. Book. Stay. Manage.* Target market: independent PG owners & small-to-medium providers + students. Priority differentiators: **numbered seat availability** (`room_seats`, `seat_assignments`), **atomic group booking**, **consent-based AI roommate compatibility** (lifestyle only — never caste/religion), and **replacement & settlement**.
+- **Explicitly Dropped:** **Owner-to-Student Discovery & Owner Invitations** (`student_discovery_preferences`, `room_invitations` — removed as redundant since available seats show automatically). Also excluded for V1: mobile apps, social feeds, blockchain, microservices.
+- **Admin Hard Restrictions:** Admin cannot read/change passwords, book for students, assign seats without booking, edit agreed rent, silently edit payments, or view private messages without reason. Enforced backend-side via `@PreAuthorize("hasRole('ADMIN')")` + `admin_activity_logs`.
+- **Execution Discipline:** Fast, practical MVP for college submission (docs + PPT generated later from actual working code).
+
 | DB Task | Scope | Status | Document |
 |---|---|---|---|
 | **DB Task 1** | Identify all entities & modules (14 domains, 56 verified tables) | `Completed (Design Finalized)` | [DB-Task-01-Entity-Inventory.md](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) |
@@ -397,6 +402,8 @@ RoomIO/
 | 39 | 2026-12-29 | `62a9136` | `main` | `docs(config): use strict DB_USERNAME/DB_PASSWORD placeholders in README` | Updated local untracked `application.properties` (kept gitignored) to `${DB_USERNAME}` / `${DB_PASSWORD}` and synced `backend/README.md` snippet |
 | 40 | 2026-12-29 | `526ce4f` | `main` | `docs: record commit hash 62a9136 in master log and college report` | Recorded verified commit hash `62a9136` in both tracking files |
 | 41 | 2026-12-29 | `20d2205` | `main` | `feat(user): add User entity and UserStatus enum` | Added `com.roomio.user.enums.UserStatus` and `com.roomio.user.entity.User` (`users` table mapping with `password_hash`, `uk_users_email`, `idx_users_phone`, `@PrePersist`/`@PreUpdate`); removed `user/.gitkeep`; synced `DB-Task-02`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 42 | 2026-12-29 | `6b02f99` | `main` | `docs: record commit hash 20d2205 in master log and college report` | Recorded verified commit hash `20d2205` in both tracking files |
+| 43 | 2026-12-29 | *(pending commit)* | `main` | `docs: lock final RoomIO positioning, seat/group scope, and exclusions` | Synced HOD/viva differentiators, numbered seats + atomic group booking + roommate compatibility scope, Admin hard restrictions, and explicit drop of Owner-to-Student Discovery in `COLLEGE_PROJECT_REPORT.md` and `PROJECT_MASTER_LOG.md` |
 
 ---
 

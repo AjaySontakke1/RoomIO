@@ -11,10 +11,10 @@
 | Field | Details |
 |---|---|
 | **Project Title** | **RoomIO** – AI-Powered Student Accommodation and Rental Management Platform |
-| **Tagline** | *Find. Book. Stay.* |
+| **Tagline** | *Find. Book. Stay. Manage.* |
 | **Developer** | Ajay Sontakke (`sontakkeajay05@gmail.com`) |
 | **GitHub Repository** | https://github.com/AjaySontakke1/RoomIO.git |
-| **Platform** | Web Application (Backend First → React Frontend) |
+- **Platform:** Web Application (Backend First → React Frontend) · **Target Market:** Independent PG owners, small-to-medium accommodation providers, and students
 | **Architecture** | Modular Monolith (REST API + Layered Services) |
 | **Tech Stack** | Java 21 target, Spring Boot `3.5.5`, Maven, MySQL `8.0`, Spring Security + JWT, React.js + Vite + Bootstrap 5, Razorpay, OpenAI/LLM Provider |
 | **Current Phase** | Phase 1 – **Module 2 Coding Started (`User` & `UserStatus` Entities)** |
@@ -65,6 +65,27 @@ Unlike basic CRUD room-booking demos, RoomIO enforces real-world software engine
 | **Leaving a Room** | Disputes over notice period & deposits | Configurable notice period per agreement + student/owner replacement proposals + mutual concession record + final settlement |
 | **Support** | Calling owner for basic rules/status | AI Student Assistant grounded in platform policies and authenticated user data |
 | **Platform Oversight** | No central audit trail | Lean central Admin panel with moderation, analytics, and `AdminActionLog` |
+
+---
+
+## 2.5 Why RoomIO Is Different (HOD / Viva Comparison & Answer)
+
+> **Honest Positioning:** Many platforms already handle parts of room discovery, roommate matching, or PG operations (e.g., Stanza Living, Roomy, NestSpace, Roomrr). RoomIO does **not** claim to be the first room-booking app or rely on "we use AI" as its pitch. Its uniqueness is **connecting the complete shared-accommodation lifecycle in one system** focused on **independent PG owners and small-to-medium providers**.
+
+### Six Defining Differentiators
+1. **Seat-level room availability** — individual numbered seats (`A1`, `A2`, `B1`, `B2`), `Available = Total − Occupied − Active Reservations`, released only on valid handover/cancellation.
+2. **Smart group search & atomic group booking** — groups search both completely vacant rooms (e.g., `3/3`) and partially occupied rooms (e.g., `3/6` with compatible existing roommates); either **all** requested seats are reserved or **none**.
+3. **Consent-based AI roommate compatibility** — lifestyle matching (budget, food, cleanliness, sleep, study habits — never caste/religion); contact info stays private until both sides consent.
+4. **Transparent rental & payment tracking** — advances, deposits, monthly rent, partial payments, dues, receipts, and shared expenses in one consistent ledger.
+5. **Digital agreement, replacement & settlement workflow** — configurable notice period, student/owner replacement proposals, owner approval, mutual concession record, and move-in/move-out inspections.
+6. **Complete owner + lean admin dashboards** — multi-property seat-level management for owners; verification, moderation, and `admin_activity_logs` oversight for Admin.
+
+### HOD / Viva Ready Spoken Answer
+> *"Sir, RoomIO is not claiming to be the first room-booking platform. Existing apps mostly focus on room discovery or one slice of management. RoomIO connects the entire shared-accommodation lifecycle for students and independent PG owners — numbered seat availability, atomic group booking, consent-based lifestyle roommate matching, verified payments, monthly rent reminders, maintenance complaints, and replacement/settlement workflows — with practical AI features backed by real database validation."*
+
+### Explicit Scope Exclusions (Intentionally Dropped / Deferred)
+- **Dropped:** **Owner-to-Student Discovery & Owner-Initiated Invitations** (`student_discovery_preferences`, `room_invitations`) — removed because live available seats already surface automatically on student search dashboards, avoiding duplicate complexity.
+- **Out of Scope for V1:** Native Android/iOS apps, social media feeds, blockchain/crypto, microservices, automated identity/payment decisions, caste/religion matching, and unverified safety guarantees.
 
 ---
 
@@ -124,6 +145,12 @@ Admin oversees platform-level trust, moderation, and escalations without microma
 
 ---
 
+### 4.2b Smart Seat Availability, Group Booking & Roommate Matching *(Finalized Core Extension)*
+- **Seat-Level Management (`room_seats`, `seat_assignments`):** Owners configure numbered seats (`A1`, `A2`, `B1`...). Search displays **both** count (`3 / 6 available`) and individual seat numbers. Leaving request alone never frees a seat — only completed handover or cancellation does.
+- **Smart Group Room Search:** A group leader invites members (`roommate_group_members`) and submits one combined request. Results clearly separate **Category A (completely vacant, e.g. `3/3`)** and **Category B (partially occupied, e.g. `3/6` with existing roommates)**. Group bookings reserve seats **atomically** (all or nothing).
+- **AI Roommate Matching (`roommate_preferences`, `roommate_match_requests`, `roommate_consents`):** Matches lifestyle compatibility (budget, food, cleanliness, sleep, study habits — **never caste/religion**). In-app messaging unlocks only after mutual consent.
+- **Admin Hard Restrictions:** Admin **cannot** view/change plaintext passwords, book on behalf of students, assign seats without booking, alter agreed rent arbitrarily, silently modify payments, or read private messages without authorized reason. All Admin APIs enforce `@PreAuthorize("hasRole('ADMIN')")` and log to `admin_activity_logs`.
+
 ### 4.3 All Seven AI-Powered Features (Frozen Scope)
 
 > **Core AI Safety Principle:** AI **suggests, extracts, explains, or flags** — it never invents room facts, bypasses authorization, or makes final approval/rejection/financial decisions.
@@ -132,7 +159,8 @@ Admin oversees platform-level trust, moderation, and escalations without microma
 |---|---|---|---|---|
 | 1 | **Natural-Language Room Search** | Students struggle with complex filters | LLM converts plain sentence (e.g., *"Furnished room near Garware College under ₹7,000 with Wi-Fi"*) into structured JSON criteria; backend queries MySQL | Backend validates extracted criteria; AI never invents listings |
 | 2 | **Personalized Room Recommendations** | Too many rooms make choosing hard | Deterministic Java scoring ranks eligible rooms; AI explains *why* a room fits the student | Score is strictly rule-based (**table below**), not guessed by AI |
-| 3 | **Listing Quality & Risk Detection** | Incomplete, duplicate, or misleading listings | Analyzes descriptions/fields for missing info, duplicates, inconsistencies, suspicious claims; stores `AIAnalysis` | AI only flags potential risk (not proven fraud); human reviews |
+| 3 | **Listing Quality & Risk Detection** | Incomplete, duplicate, or misleading listings | Analyzes descriptions/fields for missing info, duplicates, inconsistencies, suspicious claims; stores `ai_listing_analyses` | AI only flags potential risk (not proven fraud); human reviews |
+| 3b | **AI Roommate Compatibility** *(Core Extension)* | Students struggle to share safely with strangers | Compares lifestyle factors (budget, food, cleanliness, sleep, study habits) with consent | Never uses caste/religion; both sides must accept before sharing contact |
 | 4 | **Maintenance Complaint Assistant** | Students don't know category/priority | Suggests category (e.g., Plumbing), suggested priority (e.g., High), and clearer summary | Owner confirms or overrides actual priority & resolution |
 | 5 | **Smart Budget Planner** | Students ignore extra living costs | Student enters rent, electricity, internet, transport; Java calculates exact totals & room comparisons; AI summarizes | Math is **100% deterministic Java** — not AI-estimated |
 | 6 | **AI Listing Description Generator** | Owners struggle to write clear ads | Owner enters facts (size, rent, facilities, landmarks); AI creates editable description | Must **not** invent amenities or location claims |
@@ -455,6 +483,7 @@ erDiagram
 | `62a9136` | `docs(config): use strict DB_USERNAME/DB_PASSWORD placeholders in README` |
 | `526ce4f` | `docs: record commit hash 62a9136 in master log and college report` |
 | `20d2205` | `feat(user): add User entity and UserStatus enum` |
+| `6b02f99` | `docs: record commit hash 20d2205 in master log and college report` |
 
 ---
 
