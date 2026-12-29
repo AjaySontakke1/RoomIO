@@ -237,6 +237,9 @@ RoomIO/
 - **Finalized Product Positioning (2026-12-29):** *Find. Book. Stay. Manage.* Target market: independent PG owners & small-to-medium providers + students. Priority differentiators: **numbered seat availability** (`room_seats`, `seat_assignments`), **atomic group booking**, **consent-based AI roommate compatibility** (lifestyle only — never caste/religion), and **replacement & settlement**.
 - **Explicitly Dropped:** **Owner-to-Student Discovery & Owner Invitations** (`student_discovery_preferences`, `room_invitations` — removed as redundant since available seats show automatically). Also excluded for V1: mobile apps, social feeds, blockchain, microservices.
 - **Admin Hard Restrictions:** Admin cannot read/change passwords, book for students, assign seats without booking, edit agreed rent, silently edit payments, or view private messages without reason. Enforced backend-side via `@PreAuthorize("hasRole('ADMIN')")` + `admin_activity_logs`.
+- **Role-Locked Registration:** Public registration allows **only** `ROLE_STUDENT` and `ROLE_OWNER` (never `ROLE_ADMIN`). Role stays fixed; upgrading from student to owner requires a controlled upgrade + verification process.
+- **RoomIO Verified Owner Program (V1):** Layered self-registration + Admin verification (separate from email verification). Statuses: `NOT_SUBMITTED`, `PENDING`, `UNDER_REVIEW`, `VERIFIED`, `REJECTED`, `MORE_INFO_REQUIRED`, `SUSPENDED`. No mandatory Aadhaar; identity + ownership/authorization proof stored privately outside `static/`. Owner verification ≠ property listing verification (badge never guarantees zero fraud).
+- **Privacy First & Anti-IDOR Access Control:** Student sees only own data (roommate info only with mutual consent); Owner sees only own properties/rooms/seats/related tenants resolved from JWT security context (never trusting frontend `ownerId`); Admin sees only authorized oversight info logged in `admin_activity_logs`. Mandatory URL-ID tampering (IDOR) tests during API testing.
 - **Execution Discipline:** Fast, practical MVP for college submission (docs + PPT generated later from actual working code).
 
 | DB Task | Scope | Status | Document |
@@ -414,6 +417,8 @@ RoomIO/
 | 48 | 2026-12-29 | `c93d04a` | `main` | `feat(user): add User-Role many-to-many relationship (user_roles)` | Updated `User.java` with `@ManyToMany(fetch = FetchType.LAZY)` + `@JoinTable(name = "user_roles")` + `uk_user_roles`; left `Role.java` unchanged (no `CascadeType.ALL`); updated logs |
 | 49 | 2026-12-29 | `6befaaa` | `main` | `docs: record commit hash c93d04a in master log and college report` | Recorded verified commit hash `c93d04a` in both tracking files |
 | 50 | 2026-12-29 | `a79d7b1` | `main` | `feat(role): add RoleRepository and idempotent DataInitializer` | Added `RoleRepository.java` (`existsByName`) and `DataInitializer.java` (`CommandLineRunner` seeding `ROLE_STUDENT`, `ROLE_OWNER`, `ROLE_ADMIN`); removed `config/.gitkeep`; updated logs |
+| 51 | 2026-12-29 | `8827302` | `main` | `docs: record commit hash a79d7b1 in master log and college report` | Recorded verified commit hash `a79d7b1` in both tracking files |
+| 52 | 2026-12-29 | *(pending commit)* | `main` | `docs(security): record role-lock, Verified Owner Program, and privacy policies` | Recorded finalized registration role-lock, RoomIO Verified Owner Program (7 statuses, no mandatory Aadhaar, owner ≠ property verification), and Privacy First / Anti-IDOR access-control matrix across `PROJECT_MASTER_LOG.md`, `COLLEGE_PROJECT_REPORT.md`, and `DB-Task-03` |
 
 ---
 

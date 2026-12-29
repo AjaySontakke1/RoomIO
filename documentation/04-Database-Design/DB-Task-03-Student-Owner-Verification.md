@@ -87,7 +87,7 @@ Stores property owner management details and **owner verification status** (stri
 | `owner_type` | `VARCHAR(30)` | NO | `'INDIVIDUAL'` | `CHECK (owner_type IN ('INDIVIDUAL', 'BUSINESS'))` |
 | `business_name` | `VARCHAR(150)` | YES | `NULL` | Optional for `INDIVIDUAL` owners |
 | `address` | `VARCHAR(255)` | YES | `NULL` | Owner residential/business address |
-| `verification_status` | `VARCHAR(30)` | NO | `'NOT_SUBMITTED'` | `CHECK (verification_status IN ('NOT_SUBMITTED', 'PENDING', 'VERIFIED', 'REJECTED'))` |
+| `verification_status` | `VARCHAR(30)` | NO | `'NOT_SUBMITTED'` | `CHECK (verification_status IN ('NOT_SUBMITTED', 'PENDING', 'UNDER_REVIEW', 'VERIFIED', 'REJECTED', 'MORE_INFO_REQUIRED', 'SUSPENDED'))` *(expanded per Verified Owner Program)* |
 | `verified_by` | `BIGINT` | YES | `NULL` | `FK → users(id) ON DELETE SET NULL` (Admin who finalized verification) |
 | `verified_at` | `DATETIME` | YES | `NULL` | Timestamp when owner became `VERIFIED` |
 | `rejection_reason` | `VARCHAR(500)` | YES | `NULL` | Admin feedback if `REJECTED` |
@@ -178,7 +178,7 @@ CREATE TABLE owner_profiles (
     CONSTRAINT fk_owner_profiles_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
     CONSTRAINT fk_owner_profiles_verified_by FOREIGN KEY (verified_by) REFERENCES users (id) ON DELETE SET NULL,
     CONSTRAINT chk_owner_type CHECK (owner_type IN ('INDIVIDUAL', 'BUSINESS')),
-    CONSTRAINT chk_owner_verification_status CHECK (verification_status IN ('NOT_SUBMITTED', 'PENDING', 'VERIFIED', 'REJECTED')),
+    CONSTRAINT chk_owner_verification_status CHECK (verification_status IN ('NOT_SUBMITTED', 'PENDING', 'UNDER_REVIEW', 'VERIFIED', 'REJECTED', 'MORE_INFO_REQUIRED', 'SUSPENDED')),
     INDEX idx_owner_profiles_verification_status (verification_status),
     INDEX idx_owner_profiles_verified_by (verified_by)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

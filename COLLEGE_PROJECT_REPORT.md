@@ -151,6 +151,23 @@ Admin oversees platform-level trust, moderation, and escalations without microma
 - **AI Roommate Matching (`roommate_preferences`, `roommate_match_requests`, `roommate_consents`):** Matches lifestyle compatibility (budget, food, cleanliness, sleep, study habits — **never caste/religion**). In-app messaging unlocks only after mutual consent.
 - **Admin Hard Restrictions:** Admin **cannot** view/change plaintext passwords, book on behalf of students, assign seats without booking, alter agreed rent arbitrarily, silently modify payments, or read private messages without authorized reason. All Admin APIs enforce `@PreAuthorize("hasRole('ADMIN')")` and log to `admin_activity_logs`.
 
+### 4.2c Security, Verified Owner Program & Privacy-First Policy *(Finalized)*
+- **Role-Locked Registration:** Public registration allows **only** `ROLE_STUDENT` and `ROLE_OWNER` (never `ROLE_ADMIN`). Role stays fixed; student-to-owner upgrade requires a controlled request and verification.
+- **RoomIO Verified Owner Program (V1):** Layered self-registration + Admin review (separate from email verification) using statuses: `NOT_SUBMITTED`, `PENDING`, `UNDER_REVIEW`, `VERIFIED`, `REJECTED`, `MORE_INFO_REQUIRED`, `SUSPENDED`. No mandatory Aadhaar collection; private file storage outside `static/`; owner verification and property verification stay independent. Verification badge confirms document review only (never guarantees zero fraud).
+- **Privacy First & Anti-IDOR Access Control Matrix:**
+
+| Data / Resource | Student | Owner | Admin |
+|---|---|---|---|
+| Public room listings | View | Manage own | Moderate |
+| Other owners' private data | No | No | Authorized need |
+| Own bookings | Yes | Related bookings only | Oversight |
+| Other students' private data | No (consent-only roommate info) | Related tenants only | Authorized need |
+| Own / tenant payment records | Own only | Related tenant records only | Oversight |
+| Owner verification docs | No | Own submission | Review |
+| Platform settings | No | No | Yes (logged) |
+
+- **Enforcement:** Resolve user/owner IDs strictly from the authenticated JWT security context (never trusting frontend `ownerId`), use DTOs exposing only permitted fields, and run mandatory **IDOR URL-ID tampering tests** on all sensitive endpoints.
+
 ### 4.3 All Seven AI-Powered Features (Frozen Scope)
 
 > **Core AI Safety Principle:** AI **suggests, extracts, explains, or flags** — it never invents room facts, bypasses authorization, or makes final approval/rejection/financial decisions.
@@ -492,6 +509,7 @@ erDiagram
 | `c93d04a` | `feat(user): add User-Role many-to-many relationship (user_roles)` |
 | `6befaaa` | `docs: record commit hash c93d04a in master log and college report` |
 | `a79d7b1` | `feat(role): add RoleRepository and idempotent DataInitializer` |
+| `8827302` | `docs: record commit hash a79d7b1 in master log and college report` |
 
 ---
 
