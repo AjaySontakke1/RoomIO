@@ -185,7 +185,7 @@ RoomIO/
 | Module | Phase | Description | Status | Tests | Docs | Commit |
 |---|---|---|---|---|---|---|
 | **M1** | P1 | **Project Setup (Tasks 1.1 & 1.4 Done; 1.2, 1.3, 1.5 Pending)** | `In Progress` | `Task 1.1 & 1.4 PASS; 1.5 Pending DB Password` | `Updated` | `7d8bd57` |
-| M2 | P1 | User & Authentication (`User`/`UserStatus`/`Role`/`RoleName`/`user_roles` coded; repos/JWT pending) | `In Progress` | `TC-1.3, 2.2, 2.3 PASS` | `Updated` | *(pending)* |
+| M2 | P1 | User & Authentication (`User`/`UserStatus`/`Role`/`RoleName`/`user_roles` coded; repos/JWT pending) | `In Progress` | `TC-1.3, 2.2, 2.3 PASS` | `Updated` | `c93d04a` |
 | M3 | P1 | Profile Management & Owner Verification | `Pending` | – | – | – |
 | M4 | P2 | Property Management | `Pending` | – | – | – |
 | M5 | P2 | Room Management, Images, Amenities | `Pending` | – | – | – |
@@ -410,7 +410,7 @@ RoomIO/
 | 45 | 2026-12-29 | `a5013f3` | `main` | `docs: add rule to always show written code in simple style` | Saved user preference in `AGENTS.md` |
 | 46 | 2026-12-29 | `7d31ade` | `main` | `feat(role): add Role entity and RoleName enum` | Added `com.roomio.role.enums.RoleName` and `com.roomio.role.entity.Role` (`roles` table with `id` and unique `name`); updated `PROJECT_MASTER_LOG.md` and `COLLEGE_PROJECT_REPORT.md` |
 | 47 | 2026-12-29 | `1dc000b` | `main` | `docs: record commit hash 7d31ade in master log and college report` | Recorded verified commit hash `7d31ade` in both tracking files |
-| 48 | 2026-12-29 | *(pending commit)* | `main` | `feat(user): add User-Role many-to-many relationship (user_roles)` | Updated `User.java` with `@ManyToMany(fetch = FetchType.LAZY)` + `@JoinTable(name = "user_roles")` + `uk_user_roles`; left `Role.java` unchanged (no `CascadeType.ALL`); updated logs |
+| 48 | 2026-12-29 | `c93d04a` | `main` | `feat(user): add User-Role many-to-many relationship (user_roles)` | Updated `User.java` with `@ManyToMany(fetch = FetchType.LAZY)` + `@JoinTable(name = "user_roles")` + `uk_user_roles`; left `Role.java` unchanged (no `CascadeType.ALL`); updated logs |
 
 ---
 

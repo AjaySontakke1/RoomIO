@@ -489,6 +489,7 @@ erDiagram
 | `a5013f3` | `docs: add rule to always show written code in simple style` |
 | `7d31ade` | `feat(role): add Role entity and RoleName enum` |
 | `1dc000b` | `docs: record commit hash 7d31ade in master log and college report` |
+| `c93d04a` | `feat(user): add User-Role many-to-many relationship (user_roles)` |
 
 ---
 
