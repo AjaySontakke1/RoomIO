@@ -403,7 +403,7 @@ RoomIO/
 | 40 | 2026-12-29 | `526ce4f` | `main` | `docs: record commit hash 62a9136 in master log and college report` | Recorded verified commit hash `62a9136` in both tracking files |
 | 41 | 2026-12-29 | `20d2205` | `main` | `feat(user): add User entity and UserStatus enum` | Added `com.roomio.user.enums.UserStatus` and `com.roomio.user.entity.User` (`users` table mapping with `password_hash`, `uk_users_email`, `idx_users_phone`, `@PrePersist`/`@PreUpdate`); removed `user/.gitkeep`; synced `DB-Task-02`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 42 | 2026-12-29 | `6b02f99` | `main` | `docs: record commit hash 20d2205 in master log and college report` | Recorded verified commit hash `20d2205` in both tracking files |
-| 43 | 2026-12-29 | *(pending commit)* | `main` | `docs: lock final RoomIO positioning, seat/group scope, and exclusions` | Synced HOD/viva differentiators, numbered seats + atomic group booking + roommate compatibility scope, Admin hard restrictions, and explicit drop of Owner-to-Student Discovery in `COLLEGE_PROJECT_REPORT.md` and `PROJECT_MASTER_LOG.md` |
+| 43 | 2026-12-29 | `fa5aeea` | `main` | `docs: lock final RoomIO positioning, seat/group scope, and exclusions` | Synced HOD/viva differentiators, numbered seats + atomic group booking + roommate compatibility scope, Admin hard restrictions, and explicit drop of Owner-to-Student Discovery in `COLLEGE_PROJECT_REPORT.md` and `PROJECT_MASTER_LOG.md` |
 
 ---
 

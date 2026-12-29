@@ -14,7 +14,7 @@
 | **Tagline** | *Find. Book. Stay. Manage.* |
 | **Developer** | Ajay Sontakke (`sontakkeajay05@gmail.com`) |
 | **GitHub Repository** | https://github.com/AjaySontakke1/RoomIO.git |
-- **Platform:** Web Application (Backend First → React Frontend) · **Target Market:** Independent PG owners, small-to-medium accommodation providers, and students
+| **Platform** | Web Application (Backend First → React Frontend) · **Target Market:** Independent PG owners, small-to-medium accommodation providers, and students |
 | **Architecture** | Modular Monolith (REST API + Layered Services) |
 | **Tech Stack** | Java 21 target, Spring Boot `3.5.5`, Maven, MySQL `8.0`, Spring Security + JWT, React.js + Vite + Bootstrap 5, Razorpay, OpenAI/LLM Provider |
 | **Current Phase** | Phase 1 – **Module 2 Coding Started (`User` & `UserStatus` Entities)** |
@@ -484,6 +484,7 @@ erDiagram
 | `526ce4f` | `docs: record commit hash 62a9136 in master log and college report` |
 | `20d2205` | `feat(user): add User entity and UserStatus enum` |
 | `6b02f99` | `docs: record commit hash 20d2205 in master log and college report` |
+| `fa5aeea` | `docs: lock final RoomIO positioning, seat/group scope, and exclusions` |
 
 ---
 
