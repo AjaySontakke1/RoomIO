@@ -428,7 +428,7 @@ RoomIO/
 | 55 | 2026-12-29 | `dcfaac0` | `main` | `docs: record commit hash f2f5691 in master log and college report` | Recorded verified commit hash `f2f5691` in both tracking files |
 | 56 | 2026-12-29 | `aa8a23b` | `main` | `feat(auth): add registration DTOs, repos, BCrypt config, service, and API` | Added `spring-security-crypto` in `pom.xml`, `RoleRepository.findByName`, `PasswordConfig`, `RegistrationRequest`, `RegistrationResponse`, `UserRepository`, `StudentProfileRepository`, `OwnerProfileRepository`, `RegistrationService` (`@Transactional`, role lock blocking `ROLE_ADMIN`), and `POST /api/auth/register` controller; removed `authentication/.gitkeep` |
 | 57 | 2026-12-29 | `41af0f3` | `main` | `docs: record commit hash aa8a23b in master log and college report` | Recorded verified commit hash `aa8a23b` in both tracking files |
-| 58 | 2026-12-29 | *(pending commit)* | `main` | `docs(policy): enforce strict owner approval gate and V1 notification scope` | Recorded strict no-owner-actions-before-Admin-approval rule (role + `VERIFIED`), duplicate-account identity review notes, and V1 notification channels (In-app + Email; WhatsApp/SMS future) across `AGENTS.md`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
+| 58 | 2026-12-29 | `fdb54f8` | `main` | `docs(policy): enforce strict owner approval gate and V1 notification scope` | Recorded strict no-owner-actions-before-Admin-approval rule (role + `VERIFIED`), duplicate-account identity review notes, and V1 notification channels (In-app + Email; WhatsApp/SMS future) across `AGENTS.md`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 

@@ -521,6 +521,7 @@ erDiagram
 | `dcfaac0` | `docs: record commit hash f2f5691 in master log and college report` |
 | `aa8a23b` | `feat(auth): add registration DTOs, repos, BCrypt config, service, and API` |
 | `41af0f3` | `docs: record commit hash aa8a23b in master log and college report` |
+| `fdb54f8` | `docs(policy): enforce strict owner approval gate and V1 notification scope` |
 
 ---
 
