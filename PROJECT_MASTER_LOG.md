@@ -186,7 +186,7 @@ RoomIO/
 |---|---|---|---|---|---|---|
 | **M1** | P1 | **Project Setup (Tasks 1.1 & 1.4 Done; 1.2, 1.3, 1.5 Pending)** | `In Progress` | `Task 1.1 & 1.4 PASS; 1.5 Pending DB Password` | `Updated` | `7d8bd57` |
 | M2 | P1 | User & Authentication (`User`, `Role`, `user_roles`, `RoleRepository`, `DataInitializer` coded; `UserRepo`/JWT pending) | `In Progress` | `TC-1.3, 2.2, 2.3, 2.4 PASS` | `Updated` | `a79d7b1` |
-| M3 | P1 | Profile Management & Owner Verification | `Pending` | – | – | – |
+| M3 | P1 | Profile Management & Owner Verification (`StudentProfile`, `OwnerProfile`, enums coded; repos/API/docs pending) | `In Progress` | `TC-2.5 PASS` | `Updated` | *(pending)* |
 | M4 | P2 | Property Management | `Pending` | – | – | – |
 | M5 | P2 | Room Management, Images, Amenities | `Pending` | – | – | – |
 | M6 | P2 | Hybrid Listing Approval & Audit History | `Pending` | – | – | – |
@@ -358,6 +358,7 @@ RoomIO/
 | TC-2.2-01 | 2026-12-29 | M2 / `Role` entity | `mvn -f backend/pom.xml -o compile` with `Role.java` & `RoleName.java` | All 5 Java files compile with Lombok & JPA release 21 | `BUILD SUCCESS` (15.437 s); compiled 5 source files with `javac [debug parameters release 21]` | `PASS` |
 | TC-2.3-01 | 2026-12-29 | M2 / `user_roles` mapping | `mvn -f backend/pom.xml -o -q -DskipTests compile` after `@ManyToMany` in `User.java` | Exit code 0 with zero compile errors | Exit code 0 (zero compile errors) | `PASS` |
 | TC-2.4-01 | 2026-12-29 | M2 / Default role seeding | `mvn -f backend/pom.xml -o -q -DskipTests compile` with `RoleRepository` & `DataInitializer` | Exit code 0 with zero compile errors | Exit code 0 (zero compile errors) | `PASS` |
+| TC-2.5-01 | 2026-12-29 | M3 / Profile entities | `mvn -f backend/pom.xml -o -q -DskipTests compile` with `StudentProfile`, `OwnerProfile`, `OwnerType`, `OwnerVerificationStatus` | Exit code 0 with zero compile errors | Exit code 0 (zero compile errors) | `PASS` |
 
 ---
 
@@ -419,6 +420,8 @@ RoomIO/
 | 50 | 2026-12-29 | `a79d7b1` | `main` | `feat(role): add RoleRepository and idempotent DataInitializer` | Added `RoleRepository.java` (`existsByName`) and `DataInitializer.java` (`CommandLineRunner` seeding `ROLE_STUDENT`, `ROLE_OWNER`, `ROLE_ADMIN`); removed `config/.gitkeep`; updated logs |
 | 51 | 2026-12-29 | `8827302` | `main` | `docs: record commit hash a79d7b1 in master log and college report` | Recorded verified commit hash `a79d7b1` in both tracking files |
 | 52 | 2026-12-29 | `0d67ba7` | `main` | `docs(security): record role-lock, Verified Owner Program, and privacy policies` | Recorded finalized registration role-lock, RoomIO Verified Owner Program (7 statuses, no mandatory Aadhaar, owner ≠ property verification), and Privacy First / Anti-IDOR access-control matrix across `PROJECT_MASTER_LOG.md`, `COLLEGE_PROJECT_REPORT.md`, and `DB-Task-03` |
+| 53 | 2026-12-29 | `f0100dd` | `main` | `docs: record commit hash 0d67ba7 in master log and college report` | Recorded verified commit hash `0d67ba7` in both tracking files |
+| 54 | 2026-12-29 | *(pending commit)* | `main` | `feat(profile): add StudentProfile, OwnerProfile, and owner enums` | Added `OwnerType`, `OwnerVerificationStatus`, `OwnerProfile`, `StudentProfile` (`1:1` unique `user_id` FK); removed `owner/.gitkeep` & `student/.gitkeep`; updated logs |
 
 ---
 
