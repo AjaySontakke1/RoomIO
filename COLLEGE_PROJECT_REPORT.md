@@ -17,7 +17,7 @@
 | **Platform** | Web Application (Backend First → React Frontend) · **Target Market:** Independent PG owners, small-to-medium accommodation providers, and students |
 | **Architecture** | Modular Monolith (REST API + Layered Services) |
 | **Tech Stack** | Java 21 target, Spring Boot `3.5.5`, Maven, MySQL `8.0`, Spring Security + JWT, React.js + Vite + Bootstrap 5, Razorpay, OpenAI/LLM Provider |
-| **Current Phase** | Phase 1 – **Module 2–3 Coding (`User`, `Role`, `DataInitializer`, `StudentProfile` & `OwnerProfile` Created)** |
+| **Current Phase** | Phase 1 – **Module 2–3 Coding (`POST /api/auth/register` Built; Login/JWT Pending)** |
 | **Report Last Updated** | 2026-12-28 |
 | **Academic Guide / Mentor** | *`[Add Faculty Guide Name]`* |
 | **College / Department** | *`[Add College & Department Name]`* |
@@ -258,7 +258,7 @@ flowchart TD
 | Module | Phase | Module Name | Core Deliverable | Status |
 |---|---|---|---|---|
 | **M1** | P1 | Project Setup | Spring Boot `3.5.5`, Maven, folder layout, MySQL config & test | **In Progress** (1.1 & 1.4 Done) |
-| M2 | P1 | User & Authentication | `User`, `Role`, `user_roles`, `RoleRepository`, `DataInitializer` created (registration, JWT pending) | **In Progress** |
+| M2 | P1 | User & Authentication | `User`, `Role`, `DataInitializer`, `POST /api/auth/register` (BCrypt, `@Transactional`, role-lock) built (login/JWT/email verify pending) | **In Progress** |
 | M3 | P1 | Profile Management | `StudentProfile`, `OwnerProfile`, `OwnerType`, `OwnerVerificationStatus` created (repos/API/docs pending) | **In Progress** |
 | M4 | P2 | Property Management | Property CRUD, address & map coordinates | Pending |
 | M5 | P2 | Room Management | Room CRUD, images, amenities, availability | Pending |
@@ -453,7 +453,8 @@ erDiagram
   - *Verification (`TC-1.4-01`):* `mvn -f backend/pom.xml -o compile` → **`BUILD SUCCESS`** (`1.647 s`).
   - *Verification:* `git ls-files "*properties*"` returned **empty** (0 tracked `.properties` files).
 - **Documentation & Tracking Setup:** Created [PROJECT_MASTER_LOG.md](PROJECT_MASTER_LOG.md), [COLLEGE_PROJECT_REPORT.md](COLLEGE_PROJECT_REPORT.md), and [AGENTS.md](AGENTS.md).
-- **Module 2 – `User`, `Role`, `user_roles` & Default Role Seeding (`In Progress`):** `UserStatus.java` & `User.java` (`users` table verified in MySQL), `RoleName.java` & `Role.java` (`roles` table), unidirectional `@ManyToMany` `user_roles` join table mapping, `RoleRepository.java` (`existsByName`), and idempotent `DataInitializer.java` (`CommandLineRunner`). *Verify `user_roles` table & 3 seeded roles in MySQL Workbench at next runtime checkpoint.*
+- **Module 2 – `User`, `Role`, `user_roles` & Default Role Seeding (`In Progress`):** `UserStatus.java` & `User.java` (`users` table verified in MySQL), `RoleName.java` & `Role.java` (`roles` table), unidirectional `@ManyToMany` `user_roles` join table mapping, `RoleRepository.java` (`existsByName`, `findByName`), and idempotent `DataInitializer.java`.
+- **Module 2 – Registration API (`POST /api/auth/register`, `In Progress`):** Added `spring-security-crypto` (BCrypt), `PasswordConfig`, `RegistrationRequest`/`RegistrationResponse` DTOs, `UserRepository`, `StudentProfileRepository`, `OwnerProfileRepository`, `RegistrationService` (`@Transactional`, blocks `ROLE_ADMIN`, creates matching profile automatically), and `RegistrationController`. Compiled cleanly (`TC-2.6-01`: exit code `0`). *Postman + MySQL end-to-end verification pending local run.*
 - **Module 3 – `StudentProfile` & `OwnerProfile` Entities (`In Progress`):** Added `OwnerType` (`PROPERTY_OWNER`, `AUTHORIZED_MANAGER`), `OwnerVerificationStatus` (`PENDING`, `UNDER_REVIEW`, `VERIFIED`, `REJECTED`, `MORE_INFO_REQUIRED`, `SUSPENDED`), `OwnerProfile.java`, and `StudentProfile.java` (unidirectional `@OneToOne` with unique `user_id`). Compiled cleanly (`TC-2.5-01`: exit code `0`). *Runtime table verification pending next MySQL checkpoint.*
 - **Database Design – DB Task 1–16 (`Completed – Entity-Driven Approach`):** All **14 domains / 56 exact tables** finalized across [DB-Task-01](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) through [DB-Task-15](documentation/04-Database-Design/DB-Task-15-Complete-ER-Integration.md). Pivoted to **JPA/Hibernate entity-driven table creation** (`ddl-auto=update` in dev, `spring-boot-devtools` enabled) with minimal SQL setup scripts in [database/](database/) (`01_create_database.sql`, `02_seed_data.sql`). *Tables will be generated & verified in MySQL Workbench as entities are built starting in Module 2.*
 
@@ -514,6 +515,7 @@ erDiagram
 | `0d67ba7` | `docs(security): record role-lock, Verified Owner Program, and privacy policies` |
 | `f0100dd` | `docs: record commit hash 0d67ba7 in master log and college report` |
 | `f2f5691` | `feat(profile): add StudentProfile, OwnerProfile, and owner enums` |
+| `dcfaac0` | `docs: record commit hash f2f5691 in master log and college report` |
 
 ---
 
