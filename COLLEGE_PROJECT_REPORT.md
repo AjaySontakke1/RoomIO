@@ -166,6 +166,9 @@ Admin oversees platform-level trust, moderation, and escalations without microma
 | Owner verification docs | No | Own submission | Review |
 | Platform settings | No | No | Yes (logged) |
 
+- **Strict Owner Approval Gate (Updated 2026-12-29):** Without Admin approval (`OwnerVerificationStatus.VERIFIED`), an owner can **only** view verification status and upload documents. **All** other owner operations (properties, rooms, seats, listings, bookings, tenant payments, complaints) are blocked in the backend until verified. Verified owners may still be `SUSPENDED` later.
+- **Duplicate Email / Multi-Account Handling:** Email verification alone cannot block separate emails; RoomIO relies on layered verification (email/phone + identity & property authorization + Admin review + duplicate property/document checks). Existing students wanting owner access use a controlled upgrade request rather than creating duplicate accounts.
+- **Notification Channels (V1 Finalized):** **In-app + Email** in V1 (incl. rent reminders 2 days before due date with duplicate-send guard). **WhatsApp & SMS** are future enhancements.
 - **Enforcement:** Resolve user/owner IDs strictly from the authenticated JWT security context (never trusting frontend `ownerId`), use DTOs exposing only permitted fields, and run mandatory **IDOR URL-ID tampering tests** on all sensitive endpoints.
 
 ### 4.3 All Seven AI-Powered Features (Frozen Scope)
@@ -517,6 +520,7 @@ erDiagram
 | `f2f5691` | `feat(profile): add StudentProfile, OwnerProfile, and owner enums` |
 | `dcfaac0` | `docs: record commit hash f2f5691 in master log and college report` |
 | `aa8a23b` | `feat(auth): add registration DTOs, repos, BCrypt config, service, and API` |
+| `41af0f3` | `docs: record commit hash aa8a23b in master log and college report` |
 
 ---
 

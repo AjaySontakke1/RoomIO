@@ -240,6 +240,8 @@ RoomIO/
 - **Role-Locked Registration:** Public registration allows **only** `ROLE_STUDENT` and `ROLE_OWNER` (never `ROLE_ADMIN`). Role stays fixed; upgrading from student to owner requires a controlled upgrade + verification process.
 - **RoomIO Verified Owner Program (V1):** Layered self-registration + Admin verification (separate from email verification). Statuses: `NOT_SUBMITTED`, `PENDING`, `UNDER_REVIEW`, `VERIFIED`, `REJECTED`, `MORE_INFO_REQUIRED`, `SUSPENDED`. No mandatory Aadhaar; identity + ownership/authorization proof stored privately outside `static/`. Owner verification ≠ property listing verification (badge never guarantees zero fraud).
 - **Privacy First & Anti-IDOR Access Control:** Student sees only own data (roommate info only with mutual consent); Owner sees only own properties/rooms/seats/related tenants resolved from JWT security context (never trusting frontend `ownerId`); Admin sees only authorized oversight info logged in `admin_activity_logs`. Mandatory URL-ID tampering (IDOR) tests during API testing.
+- **Strict Owner Approval Gate (2026-12-29 Update):** An owner **cannot perform any owner-side operation** until Admin approves (`OwnerVerificationStatus.VERIFIED`). Before approval: **only** view verification status & upload documents (no properties, rooms, seats, listings, bookings, tenant payments, or complaints). Enforced centrally in backend (both `hasRole('OWNER')` AND `verificationStatus == VERIFIED`). Verified owners can still be `SUSPENDED` later.
+- **Notification Channels (V1 Finalized):** **In-app + Email** in V1 (rent reminder 2 days before due date, skip if paid, duplicate-protected). **WhatsApp & SMS** stay in future enhancements.
 - **Execution Discipline:** Fast, practical MVP for college submission (docs + PPT generated later from actual working code).
 
 | DB Task | Scope | Status | Document |
@@ -425,6 +427,8 @@ RoomIO/
 | 54 | 2026-12-29 | `f2f5691` | `main` | `feat(profile): add StudentProfile, OwnerProfile, and owner enums` | Added `OwnerType`, `OwnerVerificationStatus`, `OwnerProfile`, `StudentProfile` (`1:1` unique `user_id` FK); removed `owner/.gitkeep` & `student/.gitkeep`; updated logs |
 | 55 | 2026-12-29 | `dcfaac0` | `main` | `docs: record commit hash f2f5691 in master log and college report` | Recorded verified commit hash `f2f5691` in both tracking files |
 | 56 | 2026-12-29 | `aa8a23b` | `main` | `feat(auth): add registration DTOs, repos, BCrypt config, service, and API` | Added `spring-security-crypto` in `pom.xml`, `RoleRepository.findByName`, `PasswordConfig`, `RegistrationRequest`, `RegistrationResponse`, `UserRepository`, `StudentProfileRepository`, `OwnerProfileRepository`, `RegistrationService` (`@Transactional`, role lock blocking `ROLE_ADMIN`), and `POST /api/auth/register` controller; removed `authentication/.gitkeep` |
+| 57 | 2026-12-29 | `41af0f3` | `main` | `docs: record commit hash aa8a23b in master log and college report` | Recorded verified commit hash `aa8a23b` in both tracking files |
+| 58 | 2026-12-29 | *(pending commit)* | `main` | `docs(policy): enforce strict owner approval gate and V1 notification scope` | Recorded strict no-owner-actions-before-Admin-approval rule (role + `VERIFIED`), duplicate-account identity review notes, and V1 notification channels (In-app + Email; WhatsApp/SMS future) across `AGENTS.md`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 

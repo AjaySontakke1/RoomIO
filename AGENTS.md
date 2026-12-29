@@ -18,7 +18,8 @@ These instructions apply to every development session in this repository.
    - **Approach:** Backend first, then React frontend. One task at a time.
    - **Three panels:** Student, Owner, and lean central Admin.
    - **All 7 AI features** are in scope; AI suggests/flags and must be validated — humans make final decisions.
-   - **Hybrid listing approval:** Verified owners publish valid listings directly; unverified/new owners require Admin approval.
+   - **Strict Owner Approval Gate (Updated):** Without Admin verification (`OwnerVerificationStatus.VERIFIED`), an owner can **only** view verification status and upload documents — **no** property, room, seat, listing, booking, payment, or complaint actions until verified.
+   - **Notification Channels (V1):** In-app + Email only; WhatsApp/SMS stay in future enhancements.
    - **Leave & replacement policy:** Configurable notice period stored per rental agreement; both outgoing student and owner can propose replacements; mutual concession required (never overwrite original agreement).
    - **Unresolved rule:** Do NOT implement the ₹100 cashback / 10-day rule until the user explicitly clarifies the exact condition.
 
