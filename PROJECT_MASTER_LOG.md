@@ -185,7 +185,7 @@ RoomIO/
 | Module | Phase | Description | Status | Tests | Docs | Commit |
 |---|---|---|---|---|---|---|
 | **M1** | P1 | **Project Setup (Tasks 1.1 & 1.4 Done; 1.2, 1.3, 1.5 Pending)** | `In Progress` | `Task 1.1 & 1.4 PASS; 1.5 Pending DB Password` | `Updated` | `7d8bd57` |
-| M2 | P1 | User & Authentication (`User`/`UserStatus`/`Role`/`RoleName`/`user_roles` coded; repos/JWT pending) | `In Progress` | `TC-1.3, 2.2, 2.3 PASS` | `Updated` | `c93d04a` |
+| M2 | P1 | User & Authentication (`User`, `Role`, `user_roles`, `RoleRepository`, `DataInitializer` coded; `UserRepo`/JWT pending) | `In Progress` | `TC-1.3, 2.2, 2.3, 2.4 PASS` | `Updated` | *(pending)* |
 | M3 | P1 | Profile Management & Owner Verification | `Pending` | – | – | – |
 | M4 | P2 | Property Management | `Pending` | – | – | – |
 | M5 | P2 | Room Management, Images, Amenities | `Pending` | – | – | – |
@@ -354,6 +354,7 @@ RoomIO/
 | TC-2.1-01 | 2026-12-29 | M2 / `User` entity | `mvn -f backend/pom.xml -o compile` with `User.java` & `UserStatus.java` | All 3 Java files compile with Lombok & JPA release 21 | `BUILD SUCCESS` (15.463 s); compiled 3 source files with `javac [debug parameters release 21]` | `PASS` |
 | TC-2.2-01 | 2026-12-29 | M2 / `Role` entity | `mvn -f backend/pom.xml -o compile` with `Role.java` & `RoleName.java` | All 5 Java files compile with Lombok & JPA release 21 | `BUILD SUCCESS` (15.437 s); compiled 5 source files with `javac [debug parameters release 21]` | `PASS` |
 | TC-2.3-01 | 2026-12-29 | M2 / `user_roles` mapping | `mvn -f backend/pom.xml -o -q -DskipTests compile` after `@ManyToMany` in `User.java` | Exit code 0 with zero compile errors | Exit code 0 (zero compile errors) | `PASS` |
+| TC-2.4-01 | 2026-12-29 | M2 / Default role seeding | `mvn -f backend/pom.xml -o -q -DskipTests compile` with `RoleRepository` & `DataInitializer` | Exit code 0 with zero compile errors | Exit code 0 (zero compile errors) | `PASS` |
 
 ---
 
@@ -411,6 +412,8 @@ RoomIO/
 | 46 | 2026-12-29 | `7d31ade` | `main` | `feat(role): add Role entity and RoleName enum` | Added `com.roomio.role.enums.RoleName` and `com.roomio.role.entity.Role` (`roles` table with `id` and unique `name`); updated `PROJECT_MASTER_LOG.md` and `COLLEGE_PROJECT_REPORT.md` |
 | 47 | 2026-12-29 | `1dc000b` | `main` | `docs: record commit hash 7d31ade in master log and college report` | Recorded verified commit hash `7d31ade` in both tracking files |
 | 48 | 2026-12-29 | `c93d04a` | `main` | `feat(user): add User-Role many-to-many relationship (user_roles)` | Updated `User.java` with `@ManyToMany(fetch = FetchType.LAZY)` + `@JoinTable(name = "user_roles")` + `uk_user_roles`; left `Role.java` unchanged (no `CascadeType.ALL`); updated logs |
+| 49 | 2026-12-29 | `6befaaa` | `main` | `docs: record commit hash c93d04a in master log and college report` | Recorded verified commit hash `c93d04a` in both tracking files |
+| 50 | 2026-12-29 | *(pending commit)* | `main` | `feat(role): add RoleRepository and idempotent DataInitializer` | Added `RoleRepository.java` (`existsByName`) and `DataInitializer.java` (`CommandLineRunner` seeding `ROLE_STUDENT`, `ROLE_OWNER`, `ROLE_ADMIN`); removed `config/.gitkeep`; updated logs |
 
 ---
 
