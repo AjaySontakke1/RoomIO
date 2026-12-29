@@ -513,6 +513,7 @@ erDiagram
 | `8827302` | `docs: record commit hash a79d7b1 in master log and college report` |
 | `0d67ba7` | `docs(security): record role-lock, Verified Owner Program, and privacy policies` |
 | `f0100dd` | `docs: record commit hash 0d67ba7 in master log and college report` |
+| `f2f5691` | `feat(profile): add StudentProfile, OwnerProfile, and owner enums` |
 
 ---
 
