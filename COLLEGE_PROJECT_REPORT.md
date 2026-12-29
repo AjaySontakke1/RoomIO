@@ -487,6 +487,7 @@ erDiagram
 | `fa5aeea` | `docs: lock final RoomIO positioning, seat/group scope, and exclusions` |
 | `adc15a8` | `docs: record commit hash fa5aeea and fix report table row` |
 | `a5013f3` | `docs: add rule to always show written code in simple style` |
+| `7d31ade` | `feat(role): add Role entity and RoleName enum` |
 
 ---
 

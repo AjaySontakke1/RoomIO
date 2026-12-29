@@ -185,7 +185,7 @@ RoomIO/
 | Module | Phase | Description | Status | Tests | Docs | Commit |
 |---|---|---|---|---|---|---|
 | **M1** | P1 | **Project Setup (Tasks 1.1 & 1.4 Done; 1.2, 1.3, 1.5 Pending)** | `In Progress` | `Task 1.1 & 1.4 PASS; 1.5 Pending DB Password` | `Updated` | `7d8bd57` |
-| M2 | P1 | User & Authentication (`User`/`UserStatus` verified in MySQL; `Role`/`RoleName` coded; JWT/API pending) | `In Progress` | `TC-1.3 & TC-2.2 PASS` | `Updated` | *(pending)* |
+| M2 | P1 | User & Authentication (`User`/`UserStatus` verified in MySQL; `Role`/`RoleName` coded; JWT/API pending) | `In Progress` | `TC-1.3 & TC-2.2 PASS` | `Updated` | `7d31ade` |
 | M3 | P1 | Profile Management & Owner Verification | `Pending` | – | – | – |
 | M4 | P2 | Property Management | `Pending` | – | – | – |
 | M5 | P2 | Room Management, Images, Amenities | `Pending` | – | – | – |
@@ -407,7 +407,7 @@ RoomIO/
 | 43 | 2026-12-29 | `fa5aeea` | `main` | `docs: lock final RoomIO positioning, seat/group scope, and exclusions` | Synced HOD/viva differentiators, numbered seats + atomic group booking + roommate compatibility scope, Admin hard restrictions, and explicit drop of Owner-to-Student Discovery in `COLLEGE_PROJECT_REPORT.md` and `PROJECT_MASTER_LOG.md` |
 | 44 | 2026-12-29 | `adc15a8` | `main` | `docs: record commit hash fa5aeea and fix report table row` | Recorded commit hash `fa5aeea` and fixed report profile table formatting |
 | 45 | 2026-12-29 | `a5013f3` | `main` | `docs: add rule to always show written code in simple style` | Saved user preference in `AGENTS.md` |
-| 46 | 2026-12-29 | *(pending commit)* | `main` | `feat(role): add Role entity and RoleName enum` | Added `com.roomio.role.enums.RoleName` and `com.roomio.role.entity.Role` (`roles` table with `id` and unique `name`); updated `PROJECT_MASTER_LOG.md` and `COLLEGE_PROJECT_REPORT.md` |
+| 46 | 2026-12-29 | `7d31ade` | `main` | `feat(role): add Role entity and RoleName enum` | Added `com.roomio.role.enums.RoleName` and `com.roomio.role.entity.Role` (`roles` table with `id` and unique `name`); updated `PROJECT_MASTER_LOG.md` and `COLLEGE_PROJECT_REPORT.md` |
 
 ---
 
