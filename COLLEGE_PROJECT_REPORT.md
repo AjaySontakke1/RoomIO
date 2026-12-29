@@ -491,6 +491,7 @@ erDiagram
 | `1dc000b` | `docs: record commit hash 7d31ade in master log and college report` |
 | `c93d04a` | `feat(user): add User-Role many-to-many relationship (user_roles)` |
 | `6befaaa` | `docs: record commit hash c93d04a in master log and college report` |
+| `a79d7b1` | `feat(role): add RoleRepository and idempotent DataInitializer` |
 
 ---
 

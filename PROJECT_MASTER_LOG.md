@@ -185,7 +185,7 @@ RoomIO/
 | Module | Phase | Description | Status | Tests | Docs | Commit |
 |---|---|---|---|---|---|---|
 | **M1** | P1 | **Project Setup (Tasks 1.1 & 1.4 Done; 1.2, 1.3, 1.5 Pending)** | `In Progress` | `Task 1.1 & 1.4 PASS; 1.5 Pending DB Password` | `Updated` | `7d8bd57` |
-| M2 | P1 | User & Authentication (`User`, `Role`, `user_roles`, `RoleRepository`, `DataInitializer` coded; `UserRepo`/JWT pending) | `In Progress` | `TC-1.3, 2.2, 2.3, 2.4 PASS` | `Updated` | *(pending)* |
+| M2 | P1 | User & Authentication (`User`, `Role`, `user_roles`, `RoleRepository`, `DataInitializer` coded; `UserRepo`/JWT pending) | `In Progress` | `TC-1.3, 2.2, 2.3, 2.4 PASS` | `Updated` | `a79d7b1` |
 | M3 | P1 | Profile Management & Owner Verification | `Pending` | – | – | – |
 | M4 | P2 | Property Management | `Pending` | – | – | – |
 | M5 | P2 | Room Management, Images, Amenities | `Pending` | – | – | – |
@@ -413,7 +413,7 @@ RoomIO/
 | 47 | 2026-12-29 | `1dc000b` | `main` | `docs: record commit hash 7d31ade in master log and college report` | Recorded verified commit hash `7d31ade` in both tracking files |
 | 48 | 2026-12-29 | `c93d04a` | `main` | `feat(user): add User-Role many-to-many relationship (user_roles)` | Updated `User.java` with `@ManyToMany(fetch = FetchType.LAZY)` + `@JoinTable(name = "user_roles")` + `uk_user_roles`; left `Role.java` unchanged (no `CascadeType.ALL`); updated logs |
 | 49 | 2026-12-29 | `6befaaa` | `main` | `docs: record commit hash c93d04a in master log and college report` | Recorded verified commit hash `c93d04a` in both tracking files |
-| 50 | 2026-12-29 | *(pending commit)* | `main` | `feat(role): add RoleRepository and idempotent DataInitializer` | Added `RoleRepository.java` (`existsByName`) and `DataInitializer.java` (`CommandLineRunner` seeding `ROLE_STUDENT`, `ROLE_OWNER`, `ROLE_ADMIN`); removed `config/.gitkeep`; updated logs |
+| 50 | 2026-12-29 | `a79d7b1` | `main` | `feat(role): add RoleRepository and idempotent DataInitializer` | Added `RoleRepository.java` (`existsByName`) and `DataInitializer.java` (`CommandLineRunner` seeding `ROLE_STUDENT`, `ROLE_OWNER`, `ROLE_ADMIN`); removed `config/.gitkeep`; updated logs |
 
 ---
 
