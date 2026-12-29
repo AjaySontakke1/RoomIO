@@ -12,6 +12,7 @@ These instructions apply to every development session in this repository.
    - **Tech stack:** Java 21 (`<java.version>21</java.version>`), Spring Boot 3.5.x, Maven, MySQL, Spring Security + JWT, React.js + Vite + Bootstrap 5, Axios, Razorpay, OpenAI/LLM provider.
    - **Always keep `spring-boot-devtools`** in `backend/pom.xml` (`runtime`, `optional=true`) for automatic restarts during development.
    - **Entity-driven database schema:** Use Java `@Entity` classes + Hibernate (`ddl-auto=update` in dev; Flyway noted for prod) guided by the finalized 56-table design in `documentation/04-Database-Design/`. Keep SQL scripts only for `roomio_db` creation and seed data.
+   - **Always show what you build/write & keep code simple:** In every response after writing or updating code, display the actual code clearly in plain, beginner-friendly style (avoid complex/overengineered logic).
    - **10-step simple-code task format:** For every coding task, clearly present: (1) What we're building, (2) Why it's needed, (3) Step-by-step file locations, (4) Complete simple code, (5) Code explanation (annotations/methods), (6) Request-to-DB flow, (7) Testing steps, (8) Expected output, (9) Common errors & fixes, (10) Git commit. Also explain Java/Spring Boot concepts for interview prep.
    - **Architecture:** Modular Monolith (`com.roomio.<module>`). Implement one module/task at a time; placeholder folders use `.gitkeep` until code is written.
    - **Approach:** Backend first, then React frontend. One task at a time.
