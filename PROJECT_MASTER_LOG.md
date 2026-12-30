@@ -362,7 +362,8 @@ RoomIO/
 | TC-2.4-01 | 2026-12-29 | M2 / Default role seeding | `mvn -f backend/pom.xml -o -q -DskipTests compile` with `RoleRepository` & `DataInitializer` | Exit code 0 with zero compile errors | Exit code 0 (zero compile errors) | `PASS` |
 | TC-2.5-01 | 2026-12-29 | M3 / Profile entities | `mvn -f backend/pom.xml -o -q -DskipTests compile` with `StudentProfile`, `OwnerProfile`, `OwnerType`, `OwnerVerificationStatus` | Exit code 0 with zero compile errors | Exit code 0 (zero compile errors) | `PASS` |
 | TC-2.6-01 | 2026-12-29 | M2 / Registration API | `mvn -f backend/pom.xml -o -q -DskipTests compile` with DTOs, repos, `PasswordConfig`, `RegistrationService`, `RegistrationController` | Exit code 0 with zero compile errors | Exit code 0 (zero compile errors) | `PASS` |
-| TC-2.7-01 | 2026-12-30 | M2 / Email verification | `mvn -f backend/pom.xml -q -DskipTests compile` with `spring-boot-starter-mail` & verification files | Exit code 0 with zero compile errors | Exit code 0 (zero compile errors) | `PASS` |
+| TC-2.7-01 | 2026-12-30 | M2 / Email verification (compile) | `mvn -f backend/pom.xml -q -DskipTests compile` with `spring-boot-starter-mail` & verification files | Exit code 0 with zero compile errors | Exit code 0 (zero compile errors) | `PASS` |
+| TC-2.7-02 | 2026-12-30 | M2 / Email verification (runtime) | Gmail SMTP config (`MAIL_USERNAME`, `MAIL_APP_PASSWORD`), registration email send, verify link click, `email_verified = true`, owner stays `PENDING` | All 5 runtime checks succeed | Pending – Not tested (Gmail App Password env vars not configured yet) | `Pending` |
 
 ---
 
@@ -432,6 +433,8 @@ RoomIO/
 | 58 | 2026-12-29 | `fdb54f8` | `main` | `docs(policy): enforce strict owner approval gate and V1 notification scope` | Recorded strict no-owner-actions-before-Admin-approval rule (role + `VERIFIED`), duplicate-account identity review notes, and V1 notification channels (In-app + Email; WhatsApp/SMS future) across `AGENTS.md`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 59 | 2026-12-30 | `f8eae1d` | `main` | `docs: record commit hash fdb54f8 in master log and college report` | Recorded verified commit hash `fdb54f8` in both tracking files |
 | 60 | 2026-12-30 | `694bc00` | `main` | `feat(auth): add Gmail SMTP email verification (Task 1.9)` | Added `spring-boot-starter-mail`, `EmailVerificationToken`, `EmailVerificationTokenRepository`, `EmailVerificationService` (24h UUID + SHA-256 hash), `EmailVerificationController` (`GET /api/auth/verify-email`), wired into `RegistrationService`; updated local gitignored `application.properties` (never committed) |
+| 61 | 2026-12-30 | `f76892c` | `main` | `docs: record commit hash 694bc00 in master log and college report` | Recorded verified commit hash `694bc00` in both tracking files |
+| 62 | 2026-12-30 | *(pending commit)* | `main` | `docs(test): record Task 1.9 runtime verification as Pending - Not tested` | Recorded honest runtime status (`TC-2.7-02`): Gmail SMTP env vars & live verification tests pending before starting Task 1.10 |
 
 ---
 
