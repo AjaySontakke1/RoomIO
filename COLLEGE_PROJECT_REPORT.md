@@ -17,7 +17,7 @@
 | **Platform** | Web Application (Backend First → React Frontend) · **Target Market:** Independent PG owners, small-to-medium accommodation providers, and students |
 | **Architecture** | Modular Monolith (REST API + Layered Services) |
 | **Tech Stack** | Java 21 target, Spring Boot `3.5.5`, Maven, MySQL `8.0`, Spring Security + JWT, React.js + Vite + Bootstrap 5, Razorpay, OpenAI/LLM Provider |
-| **Current Phase** | Phase 1 – **Module 2–3 Coding (`POST /api/auth/register` Built; Login/JWT Pending)** |
+| **Current Phase** | Phase 1 – **Module 2–3 Coding (`register` + `verify-email` Built; Resend/Login/JWT Pending)** |
 | **Report Last Updated** | 2026-12-28 |
 | **Academic Guide / Mentor** | *`[Add Faculty Guide Name]`* |
 | **College / Department** | *`[Add College & Department Name]`* |
@@ -261,7 +261,7 @@ flowchart TD
 | Module | Phase | Module Name | Core Deliverable | Status |
 |---|---|---|---|---|
 | **M1** | P1 | Project Setup | Spring Boot `3.5.5`, Maven, folder layout, MySQL config & test | **In Progress** (1.1 & 1.4 Done) |
-| M2 | P1 | User & Authentication | `User`, `Role`, `DataInitializer`, `POST /api/auth/register` (BCrypt, `@Transactional`, role-lock) built (login/JWT/email verify pending) | **In Progress** |
+| M2 | P1 | User & Authentication | `User`, `Role`, `DataInitializer`, `register`, `verify-email` (Gmail SMTP, SHA-256 24h token) built (resend/login/JWT pending) | **In Progress** |
 | M3 | P1 | Profile Management | `StudentProfile`, `OwnerProfile`, `OwnerType`, `OwnerVerificationStatus` created (repos/API/docs pending) | **In Progress** |
 | M4 | P2 | Property Management | Property CRUD, address & map coordinates | Pending |
 | M5 | P2 | Room Management | Room CRUD, images, amenities, availability | Pending |
@@ -457,7 +457,8 @@ erDiagram
   - *Verification:* `git ls-files "*properties*"` returned **empty** (0 tracked `.properties` files).
 - **Documentation & Tracking Setup:** Created [PROJECT_MASTER_LOG.md](PROJECT_MASTER_LOG.md), [COLLEGE_PROJECT_REPORT.md](COLLEGE_PROJECT_REPORT.md), and [AGENTS.md](AGENTS.md).
 - **Module 2 – `User`, `Role`, `user_roles` & Default Role Seeding (`In Progress`):** `UserStatus.java` & `User.java` (`users` table verified in MySQL), `RoleName.java` & `Role.java` (`roles` table), unidirectional `@ManyToMany` `user_roles` join table mapping, `RoleRepository.java` (`existsByName`, `findByName`), and idempotent `DataInitializer.java`.
-- **Module 2 – Registration API (`POST /api/auth/register`, `In Progress`):** Added `spring-security-crypto` (BCrypt), `PasswordConfig`, `RegistrationRequest`/`RegistrationResponse` DTOs, `UserRepository`, `StudentProfileRepository`, `OwnerProfileRepository`, `RegistrationService` (`@Transactional`, blocks `ROLE_ADMIN`, creates matching profile automatically), and `RegistrationController`. Compiled cleanly (`TC-2.6-01`: exit code `0`). *Postman + MySQL end-to-end verification pending local run.*
+- **Module 2 – Registration API (`POST /api/auth/register`, `In Progress`):** Added `spring-security-crypto` (BCrypt), `PasswordConfig`, `RegistrationRequest`/`RegistrationResponse` DTOs, `UserRepository`, `StudentProfileRepository`, `OwnerProfileRepository`, `RegistrationService` (`@Transactional`, blocks `ROLE_ADMIN`, creates matching profile automatically), and `RegistrationController`. Compiled cleanly (`TC-2.6-01`: exit code `0`).
+- **Module 2 – Email Verification (`GET /api/auth/verify-email`, `In Progress`):** Added `spring-boot-starter-mail` (Gmail SMTP via `MAIL_USERNAME` / `MAIL_APP_PASSWORD` env vars), `EmailVerificationToken` (`token_hash` SHA-256, 24h expiry, single-use `used_at`), `EmailVerificationTokenRepository`, `EmailVerificationService`, `EmailVerificationController`, and wired `sendVerificationEmail` into `RegistrationService`. Compiled cleanly (`TC-2.7-01`: exit code `0`). *Live Gmail SMTP test pending local env vars.*
 - **Module 3 – `StudentProfile` & `OwnerProfile` Entities (`In Progress`):** Added `OwnerType` (`PROPERTY_OWNER`, `AUTHORIZED_MANAGER`), `OwnerVerificationStatus` (`PENDING`, `UNDER_REVIEW`, `VERIFIED`, `REJECTED`, `MORE_INFO_REQUIRED`, `SUSPENDED`), `OwnerProfile.java`, and `StudentProfile.java` (unidirectional `@OneToOne` with unique `user_id`). Compiled cleanly (`TC-2.5-01`: exit code `0`). *Runtime table verification pending next MySQL checkpoint.*
 - **Database Design – DB Task 1–16 (`Completed – Entity-Driven Approach`):** All **14 domains / 56 exact tables** finalized across [DB-Task-01](documentation/04-Database-Design/DB-Task-01-Entity-Inventory.md) through [DB-Task-15](documentation/04-Database-Design/DB-Task-15-Complete-ER-Integration.md). Pivoted to **JPA/Hibernate entity-driven table creation** (`ddl-auto=update` in dev, `spring-boot-devtools` enabled) with minimal SQL setup scripts in [database/](database/) (`01_create_database.sql`, `02_seed_data.sql`). *Tables will be generated & verified in MySQL Workbench as entities are built starting in Module 2.*
 
@@ -522,6 +523,7 @@ erDiagram
 | `aa8a23b` | `feat(auth): add registration DTOs, repos, BCrypt config, service, and API` |
 | `41af0f3` | `docs: record commit hash aa8a23b in master log and college report` |
 | `fdb54f8` | `docs(policy): enforce strict owner approval gate and V1 notification scope` |
+| `f8eae1d` | `docs: record commit hash fdb54f8 in master log and college report` |
 
 ---
 

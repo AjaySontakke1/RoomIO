@@ -30,19 +30,22 @@ public class RegistrationService {
     private final StudentProfileRepository studentRepository;
     private final OwnerProfileRepository ownerRepository;
     private final PasswordEncoder passwordEncoder;
+    private final EmailVerificationService emailVerificationService;
 
     public RegistrationService(
             UserRepository userRepository,
             RoleRepository roleRepository,
             StudentProfileRepository studentRepository,
             OwnerProfileRepository ownerRepository,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            EmailVerificationService emailVerificationService) {
 
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.studentRepository = studentRepository;
         this.ownerRepository = ownerRepository;
         this.passwordEncoder = passwordEncoder;
+        this.emailVerificationService = emailVerificationService;
     }
 
     @Transactional
@@ -131,7 +134,10 @@ public class RegistrationService {
             ownerRepository.save(owner);
         }
 
-        // 7. Return safe response
+        // 7. Send verification email
+        emailVerificationService.sendVerificationEmail(savedUser);
+
+        // 8. Return safe response
         return new RegistrationResponse(
                 savedUser.getId(),
                 savedUser.getFullName(),

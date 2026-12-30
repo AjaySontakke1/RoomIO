@@ -46,6 +46,12 @@
             <artifactId>spring-security-crypto</artifactId>
         </dependency>
 
+        <!-- Gmail SMTP email sending -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+
         <!-- MySQL JDBC Driver -->
         <dependency>
             <groupId>com.mysql</groupId>
