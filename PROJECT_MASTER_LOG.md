@@ -434,7 +434,7 @@ RoomIO/
 | 59 | 2026-12-30 | `f8eae1d` | `main` | `docs: record commit hash fdb54f8 in master log and college report` | Recorded verified commit hash `fdb54f8` in both tracking files |
 | 60 | 2026-12-30 | `694bc00` | `main` | `feat(auth): add Gmail SMTP email verification (Task 1.9)` | Added `spring-boot-starter-mail`, `EmailVerificationToken`, `EmailVerificationTokenRepository`, `EmailVerificationService` (24h UUID + SHA-256 hash), `EmailVerificationController` (`GET /api/auth/verify-email`), wired into `RegistrationService`; updated local gitignored `application.properties` (never committed) |
 | 61 | 2026-12-30 | `f76892c` | `main` | `docs: record commit hash 694bc00 in master log and college report` | Recorded verified commit hash `694bc00` in both tracking files |
-| 62 | 2026-12-30 | *(pending commit)* | `main` | `docs(test): record Task 1.9 runtime verification as Pending - Not tested` | Recorded honest runtime status (`TC-2.7-02`): Gmail SMTP env vars & live verification tests pending before starting Task 1.10 |
+| 62 | 2026-12-30 | `be60130` | `main` | `docs(test): record Task 1.9 runtime verification as Pending - Not tested` | Recorded honest runtime status (`TC-2.7-02`): Gmail SMTP env vars & live verification tests pending before starting Task 1.10 |
 
 ---
 
