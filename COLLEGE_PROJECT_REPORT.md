@@ -524,6 +524,7 @@ erDiagram
 | `41af0f3` | `docs: record commit hash aa8a23b in master log and college report` |
 | `fdb54f8` | `docs(policy): enforce strict owner approval gate and V1 notification scope` |
 | `f8eae1d` | `docs: record commit hash fdb54f8 in master log and college report` |
+| `694bc00` | `feat(auth): add Gmail SMTP email verification (Task 1.9)` |
 
 ---
 

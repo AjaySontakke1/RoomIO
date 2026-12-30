@@ -185,7 +185,7 @@ RoomIO/
 | Module | Phase | Description | Status | Tests | Docs | Commit |
 |---|---|---|---|---|---|---|
 | **M1** | P1 | **Project Setup (Tasks 1.1 & 1.4 Done; 1.2, 1.3, 1.5 Pending)** | `In Progress` | `Task 1.1 & 1.4 PASS; 1.5 Pending DB Password` | `Updated` | `7d8bd57` |
-| M2 | P1 | User & Authentication (`User`, `Role`, `DataInitializer`, `register`, `verify-email` coded; resend/login/JWT pending) | `In Progress` | `TC-1.3..2.7 PASS` | `Updated` | *(pending)* |
+| M2 | P1 | User & Authentication (`User`, `Role`, `DataInitializer`, `register`, `verify-email` coded; resend/login/JWT pending) | `In Progress` | `TC-1.3..2.7 PASS` | `Updated` | `694bc00` |
 | M3 | P1 | Profile Management & Owner Verification (`StudentProfile`, `OwnerProfile`, enums coded; repos/API/docs pending) | `In Progress` | `TC-2.5 PASS` | `Updated` | `f2f5691` |
 | M4 | P2 | Property Management | `Pending` | – | – | – |
 | M5 | P2 | Room Management, Images, Amenities | `Pending` | – | – | – |
@@ -431,7 +431,7 @@ RoomIO/
 | 57 | 2026-12-29 | `41af0f3` | `main` | `docs: record commit hash aa8a23b in master log and college report` | Recorded verified commit hash `aa8a23b` in both tracking files |
 | 58 | 2026-12-29 | `fdb54f8` | `main` | `docs(policy): enforce strict owner approval gate and V1 notification scope` | Recorded strict no-owner-actions-before-Admin-approval rule (role + `VERIFIED`), duplicate-account identity review notes, and V1 notification channels (In-app + Email; WhatsApp/SMS future) across `AGENTS.md`, `PROJECT_MASTER_LOG.md`, and `COLLEGE_PROJECT_REPORT.md` |
 | 59 | 2026-12-30 | `f8eae1d` | `main` | `docs: record commit hash fdb54f8 in master log and college report` | Recorded verified commit hash `fdb54f8` in both tracking files |
-| 60 | 2026-12-30 | *(pending commit)* | `main` | `feat(auth): add Gmail SMTP email verification (Task 1.9)` | Added `spring-boot-starter-mail`, `EmailVerificationToken`, `EmailVerificationTokenRepository`, `EmailVerificationService` (24h UUID + SHA-256 hash), `EmailVerificationController` (`GET /api/auth/verify-email`), wired into `RegistrationService`; updated local gitignored `application.properties` (never committed) |
+| 60 | 2026-12-30 | `694bc00` | `main` | `feat(auth): add Gmail SMTP email verification (Task 1.9)` | Added `spring-boot-starter-mail`, `EmailVerificationToken`, `EmailVerificationTokenRepository`, `EmailVerificationService` (24h UUID + SHA-256 hash), `EmailVerificationController` (`GET /api/auth/verify-email`), wired into `RegistrationService`; updated local gitignored `application.properties` (never committed) |
 
 ---
 
